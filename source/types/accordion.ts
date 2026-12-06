@@ -3,4 +3,4 @@ export interface AccordionObjectItem {
 	content?: string;
 };
 
-export type AccordionItem = string | AccordionObjectItem;
+export type AccordionItem = AccordionObjectItem;

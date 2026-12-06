@@ -1,4 +1,3 @@
-import type { AccordionObjectItem, AccordionItem } from "@/types/accordion";
 import type { ProductsQuery } from "@/types/product";
 
 export function normalizeId(
@@ -6,23 +5,7 @@ export function normalizeId(
 ): string | null {
   const id = Array.isArray(rawId) ? rawId[0] : rawId;
   return id && id.trim() ? id : null;
-}
-
-export function normalizeAccordionItems(
-  items: string | AccordionItem[],
-): AccordionObjectItem[] {
-  const rawList =
-    typeof items === "string"
-      ? items
-          .split(",")
-          .map((entry) => entry.trim())
-          .filter(Boolean)
-      : items;
-
-  return rawList.map((entry) =>
-    typeof entry === "string" ? { title: entry } : entry,
-  );
-}
+};
 
 export const queryParamToString = (value: unknown): string => {
   const first = Array.isArray(value) ? value[0] : value;

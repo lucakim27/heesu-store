@@ -8,7 +8,7 @@ export interface Product {
   stock: number;
   tagline: string;
   description: string;
-  highlights: Array<string | ProductHighlight>;
+  highlights: ProductHighlight[];
   brand: string;
   tags: string[];
   discountPercentage?: number;
