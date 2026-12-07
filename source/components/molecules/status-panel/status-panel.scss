@@ -17,6 +17,7 @@
 	border-radius: $radius-md;
 
 	&--error {
+        display: block;
 		color: $color-error-text;
 		background-color: $color-error-bg;
 		border-color: $color-error-border;

@@ -5,15 +5,25 @@ interface Props {
     loadingText?: string;
     empty?: boolean;
     emptyText?: string;
-}
+    isRetryable?: boolean;
+};
 
 const props = withDefaults(defineProps<Props>(), {
     loading: false,
     error: null,
     loadingText: 'Loading...',
     empty: false,
-    emptyText: 'No items found.'
+    emptyText: 'No items found.',
+    isRetryable: false
 });
+
+const emit = defineEmits<{
+	(event: 'retry'): void;
+}>();
+
+function onClickRetry() {
+    emit('retry');
+};
 </script>
 
 <template>
@@ -25,9 +35,17 @@ const props = withDefaults(defineProps<Props>(), {
 			</slot>
 		</div>
 
-		<p v-else-if="props.error" class="status-panel status-panel--error" role="alert">
-			<slot name="error">{{ props.error }}</slot>
-		</p>
+		<div v-else-if="props.error" class="status-panel status-panel--error" role="alert">
+			<slot name="error">
+                <p>{{ props.error }}</p> 
+                <button 
+                    v-if="props.isRetryable" 
+                    class="status-panel__retry" 
+                    @click="onClickRetry">
+                    retry
+                </button>
+            </slot>
+        </div>
 
 		<p v-else-if="props.empty" class="status-panel status-panel--empty">
 			<slot name="empty">{{ props.emptyText }}</slot>

@@ -44,7 +44,6 @@ async function loadProduct(productId: string | string[] | undefined) {
 watch(
 	() => route.params.id,
 	(newProductId) => {
-        console.log(newProductId)
 		loadProduct(newProductId);
 	},
 	{ immediate: true } // runs when component is created too
@@ -92,8 +91,13 @@ watch(
 			<he-review-list :reviews="product.reviews" />
 		</div>
 		<div v-else class="device-detail device-detail--empty">
-			<he-status-panel :loading="isLoading" :error="errorMessage"
-				loading-text="Loading the product..."></he-status-panel>
+			<he-status-panel 
+                :loading="isLoading" 
+                :error="errorMessage"
+				loading-text="Loading the product..."
+                :isRetryable="true"
+                @retry="loadProduct(route.params.id)"
+            ></he-status-panel>
 		</div>
 	</section>
 
