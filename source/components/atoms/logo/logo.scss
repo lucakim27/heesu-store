@@ -1,6 +1,6 @@
 @use "@/scss/helpers/mixins" as *;
 
-.brand-logo {
+.logo {
   display: inline-flex;
   align-items: center;
   gap: 1.2rem;
@@ -19,17 +19,5 @@
     font-weight: 800;
     letter-spacing: 0.06em;
     color: $color-text-primary;
-  }
-
-  &__subtitle {
-    @include mono-text($font-size-xs, 600, true);
-    letter-spacing: 0.16em;
-    color: $color-text-secondary;
-    margin-top: 0.2rem;
-  }
-
-  // Modifier for collapsed sidebar or tight mobile screens
-  &--compact {
-    gap: 0;
   }
 }

@@ -3,33 +3,33 @@ import { ref, computed, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { productService } from '@/services/productService';
 import type { Product } from '@/types/product';
-import { normalizeId } from '@/utils/normalization';
-import { buildProductFacts } from '@/utils/productFacts';
+import { getValidProductId } from '@/utils/product';
+import { toProductDetails } from '@/utils/productMapper';
 
 const route = useRoute();
 
-// ref variables are stored inside this component's instance
 const product = ref<Product | null>(null);
-const isLoading = ref(true);
+const isLoading = ref<boolean>(true);
 const errorMessage = ref<string | null>(null);
 
-// every detail box on the page; rows without a value (and boxes left empty) are dropped
-const factGroups = computed(() => (product.value ? buildProductFacts(product.value) : []));
+const detailGroups = computed(
+    () => (product.value ? toProductDetails(product.value) : [])
+);
 
-async function loadProduct(rawId: string | string[] | undefined) {
-	const id = normalizeId(rawId);
+async function loadProduct(productId: string | string[] | undefined) {
+	const normalizedProductId = getValidProductId(productId);
 	product.value = null;
 	isLoading.value = true;
 	errorMessage.value = null;
 
-	if (!id) {
+	if (!normalizedProductId) {
 		errorMessage.value = 'Product ID is missing.';
 		isLoading.value = false;
 		return;
 	};
 
 	try {
-		product.value = await productService.getProductById(id);
+		product.value = await productService.getProductById(normalizedProductId);
 		if (!product.value) {
 			errorMessage.value = 'Product not found.';
 		}
@@ -43,8 +43,9 @@ async function loadProduct(rawId: string | string[] | undefined) {
 // detects route.params.id change and runs the second parameter which is loadProduct with newId
 watch(
 	() => route.params.id,
-	(newId) => {
-		loadProduct(newId);
+	(newProductId) => {
+        console.log(newProductId)
+		loadProduct(newProductId);
 	},
 	{ immediate: true } // runs when component is created too
 );
@@ -52,7 +53,7 @@ watch(
 
 <template>
 	<section class="device-detail">
-		<he-back-link></he-back-link>
+		<he-back-link to="/">← BACK TO INDEX</he-back-link>
 
 		<div v-if="product">
 			<he-product-header :code="product.code" :category="product.category" :name="product.name"
@@ -64,22 +65,26 @@ watch(
 					<he-section-label label="OVERVIEW"></he-section-label>
 					<p class="device-detail__description">{{ product.description }}</p>
 
-					<he-section-label label="KEY SPECIFICATIONS"></he-section-label>
+					<he-section-label label="HIGHLIGHTS"></he-section-label>
 					<he-accordion :items="product.highlights" />
 				</div>
 
 				<aside class="device-detail__sidebar">
-					<he-section-label label="CONFIGURATION"></he-section-label>
+					<he-section-label label="PRICING"></he-section-label>
 					<p class="device-detail__spec-badge">{{ product.spec }}</p>
-					<he-price-display :price="product.price" :discount-percentage="product.discountPercentage"
-						variant="detailed" />
+					<he-price-display :price="product.price" :discount-percentage="product.discountPercentage"/>
 					<button type="button" class="device-detail__cta">ADD TO BAG</button>
 				</aside>
 			</div>
 
 			<div class="device-detail__facts">
-				<he-info-card v-for="group in factGroups" :key="group.label" :label="group.label" :rows="group.rows"
-					layout="split">
+				<he-info-card 
+                    v-for="group in detailGroups" 
+                    :key="group.label" 
+                    :label="group.label" 
+                    :rows="group.rows"
+					layout="split"
+                    >
 					<img v-if="group.image" class="device-detail__qr" :src="group.image" alt="QR code" />
 				</he-info-card>
 			</div>

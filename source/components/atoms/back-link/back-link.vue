@@ -1,14 +1,12 @@
 <script setup lang="ts">
-const props = withDefaults(
-	defineProps<{
-		to?: string | Record<string, unknown>;
-		label?: string;
-	}>(),
-	{
-		to: '/',
-		label: '← BACK TO INDEX'
-	}
-);
+interface Props {
+    to: string;
+    label?: string;
+};
+
+const props = withDefaults(defineProps<Props>(), {
+	label: '← BACK'
+});
 </script>
 
 <template>

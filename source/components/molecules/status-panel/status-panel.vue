@@ -1,20 +1,19 @@
 <script setup lang="ts">
-const props = withDefaults(
-	defineProps<{
-		loading?: boolean;
-		error?: string | null;
-		loadingText?: string;
-		empty?: boolean;
-		emptyText?: string;
-	}>(),
-	{
-		loading: false,
-		error: null,
-		loadingText: 'Loading...',
-		empty: false,
-		emptyText: 'No items found.'
-	}
-);
+interface Props {
+    loading?: boolean;
+    error?: string | null;
+    loadingText?: string;
+    empty?: boolean;
+    emptyText?: string;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+    loading: false,
+    error: null,
+    loadingText: 'Loading...',
+    empty: false,
+    emptyText: 'No items found.'
+});
 </script>
 
 <template>

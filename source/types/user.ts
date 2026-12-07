@@ -64,3 +64,7 @@ export type DemoAccount = Pick<
   User,
   "id" | "firstName" | "lastName" | "username" | "password" | "image" | "role"
 >;
+
+export type ProfileRow = { label: string; value: string | number | undefined };
+
+export type ProfileSection = { title: string; rows: ProfileRow[] };

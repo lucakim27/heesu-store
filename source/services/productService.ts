@@ -9,7 +9,7 @@ import type {
 import { ApiError } from "@/utils/apiError";
 import { toProduct, toProductsPage } from "@/utils/productMapper";
 import { API_BASE_URL as BASE_URL } from "@/constants/api";
-import { buildProductsUrl, buildSearchUrl } from "@/utils/productUrl";
+import { buildProductsUrl, buildSearchUrl } from "@/utils/url";
 
 let categoriesCache: Category[] | null = null;
 

@@ -9,12 +9,14 @@ import { ApiError } from "@/utils/apiError";
 type AuthContext = ActionContext<AuthState, RootState>;
 
 // used in two places: state, RESET_STATE
-const createInitialState = (): AuthState => ({
-  user: null,
-  isSigningIn: false,
-  errorMessage: null,
-  isAuthInitialized: false,
-});
+function createInitialState(): AuthState {
+    return {
+        isSigningIn: false,
+        errorMessage: null,
+        isAuthInitialized: false,
+        user: null,
+    };
+};
 
 export const authModule: Module<AuthState, RootState> = {
   namespaced: true, // add prefix to prevent clashing names with other modules such as "SET_USER"

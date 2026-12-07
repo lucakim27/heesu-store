@@ -5,7 +5,7 @@ import { PRINCIPLES, SPECS } from '@/data/about';
 
 <template>
   <section class="about-info">
-    <he-back-link></he-back-link>
+    <he-back-link to="/">← BACK TO INDEX</he-back-link>
 
     <header class="about-info__header">
       <p class="about-info__eyebrow">HEESU STORE · MANIFESTO (2026)</p>

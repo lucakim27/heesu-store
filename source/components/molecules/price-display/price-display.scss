@@ -1,26 +1,13 @@
 @use "@/scss/helpers/mixins" as *;
 
 .price-display {
-	// one line, used on product cards
-	&--compact {
-		@include mono-text($font-size-md, 600);
-		color: $color-text-primary;
-	}
-
-	&--compact &__old {
-		@include mono-text($font-size-sm, 400);
-		margin-left: $space-sm;
-		color: $color-text-secondary;
-	}
-
-	// big price with the discount underneath, used on the detail page
-	&--detailed &__price {
+	&__price {
 		@include mono-text($font-size-price, 700);
 		margin: 0 0 $space-sm;
 		color: $color-text-primary;
 	}
 
-	&--detailed &__discount {
+	&__discount {
 		@include mono-text($font-size-md, 600);
 		margin: 0 0 $space-lg;
 		color: $color-accent-red;

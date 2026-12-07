@@ -1,19 +1,18 @@
 <script setup lang="ts">
-const props = withDefaults(
-	defineProps<{
-		modelValue?: string;
-		id?: string;
-		placeholder?: string;
-	}>(),
-	{
-		modelValue: '',
-		id: '',
-		placeholder: 'Red Lipstick'
-	}
-);
+interface Props {
+    modelValue?: string;
+    id?: string;
+    placeholder?: string;
+};
+
+const props = withDefaults(defineProps<Props>(), {
+    modelValue: '',
+    id: '',
+    placeholder: 'Red Lipstick'
+});
 
 const emit = defineEmits<{
-	(event: 'update:modelValue', value: string): void;
+	(event: 'update:modelValue', userInput: string): void;
 }>();
 
 function onInput(event: Event) {

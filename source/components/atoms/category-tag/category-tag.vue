@@ -1,11 +1,9 @@
 <script setup lang="ts">
-const props = withDefaults(defineProps<{
-  label: string
-}>(), {
-  label: '',
-});
+defineProps<{
+    label: string;
+}>();
 </script>
 
 <template>
-  <span class="category-tag">{{ props.label }}</span>
+  <span class="category-tag">{{ label }}</span>
 </template>

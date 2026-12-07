@@ -1,28 +1,29 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useStore } from '@/store';
-import type { User } from '@/types/user';
+import type { User, ProfileSection } from '@/types/user';
 import { buildProfileSections } from '@/utils/profileSections';
-
-type Row = { label: string; value: string | number | undefined };
 
 const store = useStore();
 
-const isAuthInitialized = computed<boolean>(() => store.getters['auth/isAuthInitialized']);
-const user = computed<User | null>(() => store.getters['auth/currentUser']);
+const isAuthInitialized = computed<boolean>(
+    () => store.getters['auth/isAuthInitialized']
+);
 
-const clean = (rows: Row[]) =>
-	rows.filter((row) => row.value !== undefined && row.value !== '');
-const sections = computed(() =>
-	user.value ? buildProfileSections(user.value) : []
+const user = computed<User | null>(
+    () => store.getters['auth/currentUser']
+);
+
+const sections = computed<ProfileSection[]>(
+    () => user.value ? buildProfileSections(user.value) : []
 );
 </script>
 
 <template>
 	<section class="profile-details">
-		<he-back-link></he-back-link>
+		<he-back-link to="/">← BACK TO INDEX</he-back-link>
 
-		<!-- still asking the api who is signed in -->
+		<!-- loading authenticated user -->
 		<he-status-panel v-if="!isAuthInitialized" :loading="true" loading-text="Loading profile..."></he-status-panel>
 
 		<!-- logged out -->

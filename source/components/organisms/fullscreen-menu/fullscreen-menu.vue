@@ -1,14 +1,13 @@
 <script setup lang="ts">
 import { headerLinks } from '@/data/header';
 
-const props = withDefaults(
-	defineProps<{
-		isOpen?: boolean;
-	}>(),
-	{
-		isOpen: false
-	}
-);
+interface Props {
+    isOpen?: boolean;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+    isOpen: false
+});
 
 const emit = defineEmits<{
 	(event: 'close'): void;
@@ -22,13 +21,20 @@ function onClick() {
 <template>
 	<Transition name="menu-fade">
 		<div v-if="props.isOpen" class="fullscreen-menu" role="dialog" aria-modal="true">
-			<button type="button" class="close-btn" aria-label="Close Menu" @click="onClick">
+			<button 
+                type="button" 
+                class="close-btn" 
+                aria-label="Close Menu" 
+                @click="onClick">
 				✕
 			</button>
 
 			<ul class="menu-links">
 				<li v-for="link in headerLinks" :key="link.to">
-					<he-navigation-link variant="fullscreen" :to="link.to" :label="link.label"
+					<he-navigation-link 
+                        variant="fullscreen" 
+                        :to="link.to" 
+                        :label="link.label"
 						@click="onClick" />
 				</li>
 			</ul>

@@ -12,24 +12,28 @@ const username = ref('');
 const password = ref('');
 const demoAccounts = ref<DemoAccount[]>([]);
 
-const isSigningIn = computed<boolean>(() => store.getters['auth/isSigningIn']);
-const errorMessage = computed<string | null>(() => store.getters['auth/errorMessage']);
+const isSigningIn = computed<boolean>(
+    () => store.getters['auth/isSigningIn']
+);
+
+const errorMessage = computed<string | null>(
+    () => store.getters['auth/errorMessage']
+);
 
 onMounted(async () => {
 	store.commit('auth/SET_ERROR', null);
-
 	try {
 		demoAccounts.value = await userService.getDemoAccounts();
 	} catch {
 	}
 });
 
-const fillAccount = (account: DemoAccount) => {
+function fillAccount (account: DemoAccount) {
 	username.value = account.username;
 	password.value = account.password;
 };
 
-const handleSubmit = async () => {
+async function handleSubmit() {
 	try {
 		await store.dispatch('auth/login', {
 			username: username.value.trim(),
@@ -43,7 +47,7 @@ const handleSubmit = async () => {
 
 <template>
 	<section class="sign-in-form">
-		<he-back-link></he-back-link>
+		<he-back-link to="/">← BACK TO INDEX</he-back-link>
 
 		<div class="sign-in-form__card">
 			<header class="sign-in-form__header">

@@ -30,7 +30,7 @@ export function useProductsQuery() {
   function setPage(page: number, replace = false) {
     updateQuery(
       { category: selectedCategory.value, searchText: activeQuery.value, page },
-      replace,
+      replace
     );
   }
 

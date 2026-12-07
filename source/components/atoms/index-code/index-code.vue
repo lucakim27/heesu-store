@@ -1,12 +1,11 @@
 <script setup lang="ts">
-const props = withDefaults(
-	defineProps<{
-		code?: string;
-	}>(),
-	{
-		code: '',
-	}
-);
+interface Props {
+    code?: string;
+};
+
+const props = withDefaults(defineProps<Props>(), {
+    code: '',
+});
 </script>
 
 <template>

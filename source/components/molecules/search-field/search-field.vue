@@ -1,18 +1,14 @@
 <script setup lang="ts">
-const props = withDefaults(
-	defineProps<{
-		modelValue?: string;
-		inputId: string;
-		label?: string;
-		placeholder?: string;
-	}>(),
-	{
-		modelValue: '',
-		inputId: '',
-		label: 'Search',
-		placeholder: 'Enter here...'
-	}
-);
+interface Props {
+    modelValue?: string;
+    inputId: string;
+    label: string;
+    placeholder: string;
+};
+
+const props = withDefaults(defineProps<Props>(), {
+    modelValue: ''
+});
 
 const emit = defineEmits<{
 	(event: 'update:modelValue', value: string): void;
@@ -26,13 +22,13 @@ function onChildUpdate(value: string) {
 <template>
 	<div class="search-field">
 		<he-input-label 
-			:for-id="props.inputId" 
-			:label="props.label" 
+			:for-id="inputId" 
+			:label="label" 
 		/>
 		<he-search-input 
-			:id="props.inputId" 
+			:id="inputId" 
 			:model-value="props.modelValue" 
-			:placeholder="props.placeholder"
+			:placeholder="placeholder"
 			@update:model-value="onChildUpdate" 
 		/>
 	</div>

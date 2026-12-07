@@ -42,12 +42,12 @@
 	}
 
 	// label above the value
-	&--stacked &__list {
+	&__list {
 		display: flex;
 		flex-direction: column;
 	}
 
-	&--stacked &__row {
+	&__row {
 		display: flex;
 		flex-direction: column;
 		gap: $space-xs;
@@ -64,7 +64,7 @@
 		}
 	}
 
-	&--stacked &__label {
+	&__label {
 		@include mono-text($font-size-xs, 600, true);
 	}
 }

@@ -7,14 +7,18 @@ interface Props {
 };
 
 withDefaults(defineProps<Props>(), {
-	groupName: ''
+	groupName: ""
 });
 </script>
 
 <template>
 	<div class="accordion-wrapper">
-		<details v-for="(item, index) in items" :key="index" :name="groupName || undefined"
+		<details 
+            v-for="(item, index) in items" 
+            :key="index" 
+            :name="groupName"
 			class="accordion-item">
+
 			<summary class="accordion-header">
 				{{ item.title }}
 			</summary>

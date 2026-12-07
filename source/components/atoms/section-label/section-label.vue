@@ -1,12 +1,11 @@
 <script setup lang="ts">
-const props = withDefaults(
-	defineProps<{
-		label?: string;
-	}>(),
-	{
-		label: '',
-	}
-);
+interface Props {
+    label?: string;
+};
+
+const props = withDefaults(defineProps<Props>(), {
+    label: '',
+});
 </script>
 
 <template>

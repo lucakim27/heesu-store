@@ -1,14 +1,24 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 
-const isMenuOpen = ref(false);
-const toggleMenu = () => { isMenuOpen.value = !isMenuOpen.value; };
-const closeMenu = () => { isMenuOpen.value = false; };
+const isMenuOpen = ref<boolean>(false);
+
+function toggleMenu() { 
+    isMenuOpen.value = !isMenuOpen.value; 
+};
+
+function closeMenu () { 
+    isMenuOpen.value = false; 
+};
 </script>
 
 <template>
 	<div class="hamburger-menu">
-		<button type="button" class="hamburger" aria-label="Toggle navigation menu" :aria-expanded="isMenuOpen"
+		<button 
+            type="button" 
+            class="hamburger" 
+            aria-label="Toggle navigation menu" 
+            :aria-expanded="isMenuOpen"
 			@click="toggleMenu">
 			<span></span>
 			<span></span>

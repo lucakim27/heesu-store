@@ -6,23 +6,35 @@ const props = defineProps<{
 	alt: string;
 }>();
 
-const activeIndex = ref(0);
+const currentIndex = ref(0);
 
-const activeImage = computed(() => props.images[activeIndex.value] ?? '');
+const currentImage = computed(
+    () => props.images[currentIndex.value]
+);
 
-watch(() => props.images, () => {
-	activeIndex.value = 0;
-});
+watch(
+    () => props.images, 
+    () => { currentIndex.value = 0; }
+);
 </script>
 
 <template>
 	<div v-if="props.images.length" class="image-gallery">
-		<img class="image-gallery__image" :src="activeImage" :alt="props.alt" />
+		<img 
+            class="image-gallery__image" 
+            :src="currentImage" 
+            :alt="props.alt" 
+        />
 
 		<ul v-if="props.images.length > 1" class="image-gallery__thumbs">
 			<li v-for="(image, index) in props.images" :key="image">
-				<button type="button" class="image-gallery__thumb" :class="{ 'is-active': index === activeIndex }"
-					:aria-label="`Show image ${index + 1}`" @click="activeIndex = index">
+				<button 
+                    type="button" 
+                    class="image-gallery__thumb" 
+                    :class="{ 'is-current': index === currentIndex }"
+					:aria-label="`Show image ${index + 1}`" 
+                    @click="currentIndex = index">
+
 					<img :src="image" :alt="`${props.alt} ${index + 1}`" />
 				</button>
 			</li>

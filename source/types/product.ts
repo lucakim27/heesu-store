@@ -20,13 +20,13 @@ export interface Product {
   reviews: ProductReview[];
   meta?: ProductMeta;
   images: string[];
-}
+};
 
 export interface ProductDimensions {
   width: number;
   height: number;
   depth: number;
-}
+};
 
 export interface ProductReview {
   rating: number;
@@ -34,14 +34,14 @@ export interface ProductReview {
   date: string;
   reviewerName: string;
   reviewerEmail: string;
-}
+};
 
 export interface ProductMeta {
   createdAt: string;
   updatedAt: string;
   barcode: string;
   qrCode: string;
-}
+};
 
 export interface DummyJsonProduct {
   id: number;
@@ -66,36 +66,33 @@ export interface DummyJsonProduct {
   warrantyInformation?: string;
   shippingInformation?: string;
   returnPolicy?: string;
-}
+};
 
 export interface DummyProductsResponse {
   products: DummyJsonProduct[];
   total: number;
   skip: number;
   limit: number;
-}
+};
 
 export interface Category {
   slug: string;
   name: string;
   url: string;
-}
+};
 
 export interface ProductsQuery {
   category?: string;
   searchText?: string;
   page?: number;
-}
+};
 
 export interface ProductsPage {
   products: Product[];
   total: number;
-}
+};
 
 export interface ProductHighlight {
   title: string;
   content?: string;
-}
-
-// compact: one line for cards; detailed: big price with the discount underneath
-export type PriceDisplayVariant = "compact" | "detailed";
+};

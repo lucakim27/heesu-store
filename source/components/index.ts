@@ -13,7 +13,7 @@ const modules = {
 	...organismModules
 };
 
-const install = (app: App) => {
+function install(app: App) {
 	for (const [path, componentConfig] of Object.entries(modules)) {
 		const modulePath = path
 			.replace(/^\.\//, '')

@@ -1,18 +1,16 @@
 <script setup lang="ts">
-const props = withDefaults(
-	defineProps<{
-		forId?: string;
-		label?: string;
-	}>(),
-	{
-		forId: '',
-		label: 'Search:'
-	}
-);
+interface Props {
+    forId: string;
+    label?: string;
+};
+
+const props = withDefaults(defineProps<Props>(), {
+    label: 'Search:'
+});
 </script>
 
 <template>
-	<label :for="props.forId" class="input-label">
+	<label :for="forId" class="input-label">
 		<slot>{{ props.label }}</slot>
 	</label>
 </template>

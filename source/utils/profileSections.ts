@@ -1,10 +1,8 @@
-import type { User } from "@/types/user";
+import type { User, ProfileRow, ProfileSection } from "@/types/user";
 
-export type ProfileRow = { label: string; value: string | number | undefined };
-export type ProfileSection = { title: string; rows: ProfileRow[] };
-
-const clean = (rows: ProfileRow[]): ProfileRow[] =>
-  rows.filter((row) => row.value !== undefined && row.value !== "");
+function clean(rows: ProfileRow[]): ProfileRow[] {
+    return rows.filter((row) => row.value !== undefined && row.value !== "");
+}
 
 export function buildProfileSections(user: User): ProfileSection[] {
   return [
