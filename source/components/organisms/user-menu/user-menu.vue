@@ -2,6 +2,9 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useStore } from '@/store';
 import type { User } from '@/types/user';
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
 
 interface Props {
 	type?: 'desktop' | 'mobile';
@@ -76,6 +79,7 @@ async function handleSignOut() {
 	handleSelect();
 	try {
 		await store.dispatch('auth/logout');
+		router.push('/');
 	} catch {
 		window.alert("Couldn't sign you out. Please try again.");
 	}
