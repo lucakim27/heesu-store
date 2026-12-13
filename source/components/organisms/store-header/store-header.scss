@@ -16,7 +16,7 @@
     overflow-x: auto;
     scrollbar-width: none;
     align-items: center;
-    gap: 1.2rem;
+    gap: $space-sm;
   }
 
   &__actions {
