@@ -106,8 +106,13 @@ export const authModule: Module<AuthState, RootState> = {
 					await authService.refresh();
 					commit("SET_USER", await userService.getCurrentUser());
 				}
-			} catch {
-				commit("CLEAR_AUTH");
+			} catch (error) {
+				if (
+					error instanceof ApiError &&
+					(error.status === 401 || error.status === 403)
+				) {
+					commit("CLEAR_AUTH");
+				}
 			} finally {
 				commit("SET_AUTH_INITIALIZED", true);
 			}

@@ -10,8 +10,12 @@ app.use(store, storeKey);
 app.use(router);
 app.use(GlobalComponents);
 
-// ask the api who is signed in (the token cookies are sent automatically);
-// the action never throws: no valid session just leaves the user empty and marks auth as initialized
-store.dispatch('auth/fetchUser').catch(() => {});
+store.dispatch('auth/fetchUser');
+
+document.addEventListener('visibilitychange', () => {
+	if (document.visibilityState === 'visible' && store.getters['auth/isLoggedIn']) {
+		store.dispatch('auth/fetchUser');
+	}
+});
 
 app.mount('#app');
