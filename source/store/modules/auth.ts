@@ -67,23 +67,22 @@ export const authModule: Module<AuthState, RootState> = {
   },
 
   actions: {
-    async login(
-      { commit, dispatch, getters }: AuthContext,
-      { username, password }: LoginPayload,
-    ) {
+    async login({ commit, dispatch, getters }: AuthContext, { username, password }: LoginPayload) {
       commit("SET_SIGNING_IN", true);
       commit("SET_ERROR", null);
       try {
         await authService.login(username, password);
         await dispatch("fetchUser");
-        if (!getters.isLoggedIn) throw new Error("No user after sign in"); // edge case where login is successful but fetchUser fails
+        if (!getters.isLoggedIn) { 
+            // edge case where login is successful but fetchUser fails
+            throw new Error("No user after sign in");
+        };
       } catch (error) {
         commit("CLEAR_AUTH");
-        commit(
-          "SET_ERROR",
-          error instanceof ApiError && error.status === 400
+        commit("SET_ERROR",
+            error instanceof ApiError && error.status === 400
             ? "Invalid username or password."
-            : "Failed to sign in. Please try again.",
+            : "Failed to sign in. Please try again."
         );
         throw error;
       } finally {
@@ -96,9 +95,7 @@ export const authModule: Module<AuthState, RootState> = {
         try {
           commit("SET_USER", await userService.getCurrentUser());
         } catch (error) {
-          const expired =
-            error instanceof ApiError &&
-            (error.status === 401 || error.status === 403);
+          const expired = error instanceof ApiError && (error.status === 401 || error.status === 403);
           if (!expired) throw error;
           await authService.refresh();
           commit("SET_USER", await userService.getCurrentUser());
@@ -120,6 +117,6 @@ export const authModule: Module<AuthState, RootState> = {
       } finally {
         commit("CLEAR_AUTH"); // the user is cleared even if the request failed
       }
-    },
-  },
+    }
+  }
 };

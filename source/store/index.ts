@@ -9,13 +9,13 @@ export const store = createStore<RootState>({
   actions: {
     reset({ dispatch }) {
       return Promise.all(
-        Object.keys(modules).map((key) => dispatch(`${key}/resetState`)),
+        Object.keys(modules).map((key) => dispatch(`${key}/resetState`))
       );
-    },
+    }
   },
-  modules,
+  modules
 });
 
 export function useStore() {
   return baseUseStore(storeKey);
-}
+};

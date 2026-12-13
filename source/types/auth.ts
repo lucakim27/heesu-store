@@ -12,11 +12,6 @@ export interface DummyLoginResponse {
   refreshToken: string;
 }
 
-export interface DummyRefreshResponse {
-  accessToken: string;
-  refreshToken: string;
-}
-
 export interface AuthState {
   user: User | null;
   isSigningIn: boolean;

@@ -23,7 +23,9 @@ const total = ref(0);
 const isLoading = ref(true);
 const errorMessage = ref<string | null>(null);
 
-const totalPages = computed(() => Math.ceil(total.value / PAGE_SIZE));
+const totalPages = computed(
+    () => Math.ceil(total.value / PAGE_SIZE)
+);
 
 let controller: AbortController | null = null;
 
@@ -40,12 +42,13 @@ async function loadProducts() {
 			{ category: selectedCategory.value, searchText: activeQuery.value, page: currentPage.value },
 			current.signal
 		);
+
 		products.value = result.products;
 		total.value = result.total;
 
 		if (!result.products.length && result.total > 0 && currentPage.value > totalPages.value) {
 			setPage(totalPages.value, true);
-		}
+		};
 	} catch {
 		if (current.signal.aborted) return;
 		products.value = [];
@@ -53,18 +56,20 @@ async function loadProducts() {
 		errorMessage.value = 'Failed to load products.';
 	} finally {
 		if (controller === current) isLoading.value = false;
-	}
-}
+	};
+};
 
 function changePage(page: number) {
 	setPage(page);
 	window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+};
 
 watch(
 	[selectedCategory, activeQuery, currentPage],
 	() => {
-		if (route.name === 'home') loadProducts();
+		if (route.name === 'home') {
+            loadProducts();
+        };
 	},
 	{ immediate: true }
 );
@@ -101,20 +106,18 @@ onUnmounted(() => {
 						type="button" 
 						class="product-index__filter-btn"
 						:class="{ 'is-active': !selectedCategory && !activeQuery }" 
-						@click="setCategory('')"
-					>
+						@click="setCategory('')">
 						All
 					</button>
-					<button 
-						v-for="cat in categories" 
-						:key="cat.slug" 
+                    <button 
+						v-for="category in categories" 
+						:key="category.slug" 
 						type="button" 
 						class="product-index__filter-btn"
-						:class="{ 'is-active': selectedCategory === cat.slug && !activeQuery }"
-						@click="setCategory(cat.slug)"
-					>
-						{{ cat.name }}
-					</button>
+						:class="{ 'is-active': selectedCategory === category.slug && !activeQuery }"
+						@click="setCategory(category.slug)">
+                        {{ category.name }}
+                   </button>
 				</div>
 			</div>
 		</header>
