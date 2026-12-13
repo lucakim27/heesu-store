@@ -8,7 +8,6 @@ import { ApiError } from "@/utils/apiError";
 
 type AuthContext = ActionContext<AuthState, RootState>;
 
-// used in two places: state, RESET_STATE
 function createInitialState(): AuthState {
 	return {
 		isSigningIn: false,
@@ -57,13 +56,7 @@ export const authModule: Module<AuthState, RootState> = {
 		},
 		SET_AUTH_INITIALIZED(state: AuthState, isAuthInitialized: boolean) {
 			state.isAuthInitialized = isAuthInitialized;
-		},
-		// back to the starting values, except isAuthInitialized
-		RESET_STATE(state: AuthState) {
-			Object.assign(state, createInitialState(), {
-				isAuthInitialized: state.isAuthInitialized,
-			});
-		},
+		}
 	},
 
 	actions: {
@@ -118,13 +111,9 @@ export const authModule: Module<AuthState, RootState> = {
 			}
 		},
 
-		resetState({ commit }: AuthContext) {
-			commit("RESET_STATE");
-		},
-
 		async logout({ commit }: AuthContext) {
 			await authService.logout();
 			commit("CLEAR_AUTH");
-		},
+		}
 	},
 };
