@@ -37,12 +37,12 @@ const fullName = computed(
     () => user.value ? `${user.value.firstName} ${user.value.lastName}` : ''
 );
 
-function toggle() { 
-    isOpen.value = !isOpen.value; 
+function toggle() {
+    isOpen.value = !isOpen.value;
 };
 
-function close() { 
-    isOpen.value = false; 
+function close() {
+    isOpen.value = false;
 };
 
 // close on outside click
@@ -72,10 +72,14 @@ function handleSelect() {
 	emit('select');
 };
 
-function handleSignOut() {
-	store.dispatch('auth/logout');
+async function handleSignOut() {
 	handleSelect();
-};
+	try {
+		await store.dispatch('auth/logout');
+	} catch {
+		window.alert("Couldn't sign you out. Please try again.");
+	}
+}
 </script>
 
 <template>
@@ -85,12 +89,12 @@ function handleSignOut() {
 				<he-navigation-link v-if="!isLoggedIn" to="/sign-in" label="Sign in" />
 
 				<template v-else>
-					<button 
-                        ref="trigger" 
-                        type="button" 
-                        class="user-menu__trigger" 
+					<button
+                        ref="trigger"
+                        type="button"
+                        class="user-menu__trigger"
                         aria-haspopup="menu"
-						:aria-expanded="isOpen" 
+						:aria-expanded="isOpen"
                         :aria-label="fullName ? `Account menu for ${fullName}` : 'Account menu'"
 						@click="toggle">
 						<img v-if="user" class="user-menu__avatar" :src="user.image" alt="" />
@@ -106,17 +110,17 @@ function handleSignOut() {
 								<span v-else class="user-menu__summary-email">Loading...</span>
 							</div>
 
-							<router-link 
-                                to="/profile" 
-                                class="user-menu__item" 
-                                role="menuitem" 
+							<router-link
+                                to="/profile"
+                                class="user-menu__item"
+                                role="menuitem"
                                 @click="handleSelect">
 								Profile
 							</router-link>
-							<button 
-                                type="button" 
-                                class="user-menu__item" 
-                                role="menuitem" 
+							<button
+                                type="button"
+                                class="user-menu__item"
+                                role="menuitem"
                                 @click="handleSignOut">
 								Sign out
 							</button>
@@ -138,10 +142,10 @@ function handleSignOut() {
 				<button type="button" class="user-menu__item" @click="handleSignOut">Sign out</button>
 			</template>
 
-			<router-link 
-                v-else-if="isAuthInitialized" 
-                to="/sign-in" 
-                class="user-menu__item" 
+			<router-link
+                v-else-if="isAuthInitialized"
+                to="/sign-in"
+                class="user-menu__item"
                 @click="handleSelect">
                 Sign in
             </router-link>
