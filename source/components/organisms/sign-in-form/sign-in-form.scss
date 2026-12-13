@@ -142,4 +142,11 @@
 		@include mono-text($font-size-sm, 400);
 		color: $color-text-secondary;
 	}
+
+	&__demo-note {
+		@include mono-text(1rem, 400);
+		margin: -$space-sm 0 0;
+		line-height: $line-height-normal;
+		color: $color-text-secondary;
+	}
 }

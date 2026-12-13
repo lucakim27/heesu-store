@@ -23,6 +23,7 @@ const routes: RouteRecordRaw[] = [
     path: "/profile",
     name: "profile",
     component: () => import("@/views/profile.vue"),
+	meta: { requiresAuth: true }
   },
   {
     path: "/sign-in",
@@ -53,11 +54,13 @@ function waitUntilAuthInitialized(): Promise<void> {
 }
 
 router.beforeEach(async (to) => {
-  if (!to.meta.guestOnly) return true;
+  if (!to.meta.guestOnly && !to.meta.requiresAuth) return true;
 
   await waitUntilAuthInitialized();
+  const isLoggedIn = store.getters["auth/isLoggedIn"];
 
-  if (store.getters["auth/isLoggedIn"]) return { name: "home" };
+  if (to.meta.guestOnly && isLoggedIn) return { name: "home" };
+  if (to.meta.requiresAuth && !isLoggedIn) return { name: "sign-in" };
 
   return true;
 });

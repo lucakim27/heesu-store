@@ -5,7 +5,11 @@
 export {};
 
 declare module "vue-router" {
-  interface RouteMeta {
-    guestOnly?: boolean;
-  }
+	interface RouteMeta {
+		guestOnly?: boolean;
+	}
+	interface RouteMeta {
+		guestOnly?: boolean;
+		requiresAuth?: boolean;
+	}
 }

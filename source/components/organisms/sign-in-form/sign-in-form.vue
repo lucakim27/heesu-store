@@ -78,6 +78,9 @@ async function handleSubmit() {
 
 			<div v-if="demoAccounts.length" class="sign-in-form__demo">
 				<he-section-label label="DEMO ACCOUNTS"></he-section-label>
+				<p class="sign-in-form__demo-note">
+					Demo only: these are public DummyJSON test accounts. Selecting one fills in its password.
+				</p>
 				<ul class="sign-in-form__demo-list">
 					<li v-for="account in demoAccounts" :key="account.id">
 						<button type="button" class="sign-in-form__demo-item" @click="fillAccount(account)">
