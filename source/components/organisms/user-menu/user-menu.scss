@@ -87,7 +87,6 @@
   // desktop: avatar at the far right of the header, hidden once the hamburger takes over
   &--desktop {
     display: none;
-    margin: 0 $space-md;
 
     @include tablet {
       display: block;
