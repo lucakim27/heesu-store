@@ -4,7 +4,47 @@ import vue from "@vitejs/plugin-vue";
 import vueDevTools from "vite-plugin-vue-devtools";
 
 const REFRESH_COOKIE_MAX_AGE_SECONDS = 30 * 24 * 60 * 60;
-const AUTH_BODY_PATH = /\/auth\/(login|refresh)/;
+
+const TOKEN_BODY_PATH = /\/auth\/(login|refresh)(\?|$)/;
+
+const USER_BODY_PATH = /\/auth\/me(\?|$)/;
+
+const USER_FIELDS = [
+	"id",
+	"firstName",
+	"lastName",
+	"maidenName",
+	"age",
+	"gender",
+	"email",
+	"phone",
+	"username",
+	"birthDate",
+	"image",
+	"university",
+	"role"
+];
+const USER_ADDRESS_FIELDS = ["address", "city", "state", "postalCode", "country"];
+const USER_COMPANY_FIELDS = ["name", "title", "department"];
+
+type JsonObject = Record<string, unknown>;
+
+const pickFields = (source: unknown, fields: string[]): JsonObject => {
+	const object: JsonObject =
+		typeof source === "object" && source !== null ? (source as JsonObject) : {};
+
+	return Object.fromEntries(
+		fields
+			.filter((field) => field in object)
+			.map((field) => [field, object[field]])
+	);
+};
+
+const pickUserFields = (user: JsonObject): JsonObject => ({
+	...pickFields(user, USER_FIELDS),
+	address: pickFields(user.address, USER_ADDRESS_FIELDS),
+	company: pickFields(user.company, USER_COMPANY_FIELDS)
+});
 
 const extendRefreshCookie = (cookie: string): string => {
 	const expiresAt = new Date(
@@ -83,7 +123,9 @@ export default defineConfig({
 						}
 
 						const url = req.url ?? "";
-						if (!AUTH_BODY_PATH.test(url)) {
+						const isTokenBody = TOKEN_BODY_PATH.test(url);
+						const isUserBody = USER_BODY_PATH.test(url);
+						if (!isTokenBody && !isUserBody) {
 							res.writeHead(proxyRes.statusCode ?? 500, headers);
 							proxyRes.pipe(res);
 							return;
@@ -93,14 +135,23 @@ export default defineConfig({
 						proxyRes.on("data", (chunk) => chunks.push(chunk));
 						proxyRes.on("end", () => {
 							let body = Buffer.concat(chunks);
+							const status = proxyRes.statusCode ?? 500;
 							try {
-								const json = JSON.parse(body.toString("utf8"));
-								delete json.accessToken;
-								delete json.refreshToken;
-								delete json.token;
+								let json = JSON.parse(body.toString("utf8"));
+								if (isTokenBody) {
+									delete json.accessToken;
+									delete json.refreshToken;
+									delete json.token;
+								}
+
+								if (isUserBody && status >= 200 && status < 300) {
+									json = pickUserFields(json);
+								}
 								body = Buffer.from(JSON.stringify(json));
 							} catch {
+
 							}
+							delete headers["transfer-encoding"];
 							headers["content-length"] = String(body.length);
 							res.writeHead(proxyRes.statusCode ?? 500, headers);
 							res.end(body);

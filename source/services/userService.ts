@@ -1,6 +1,7 @@
 import type { DemoAccount, User } from "@/types/user";
 import { API_BASE_URL, DEMO_ACCOUNTS_LIMIT } from "@/constants/api";
 import { ApiError } from "@/utils/apiError";
+import { toUser } from "@/utils/userMapper";
 
 export const userService = {
   async getCurrentUser(): Promise<User> {
@@ -16,7 +17,7 @@ export const userService = {
       );
     }
 
-    return (await response.json()) as User;
+    return toUser((await response.json()) as User);
   },
 
   async getDemoAccounts(limit = DEMO_ACCOUNTS_LIMIT): Promise<DemoAccount[]> {
