@@ -24,7 +24,8 @@ onMounted(async () => {
 	store.commit('auth/SET_ERROR', null);
 	try {
 		demoAccounts.value = await userService.getDemoAccounts();
-	} catch {
+	} catch(error) {
+		console.warn('Failed to load demo accounts:', error);
 	}
 });
 
@@ -41,6 +42,7 @@ async function handleSubmit() {
 		});
 		router.replace('/'); // prevent going back after login
 	} catch {
+		// the login action has already set errorMessage which the form shows
 	}
 };
 </script>
