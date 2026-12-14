@@ -100,25 +100,63 @@
 		list-style: none;
 	}
 
+	&__demo-row {
+		display: flex;
+		align-items: center;
+		gap: $space-md;
+		padding-right: $space-sm;
+		border-top: $border-thin;
+		transition: background-color $transition-fast;
+
+		&:hover {
+			background-color: $color-bg-subtle;
+		}
+	}
+
 	&__demo-item {
 		display: grid;
 		grid-template-columns: $avatar-sm 1fr;
 		column-gap: $space-md;
 		align-items: center;
-		width: 100%;
+		flex: 1;
+		min-width: 0;
 		padding: $space-sm 0;
 		font: inherit;
 		text-align: left;
 		color: inherit;
 		background: none;
 		border: none;
-		border-top: $border-thin;
 		cursor: pointer;
-		transition: background-color $transition-fast;
+
+		&:focus-visible {
+			background-color: $color-bg-subtle;
+		}
+	}
+
+	&__demo-remove {
+		@include mono-text($font-size-lg, 400);
+		display: flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		width: $avatar-sm;
+		height: $avatar-sm;
+		padding: 0;
+		line-height: 1;
+		color: $color-text-secondary;
+		background-color: $color-bg-primary;
+		border: $border-thin;
+		cursor: pointer;
+		transition:
+			color $transition-fast,
+			background-color $transition-fast,
+			border-color $transition-fast;
 
 		&:hover,
 		&:focus-visible {
-			background-color: $color-bg-subtle;
+			color: $color-text-inverse;
+			background-color: $color-text-primary;
+			border-color: $color-border-strong;
 		}
 	}
 

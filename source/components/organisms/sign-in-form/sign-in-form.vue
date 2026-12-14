@@ -1,5 +1,5 @@
-<script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+6<script setup lang="ts">
+import { computed, onMounted, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { useStore } from '@/store';
 import { userService } from '@/services/userService';
@@ -29,9 +29,15 @@ onMounted(async () => {
 	}
 });
 
-function fillAccount (account: DemoAccount) {
-	username.value = account.username;
-	password.value = account.password;
+function fillDemoAccount(acc_username: string, acc_password: string) {
+	username.value = acc_username;
+	password.value = acc_password;
+};
+
+function removeDemoAccount(account_id: number) {
+	demoAccounts.value = demoAccounts.value.filter(
+		(account) => account.id !== account_id
+	);
 };
 
 async function handleSubmit() {
@@ -82,11 +88,16 @@ async function handleSubmit() {
 					Demo only: these are public DummyJSON test accounts. Selecting one fills in its password.
 				</p>
 				<ul class="sign-in-form__demo-list">
-					<li v-for="account in demoAccounts" :key="account.id">
-						<button type="button" class="sign-in-form__demo-item" @click="fillAccount(account)">
+					<li v-for="account in demoAccounts" :key="account.id" class="sign-in-form__demo-row">
+						<button type="button" class="sign-in-form__demo-item" @click="fillDemoAccount(account.username, account.password)">
 							<img class="sign-in-form__demo-image" :src="account.image" alt="" />
 							<span class="sign-in-form__demo-name">{{ account.firstName }} {{ account.lastName }}</span>
 							<span class="sign-in-form__demo-meta">{{ account.username }} · {{ account.role }}</span>
+						</button>
+						<button type="button" class="sign-in-form__demo-remove"
+							:aria-label="`Remove ${account.firstName} ${account.lastName} from the list`"
+							@click="removeDemoAccount(account.id)">
+							<span aria-hidden="true">×</span>
 						</button>
 					</li>
 				</ul>
