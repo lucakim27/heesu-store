@@ -9,9 +9,9 @@ const props = withDefaults(defineProps<Props>(), {
 </script>
 
 <template>
-  <RouterLink :to="props.to" class="logo" aria-label="Heesu Store">
+  <RouterLink :to="props.to" class="logo" :aria-label="$i18n('brand', 'name')">
     <span class="logo__wordmark">
-      <span class="logo__title">Heesu Store</span>
+      <span class="logo__title">{{ $i18n('brand', 'name') }}</span>
     </span>
   </RouterLink>
 </template>

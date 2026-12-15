@@ -32,7 +32,7 @@ watch(
                     type="button" 
                     class="image-gallery__thumb" 
                     :class="{ 'is-current': index === currentIndex }"
-					:aria-label="`Show image ${index + 1}`" 
+					:aria-label="$i18n('product', 'showImage', { number: index + 1 })" 
                     @click="currentIndex = index">
 
 					<img :src="image" :alt="`${props.alt} ${index + 1}`" />

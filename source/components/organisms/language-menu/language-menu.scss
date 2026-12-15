@@ -1,0 +1,94 @@
+@use "@/scss/helpers/mixins" as *;
+
+.language-menu {
+  position: relative;
+
+  &__trigger {
+    @include mono-text($font-size-md, 600, true);
+    display: inline-flex;
+    align-items: center;
+    gap: $space-xs;
+    padding: $space-sm $space-md;
+    line-height: inherit;
+    color: $color-text-secondary;
+    background: none;
+    border: none;
+    border-radius: $radius-pill;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      color $transition-fast,
+      background-color $transition-fast;
+
+    &:hover,
+    &:focus-visible,
+    &[aria-expanded="true"] {
+      color: $color-text-primary;
+      background-color: $color-bg-tag;
+    }
+  }
+
+  &__item {
+    @include mono-text($font-size-md, 600);
+    padding: $space-sm $space-md;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  &--desktop {
+    display: none;
+    margin-left: $space-sm; // same spacing as between the nav links
+
+    @include desktop {
+      display: block;
+    }
+
+    .language-menu__list {
+      position: absolute;
+      top: calc(100% + #{$space-sm});
+      right: 0;
+      z-index: $z-dropdown;
+      min-width: $dropdown-min-width;
+      background-color: $color-bg-primary;
+      border: $border-thin;
+      box-shadow: $shadow-dropdown;
+    }
+
+    .language-menu__item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      color: $color-text-secondary;
+
+      &:hover,
+      &:focus-visible,
+      &.is-active {
+        color: $color-text-primary;
+        background-color: $color-bg-subtle;
+      }
+    }
+  }
+
+  // inside the fullscreen menu
+  &--mobile {
+    width: min(28rem, 80vw);
+    padding-top: $space-xl;
+    border-top: 1px solid $color-border-on-dark;
+
+    .language-menu__list {
+      display: flex;
+      justify-content: center;
+      gap: $space-md;
+    }
+
+    .language-menu__item {
+      color: $color-text-inverse;
+      border: 1px solid transparent;
+
+      &.is-active {
+        border-color: $color-border-on-dark-strong;
+      }
+    }
+  }
+}

@@ -78,8 +78,8 @@ export const authModule: Module<AuthState, RootState> = {
 				commit(
 					"SET_ERROR",
 					error instanceof ApiError && error.status === 400
-						? "Invalid username or password."
-						: "Failed to sign in. Please try again.",
+						? "errors.invalidCredentials"
+						: "errors.failed",
 				);
 				throw error;
 			} finally {

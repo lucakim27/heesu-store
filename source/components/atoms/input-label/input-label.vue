@@ -4,13 +4,11 @@ interface Props {
     label?: string;
 };
 
-const props = withDefaults(defineProps<Props>(), {
-    label: 'Search:'
-});
+const props = defineProps<Props>();
 </script>
 
 <template>
 	<label :for="forId" class="input-label">
-		<slot>{{ props.label }}</slot>
+		<slot>{{ props.label ?? $i18n('products', 'searchLabel') }}</slot>
 	</label>
 </template>

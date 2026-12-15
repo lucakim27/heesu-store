@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { headerLinks } from '@/data/header';
+import LanguageMenu from '@/components/organisms/language-menu/language-menu.vue';
 
 interface Props {
     isOpen?: boolean;
@@ -24,7 +25,7 @@ function onClick() {
 			<button 
                 type="button" 
                 class="close-btn" 
-                aria-label="Close Menu" 
+                :aria-label="$i18n('nav', 'closeMenu')" 
                 @click="onClick">
 				✕
 			</button>
@@ -34,10 +35,12 @@ function onClick() {
 					<he-navigation-link 
                         variant="fullscreen" 
                         :to="link.to" 
-                        :label="link.label"
+                        :label="$i18n('nav', link.label)"
 						@click="onClick" />
 				</li>
 			</ul>
+
+			<LanguageMenu type="mobile" />
 
 			<he-user-menu type="mobile" @select="onClick" />
 		</div>

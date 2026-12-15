@@ -20,7 +20,7 @@ const discountedPrice = computed(() =>
 	<div class="price-display">
         <p class="price-display__price">${{ props.price }}</p>
         <p v-if="discountedPrice" class="price-display__discount">
-            -{{ props.discountPercentage }}% · now ${{ discountedPrice }}
+            -{{ props.discountPercentage }}% · {{ $i18n('product', 'now', { price: discountedPrice }) }}
         </p>
 	</div>
 </template>

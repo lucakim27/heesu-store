@@ -11,9 +11,9 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
     loading: false,
     error: null,
-    loadingText: 'Loading...',
+    loadingText: undefined,
     empty: false,
-    emptyText: 'No items found.',
+    emptyText: undefined,
     isRetryable: false
 });
 
@@ -31,7 +31,7 @@ function onClickRetry() {
 		<div v-if="props.loading" class="status-panel status-panel--loading" role="status" aria-live="polite">
 			<slot name="loading">
 				<span class="status-panel__spinner" aria-hidden="true" />
-				<span>{{ props.loadingText }}</span>
+				<span>{{ props.loadingText ?? $i18n('common', 'loading') }}</span>
 			</slot>
 		</div>
 
@@ -42,13 +42,13 @@ function onClickRetry() {
                     v-if="props.isRetryable" 
                     class="status-panel__retry" 
                     @click="onClickRetry">
-                    retry
+                    {{ $i18n('product', 'retry') }}
                 </button>
             </slot>
         </div>
 
 		<p v-else-if="props.empty" class="status-panel status-panel--empty">
-			<slot name="empty">{{ props.emptyText }}</slot>
+			<slot name="empty">{{ props.emptyText ?? $i18n('common', 'noItems') }}</slot>
 		</p>
 
 		<slot v-else />

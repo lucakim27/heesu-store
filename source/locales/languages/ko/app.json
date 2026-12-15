@@ -1,0 +1,101 @@
+{
+  "about": {
+    "contact": "문의하기",
+    "greeting": "안녕 {{name}}!",
+    "minLength": "내용은 최소 {{min}}자 이상이어야 합니다.",
+    "back": "← 홈으로 돌아가기",
+    "eyebrow": "희수 스토어 · 우리의 선언 (2026)",
+    "title": "일상의 쇼핑을 다시 간편하게.",
+    "philosophy": "철학",
+    "lead": "희수 스토어는 하나의 단순한 믿음에서 시작했습니다. 온라인 쇼핑이 너무 시끄럽고, 어수선하고, 지나치게 복잡해졌다는 것입니다.",
+    "body": "뷰티, 홈, 패션, 식료품, 전자제품까지 일상에 필요한 것들을 깔끔하고 둘러보기 쉬운 하나의 스토어에 모았습니다. 모든 상품과 가격, 상세 정보를 처음부터 한눈에 알 수 있도록 구성했습니다.",
+    "telemetry": "스튜디오 정보",
+    "specs": {
+      "founded": { "label": "설립", "value": "2026" },
+      "studio": { "label": "디자인 스튜디오", "value": "쿠알라룸푸르 / 서울" },
+      "lineup": { "label": "상품 라인업", "value": "뷰티 · 홈 · 패션 · 식료품 · 전자제품" },
+      "warranty": { "label": "품질 보증", "value": "각 상품 페이지에 표시" }
+    },
+    "principles": {
+      "information": {
+        "title": "명확한 상품 정보",
+        "description": "모든 상품 페이지에서 가격, 재고, 보증, 배송, 반품 조건을 먼저 보여드려 무엇을 구매하는지 정확히 알 수 있습니다."
+      },
+      "browsing": {
+        "title": "방해 없는 둘러보기",
+        "description": "차분한 흑백 중심의 화면과 간단한 검색, 카테고리 필터로 상품에만 집중할 수 있습니다."
+      },
+      "categories": {
+        "title": "하나의 스토어, 다양한 카테고리",
+        "description": "뷰티와 식료품부터 가구, 패션, 전자제품까지 한곳에서 카테고리별로 쉽게 둘러볼 수 있습니다."
+      }
+    },
+    "form": {
+      "heading": "문의",
+      "close": "닫기",
+      "title": "제목",
+      "content": "내용",
+      "submit": "보내기",
+      "sending": "보내는 중...",
+      "titleRequired": "제목을 입력해 주세요.",
+      "failed": "메시지를 보내지 못했습니다. 다시 시도해 주세요."
+    }
+  },
+  "nav": { "home": "홈", "about": "소개", "main": "주 메뉴", "closeMenu": "메뉴 닫기", "toggleMenu": "메뉴 열기/닫기" },
+  "signIn": {
+    "back": "← 홈으로 돌아가기",
+    "title": "로그인",
+    "id": "아이디",
+    "password": "비밀번호",
+    "usernamePlaceholder": "아이디를 입력하세요",
+    "passwordPlaceholder": "비밀번호를 입력하세요",
+    "signingIn": "로그인 중...",
+    "demoTitle": "데모 계정",
+    "demoNote": "데모 전용: 공개된 DummyJSON 테스트 계정입니다. 선택하면 비밀번호가 자동으로 입력됩니다.",
+    "remove": "목록에서 {{name}} 삭제",
+    "errors": { "invalidCredentials": "아이디 또는 비밀번호가 올바르지 않습니다.", "failed": "로그인하지 못했습니다. 다시 시도해 주세요." }
+  },
+  "products": {
+    "title": "상품 라인업",
+    "searchPlaceholder": "상품 검색",
+    "searchLabel": "검색:",
+    "filter": "카테고리별 필터",
+    "all": "전체",
+    "loading": "상품을 불러오는 중...",
+    "empty": "일치하는 상품이 없습니다.",
+    "loadFailed": "상품을 불러오지 못했습니다.",
+    "retry": "다시 시도"
+  },
+  "pagination": { "label": "페이지 이동", "prev": "이전", "next": "다음" },
+  "brand": { "name": "희수 스토어" },
+  "common": { "back": "← 뒤로", "loading": "불러오는 중...", "noItems": "항목이 없습니다.", "noDetails": "자세한 내용은 곧 제공됩니다." },
+  "userMenu": {
+    "profile": "프로필", "signOut": "로그아웃", "account": "계정", "accountMenu": "계정 메뉴", "accountMenuFor": "{{name}} 계정 메뉴",
+    "signOutFailed": "로그아웃하지 못했습니다. 다시 시도해 주세요."
+  },
+  "profile": {
+    "back": "← 홈으로 돌아가기", "loading": "프로필을 불러오는 중...", "signInPrompt": "프로필을 보려면 로그인해 주세요.", "signIn": "로그인",
+    "sections": { "personal": "개인 정보", "contact": "연락처", "address": "주소", "work": "직장" },
+    "fields": {
+      "username": "아이디", "maidenName": "결혼 전 성", "age": "나이", "gender": "성별", "birthDate": "생년월일", "university": "대학교",
+      "email": "이메일", "phone": "전화번호", "street": "도로명", "city": "도시", "state": "주/도", "postalCode": "우편번호", "country": "국가",
+      "company": "회사", "title": "직함", "department": "부서"
+    }
+  },
+  "product": {
+    "back": "← 홈으로 돌아가기", "overview": "상품 개요", "highlights": "주요 안내", "addToBag": "장바구니에 담기",
+    "loading": "상품을 불러오는 중...", "missingId": "상품 ID가 없습니다.", "notFound": "상품을 찾을 수 없습니다.", "loadFailed": "상품 정보를 불러오지 못했습니다.",
+    "qrCode": "QR 코드", "now": "할인가 ${{price}}", "reviewsTitle": "리뷰 ({{count}})", "showImage": "{{number}}번 이미지 보기", "retry": "다시 시도",
+    "groups": { "pricing": "가격", "inventory": "재고", "physical": "크기와 무게", "identifiers": "상품 식별 정보", "rating": "평점", "listing": "등록 정보" },
+    "rows": {
+      "price": "가격", "discount": "할인율", "afterDiscount": "할인가", "availability": "재고 상태", "unitsInStock": "재고 수량", "minimumOrder": "최소 주문 수량",
+      "weight": "무게", "width": "가로", "height": "높이", "depth": "깊이", "sku": "SKU", "brand": "브랜드", "barcode": "바코드", "tags": "태그",
+      "rating": "평점", "reviews": "리뷰 수", "created": "등록일", "lastUpdated": "최종 수정일"
+    },
+    "warranty": "품질 보증", "shipping": "배송", "returns": "반품"
+  },
+  "cart": {
+    "items_one": "{{count}} 물건",
+    "items_other": "{{count}} 물건들"
+  }
+}

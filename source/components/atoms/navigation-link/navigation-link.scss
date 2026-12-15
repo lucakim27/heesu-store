@@ -27,7 +27,7 @@
 	&--header {
 		display: none;
 
-		@include tablet {
+		@include desktop {
 			display: inline-flex;
 		}
 	}

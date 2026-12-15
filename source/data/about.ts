@@ -1,29 +1,27 @@
 import type { Principle, Spec } from '@/types/about';
 
+// Text values are translation keys under "about" in app.json
 export const PRINCIPLES: Principle[] = [
 	{
 		code : '01',
-		title : 'Clear Product Information',
-		description :
-      'Every product page shows the price, stock, warranty, shipping, and return terms up front, so you know exactly what you are buying.',
+		title : 'principles.information.title',
+		description : 'principles.information.description',
 	},
 	{
 		code : '02',
-		title : 'Distraction-Free Browsing',
-		description :
-      'A calm, monochrome-first interface with simple search and category filters keeps the focus on the products, not the noise.',
+		title : 'principles.browsing.title',
+		description : 'principles.browsing.description',
 	},
 	{
 		code : '03',
-		title : 'One Store, Many Categories',
-		description :
-      'From beauty and groceries to furniture, fashion, and electronics, everything lives in one place and is easy to browse by category.',
+		title : 'principles.categories.title',
+		description : 'principles.categories.description',
 	}
 ];
 
 export const SPECS: Spec[] = [
-	{ label : 'FOUNDED', value : '2026' },
-	{ label : 'DESIGN STUDIO', value : 'KUALA LUMPUR / SEOUL' },
-	{ label : 'PRODUCT LINEUP', value : 'BEAUTY · HOME · FASHION · GROCERIES · ELECTRONICS' },
-	{ label : 'WARRANTY', value : 'SHOWN ON EACH PRODUCT PAGE' }
+	{ label : 'specs.founded.label', value : 'specs.founded.value' },
+	{ label : 'specs.studio.label', value : 'specs.studio.value' },
+	{ label : 'specs.lineup.label', value : 'specs.lineup.value' },
+	{ label : 'specs.warranty.label', value : 'specs.warranty.value' }
 ];

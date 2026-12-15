@@ -53,7 +53,7 @@ async function loadProducts() {
 		if (current.signal.aborted) return;
 		products.value = [];
 		total.value = 0;
-		errorMessage.value = 'Failed to load products.';
+		errorMessage.value = 'loadFailed';
 	} finally {
 		if (controller === current) isLoading.value = false;
 	};
@@ -90,24 +90,24 @@ onUnmounted(() => {
 	<section class="product-index">
 		<header class="product-index__header">
 			<div>
-				<h1 class="product-index__title">Product Line up</h1>
+				<h1 class="product-index__title">{{ $i18n('products', 'title') }}</h1>
 			</div>
 
 			<div class="product-index__search-filter">
 				<he-search-field 
 					v-model="searchInput" 
-					placeholder="Search products" 
-					label="Search:"
+					:placeholder="$i18n('products', 'searchPlaceholder')" 
+					:label="$i18n('products', 'searchLabel')"
 					inputId="product-search" 
 				/>
 
-				<div class="product-index__filter-btn-container" role="group" aria-label="Filter by category">
+				<div class="product-index__filter-btn-container" role="group" :aria-label="$i18n('products', 'filter')">
 					<button 
 						type="button" 
 						class="product-index__filter-btn"
 						:class="{ 'is-active': !selectedCategory && !activeQuery }" 
 						@click="setCategory('')">
-						All
+						{{ $i18n('products', 'all') }}
 					</button>
                     <button 
 						v-for="category in categories" 
@@ -124,10 +124,10 @@ onUnmounted(() => {
 
 		<he-status-panel 
 			:loading="isLoading" 
-			:error="errorMessage" 
-			loading-text="Loading products..."
+			:error="errorMessage ? $i18n('products', errorMessage) : null" 
+			:loading-text="$i18n('products', 'loading')"
 			:empty="!products.length" 
-			empty-text="No matching devices found."
+			:empty-text="$i18n('products', 'empty')"
 		></he-status-panel>
 
 		<button 
@@ -136,7 +136,7 @@ onUnmounted(() => {
 			class="product-index__filter-btn" 
 			@click="loadProducts"
 		>
-			Retry
+			{{ $i18n('products', 'retry') }}
 		</button>
 
 		<ul v-if="!isLoading && !errorMessage" class="product-index__grid">

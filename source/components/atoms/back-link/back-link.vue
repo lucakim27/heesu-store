@@ -4,13 +4,11 @@ interface Props {
     label?: string;
 };
 
-const props = withDefaults(defineProps<Props>(), {
-	label: '← BACK'
-});
+const props = defineProps<Props>();
 </script>
 
 <template>
 	<router-link :to="to" class="back-link">
-		<slot>{{ props.label }}</slot>
+		<slot>{{ props.label ?? $i18n('common', 'back') }}</slot>
 	</router-link>
 </template>

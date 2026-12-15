@@ -8,7 +8,7 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
     modelValue: '',
     id: '',
-    placeholder: 'Red Lipstick'
+    placeholder: ''
 });
 
 const emit = defineEmits<{

@@ -7,39 +7,39 @@ function clean(rows: ProfileRow[]): ProfileRow[] {
 export function buildProfileSections(user: User): ProfileSection[] {
   return [
     {
-      title: "Personal",
+      title: "sections.personal",
       rows: clean([
-        { label: "Username", value: user.username },
-        { label: "Maiden name", value: user.maidenName },
-        { label: "Age", value: user.age },
-        { label: "Gender", value: user.gender },
-        { label: "Birth date", value: user.birthDate },
-        { label: "University", value: user.university },
+        { label: "fields.username", value: user.username },
+        { label: "fields.maidenName", value: user.maidenName },
+        { label: "fields.age", value: user.age },
+        { label: "fields.gender", value: user.gender },
+        { label: "fields.birthDate", value: user.birthDate },
+        { label: "fields.university", value: user.university },
       ]),
     },
     {
-      title: "Contact",
+      title: "sections.contact",
       rows: clean([
-        { label: "Email", value: user.email },
-        { label: "Phone", value: user.phone },
+        { label: "fields.email", value: user.email },
+        { label: "fields.phone", value: user.phone },
       ]),
     },
     {
-      title: "Address",
+      title: "sections.address",
       rows: clean([
-        { label: "Street", value: user.address.address },
-        { label: "City", value: user.address.city },
-        { label: "State", value: user.address.state },
-        { label: "Postal code", value: user.address.postalCode },
-        { label: "Country", value: user.address.country },
+        { label: "fields.street", value: user.address.address },
+        { label: "fields.city", value: user.address.city },
+        { label: "fields.state", value: user.address.state },
+        { label: "fields.postalCode", value: user.address.postalCode },
+        { label: "fields.country", value: user.address.country },
       ]),
     },
     {
-      title: "Work",
+      title: "sections.work",
       rows: clean([
-        { label: "Company", value: user.company.name },
-        { label: "Title", value: user.company.title },
-        { label: "Department", value: user.company.department },
+        { label: "fields.company", value: user.company.name },
+        { label: "fields.title", value: user.company.title },
+        { label: "fields.department", value: user.company.department },
       ]),
     },
   ];

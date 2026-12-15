@@ -1,0 +1,101 @@
+{
+  "about": {
+    "contact": "Contact us",
+    "greeting": "Hello {{name}}!",
+    "minLength": "Content must be at least {{min}} characters.",
+    "back": "← BACK TO INDEX",
+    "eyebrow": "HEESU STORE · MANIFESTO (2026)",
+    "title": "Making everyday shopping feel simple again.",
+    "philosophy": "PHILOSOPHY",
+    "lead": "Heesu Store was founded on a simple conviction: online shopping has become too loud, too cluttered, and overly complicated.",
+    "body": "We bring everyday essentials—beauty, home, fashion, groceries, and electronics—together in one clean, easy-to-browse store. Every product, price, and detail is laid out to feel clear from the first click.",
+    "telemetry": "STUDIO TELEMETRY",
+    "specs": {
+      "founded": { "label": "FOUNDED", "value": "2026" },
+      "studio": { "label": "DESIGN STUDIO", "value": "KUALA LUMPUR / SEOUL" },
+      "lineup": { "label": "PRODUCT LINEUP", "value": "BEAUTY · HOME · FASHION · GROCERIES · ELECTRONICS" },
+      "warranty": { "label": "WARRANTY", "value": "SHOWN ON EACH PRODUCT PAGE" }
+    },
+    "principles": {
+      "information": {
+        "title": "Clear Product Information",
+        "description": "Every product page shows the price, stock, warranty, shipping, and return terms up front, so you know exactly what you are buying."
+      },
+      "browsing": {
+        "title": "Distraction-Free Browsing",
+        "description": "A calm, monochrome-first interface with simple search and category filters keeps the focus on the products, not the noise."
+      },
+      "categories": {
+        "title": "One Store, Many Categories",
+        "description": "From beauty and groceries to furniture, fashion, and electronics, everything lives in one place and is easy to browse by category."
+      }
+    },
+    "form": {
+      "heading": "Request",
+      "close": "Close",
+      "title": "Title",
+      "content": "Content",
+      "submit": "Send",
+      "sending": "Sending...",
+      "titleRequired": "Title is required.",
+      "failed": "Couldn't send your message. Please try again."
+    }
+  },
+  "nav": { "home": "Home", "about": "About", "main": "Main Navigation", "closeMenu": "Close Menu", "toggleMenu": "Toggle navigation menu" },
+  "signIn": {
+    "back": "← BACK TO INDEX",
+    "title": "Sign in",
+    "id": "ID",
+    "password": "Password",
+    "usernamePlaceholder": "Enter your username...",
+    "passwordPlaceholder": "Enter your password...",
+    "signingIn": "Signing in...",
+    "demoTitle": "DEMO ACCOUNTS",
+    "demoNote": "Demo only: these are public DummyJSON test accounts. Selecting one fills in its password.",
+    "remove": "Remove {{name}} from the list",
+    "errors": { "invalidCredentials": "Invalid username or password.", "failed": "Failed to sign in. Please try again." }
+  },
+  "products": {
+    "title": "Product Line up",
+    "searchPlaceholder": "Search products",
+    "searchLabel": "Search:",
+    "filter": "Filter by category",
+    "all": "All",
+    "loading": "Loading products...",
+    "empty": "No matching devices found.",
+    "loadFailed": "Failed to load products.",
+    "retry": "Retry"
+  },
+  "pagination": { "label": "Pagination", "prev": "Prev", "next": "Next" },
+  "brand": { "name": "Heesu Store" },
+  "common": { "back": "← BACK", "loading": "Loading...", "noItems": "No items found.", "noDetails": "More details coming soon." },
+  "userMenu": {
+    "profile": "Profile", "signOut": "Sign out", "account": "Account", "accountMenu": "Account menu", "accountMenuFor": "Account menu for {{name}}",
+    "signOutFailed": "Couldn't sign you out. Please try again."
+  },
+  "profile": {
+    "back": "← BACK TO INDEX", "loading": "Loading profile...", "signInPrompt": "Please sign in to see your profile.", "signIn": "SIGN IN",
+    "sections": { "personal": "Personal", "contact": "Contact", "address": "Address", "work": "Work" },
+    "fields": {
+      "username": "Username", "maidenName": "Maiden name", "age": "Age", "gender": "Gender", "birthDate": "Birth date", "university": "University",
+      "email": "Email", "phone": "Phone", "street": "Street", "city": "City", "state": "State", "postalCode": "Postal code", "country": "Country",
+      "company": "Company", "title": "Title", "department": "Department"
+    }
+  },
+  "product": {
+    "back": "← BACK TO INDEX", "overview": "OVERVIEW", "highlights": "HIGHLIGHTS", "addToBag": "ADD TO BAG",
+    "loading": "Loading the product...", "missingId": "Product ID is missing.", "notFound": "Product not found.", "loadFailed": "Failed to load product details.",
+    "qrCode": "QR code", "now": "now ${{price}}", "reviewsTitle": "REVIEWS ({{count}})", "showImage": "Show image {{number}}", "retry": "retry",
+    "groups": { "pricing": "PRICING", "inventory": "INVENTORY", "physical": "PHYSICAL", "identifiers": "IDENTIFIERS", "rating": "RATING", "listing": "LISTING" },
+    "rows": {
+      "price": "Price", "discount": "Discount", "afterDiscount": "After discount", "availability": "Availability", "unitsInStock": "Units in stock", "minimumOrder": "Minimum order",
+      "weight": "Weight", "width": "Width", "height": "Height", "depth": "Depth", "sku": "SKU", "brand": "Brand", "barcode": "Barcode", "tags": "Tags",
+      "rating": "Rating", "reviews": "Reviews", "created": "Created", "lastUpdated": "Last updated"
+    },
+    "warranty": "Warranty", "shipping": "Shipping", "returns": "Returns"
+  },
+  "cart": {
+    "items_one": "{{count}} item",
+    "items_other": "{{count}} items"
+  }
+}

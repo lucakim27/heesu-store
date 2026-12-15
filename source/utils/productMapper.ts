@@ -21,9 +21,9 @@ export function toProduct(item: DummyJsonProduct): Product {
     tagline: tags.join(" · "),
     description: item.description ?? "",
     highlights: [
-      { title: "Warranty", content: item.warrantyInformation },
-      { title: "Shipping", content: item.shippingInformation },
-      { title: "Returns", content: item.returnPolicy },
+      { title: "warranty", content: item.warrantyInformation },
+      { title: "shipping", content: item.shippingInformation },
+      { title: "returns", content: item.returnPolicy },
     ],
     brand: item.brand ?? "",
     tags,
@@ -50,7 +50,7 @@ export function toProductsPage(json: DummyProductsResponse): ProductsPage {
     }
 };
 
-export function toProductDetails(product: Product): InfoGroup[] {
+export function toProductDetails(product: Product, lang = "en"): InfoGroup[] {
   const discountedPrice = getDiscountedPrice(
     product.price,
     product.discountPercentage
@@ -58,105 +58,105 @@ export function toProductDetails(product: Product): InfoGroup[] {
 
   const groups: Array<Groups> = [
     {
-      label: "PRICING",
+      label: "groups.pricing",
       rows: [
         [
-            "Price", 
+            "rows.price", 
             `$${product.price}`
         ],
         [
-            "Discount",
+            "rows.discount",
             product.discountPercentage !== undefined ? `${product.discountPercentage}%` : undefined
         ],
         [
-            "After discount", 
+            "rows.afterDiscount", 
             discountedPrice ? `$${discountedPrice}` : undefined
         ]
       ],
     },
     {
-      label: "INVENTORY",
+      label: "groups.inventory",
       rows: [
         [
-            "Availability", 
+            "rows.availability", 
             product.availabilityStatus
         ],
         [
-            "Units in stock", 
+            "rows.unitsInStock", 
             product.stock
         ],
         [
-            "Minimum order", 
+            "rows.minimumOrder", 
             product.minimumOrderQuantity
         ]
       ],
     },
     {
-      label: "PHYSICAL",
+      label: "groups.physical",
       rows: [
         [
-            "Weight", 
+            "rows.weight", 
             product.weight
         ],
         [
-            "Width", 
+            "rows.width", 
             product.dimensions?.width
         ],
         [
-            "Height", 
+            "rows.height", 
             product.dimensions?.height
         ],
         [
-            "Depth", 
+            "rows.depth", 
             product.dimensions?.depth
         ]
       ],
     },
     {
-      label: "IDENTIFIERS",
+      label: "groups.identifiers",
       rows: [
         [
-            "SKU", 
+            "rows.sku", 
             product.code
         ],
         [
-            "Brand", 
+            "rows.brand", 
             product.brand
         ],
         [
-            "Barcode", 
+            "rows.barcode", 
             product.meta?.barcode
         ],
         [
-            "Tags", 
+            "rows.tags", 
             product.tags.join(", ")
         ]
       ],
       image: product.meta?.qrCode
     },
     {
-      label: "RATING",
+      label: "groups.rating",
       rows: [
         [
-            "Rating",
+            "rows.rating",
             product.rating !== undefined ? `${product.rating} / 5` : undefined,
         ],
         [
-            "Reviews", 
+            "rows.reviews", 
             product.reviews.length
         ]
       ],
     },
     {
-      label: "LISTING",
+      label: "groups.listing",
       rows: [
         [
-            "Created", 
-            formatDate(product.meta?.createdAt)
+            "rows.created", 
+            formatDate(product.meta?.createdAt, lang)
         ],
         [
-            "Last updated",
-            formatDate(product.meta?.updatedAt)
+            "rows.lastUpdated",
+            formatDate(product.meta?.updatedAt, lang)
         ],
       ]
     }

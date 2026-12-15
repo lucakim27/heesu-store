@@ -1,6 +1,6 @@
 import type { HeaderLink } from "@/types/header";
 
 export const headerLinks: HeaderLink[] = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
+  { to: "/", label: "home" },
+  { to: "/about", label: "about" },
 ];

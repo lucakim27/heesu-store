@@ -17,7 +17,7 @@ function closeMenu () {
 		<button 
             type="button" 
             class="hamburger" 
-            aria-label="Toggle navigation menu" 
+            :aria-label="$i18n('nav', 'toggleMenu')" 
             :aria-expanded="isMenuOpen"
 			@click="toggleMenu">
 			<span></span>

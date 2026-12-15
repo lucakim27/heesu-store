@@ -18,12 +18,12 @@ async function handleSubmit() {
 	const content = form.content.trim();
 
 	if (!title) {
-		error.value = 'Title is required.';
+		error.value = 'form.titleRequired';
 		return;
 	}
 
 	if (content.length < MIN_CONTENT_LENGTH) {
-		error.value = `Content must be at least ${MIN_CONTENT_LENGTH} characters.`;
+		error.value = 'minLength';
 		return;
 	}
 
@@ -37,7 +37,7 @@ async function handleSubmit() {
 		isOpen.value = false;
 	} catch(err) {
 		console.warn(err);
-		error.value = "Couldn't send your message. Please try again."
+		error.value = 'form.failed';
 	} finally {
 		isSending.value = false;
 	};
@@ -46,36 +46,29 @@ async function handleSubmit() {
 
 <template>
 	<section class="about-info">
-		<he-back-link to="/">← BACK TO INDEX</he-back-link>
+		<he-back-link to="/">{{ $i18n('about', 'back') }}</he-back-link>
 
 		<header class="about-info__header">
-			<p class="about-info__eyebrow">HEESU STORE · MANIFESTO (2026)</p>
-			<h1 class="about-info__title">Making everyday shopping feel simple again.</h1>
+			<p class="about-info__eyebrow">{{ $i18n('about', 'eyebrow') }}</p>
+			<h1 class="about-info__title">{{ $i18n('about', 'title') }}</h1>
 		</header>
 
 		<div class="about-info__grid">
 			<div class="about-info__story">
-				<he-section-label label="PHILOSOPHY"></he-section-label>
-				<p class="about-info__lead">
-					Heesu Store was founded on a simple conviction: online shopping has become too loud,
-					too cluttered, and overly complicated.
-				</p>
-				<p class="about-info__body">
-					We bring everyday essentials—beauty, home, fashion, groceries, and electronics—together
-					in one clean, easy-to-browse store. Every product, price, and detail is laid out to feel
-					clear from the first click.
-				</p>
+				<he-section-label :label="$i18n('about', 'philosophy')"></he-section-label>
+				<p class="about-info__lead">{{ $i18n('about', 'lead') }}</p>
+				<p class="about-info__body">{{ $i18n('about', 'body') }}</p>
 
 				<!-- <router-link to="/" class="about-info__cta">EXPLORE PRODUCT LINEUP ↗</router-link> -->
-				<button type="button" class="about-info__contact" @click="isOpen = true">CONTACT US</button>
+				<button type="button" class="about-info__contact" @click="isOpen = true">{{ $i18n('about', 'contact') }}</button>
 			</div>
 
 			<aside class="about-info__specs">
-				<he-section-label label="STUDIO TELEMETRY"></he-section-label>
+				<he-section-label :label="$i18n('about', 'telemetry')"></he-section-label>
 				<dl class="about-info__list">
 					<div v-for="item in SPECS" :key="item.label" class="about-info__row">
-						<dt class="about-info__dt">{{ item.label }}</dt>
-						<dd class="about-info__dd">{{ item.value }}</dd>
+						<dt class="about-info__dt">{{ $i18n('about', item.label) }}</dt>
+						<dd class="about-info__dd">{{ $i18n('about', item.value) }}</dd>
 					</div>
 				</dl>
 			</aside>
@@ -84,36 +77,36 @@ async function handleSubmit() {
 		<div class="about-info__principles">
 			<article v-for="principle in PRINCIPLES" :key="principle.code" class="about-info__card">
 				<he-index-code :code="principle.code" class="about-info__code"></he-index-code>
-				<h2 class="about-info__card-title">{{ principle.title }}</h2>
-				<p class="about-info__card-desc">{{ principle.description }}</p>
+				<h2 class="about-info__card-title">{{ $i18n('about', principle.title) }}</h2>
+				<p class="about-info__card-desc">{{ $i18n('about', principle.description) }}</p>
 			</article>
 		</div>
 
 		<Teleport to="body">
 			<div v-if="isOpen" class="modal-backdrop" @click.self="isOpen = false">
 				<div class="modal-content">
-					<button type="button" class="modal-close" aria-label="Close" @click="isOpen = false">
+					<button type="button" class="modal-close" :aria-label="$i18n('about', 'form.close')" @click="isOpen = false">
 						<span aria-hidden="true">×</span>
 					</button>
-					<h3>Request</h3>
+					<h3>{{ $i18n('about', 'form.heading') }}</h3>
 
 					<form @submit.prevent="handleSubmit">
 						<div class="form-group">
-							<label for="title">Title</label>
+							<label for="title">{{ $i18n('about', 'form.title') }}</label>
 							<input id="title" v-model="form.title" type="text" required />
 						</div>
 
 						<div class="form-group">
-							<label for="content">Content</label>
+							<label for="content">{{ $i18n('about', 'form.content') }}</label>
 							<textarea id="content" v-model="form.content" rows="5" required></textarea>
 						</div>
 
 						<div class="actions">
-							<button type="submit" :disabled="isSending">Save</button>
+							<button type="submit" :disabled="isSending">{{ $i18n('about', 'form.submit') }}</button>
 						</div>
 
-						<p v-if="error">{{ error }}</p>
-						<p v-if="isSending">Sending...</p>
+						<p v-if="error" role="alert">{{ $i18n('about', error, { min: MIN_CONTENT_LENGTH }) }}</p>
+						<p v-if="isSending">{{ $i18n('about', 'form.sending') }}</p>
 					</form>
 				</div>
 			</div>

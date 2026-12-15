@@ -15,13 +15,13 @@ function goTo(target: number) {
 </script>
 
 <template>
-	<nav class="pagination" aria-label="Pagination">
+	<nav class="pagination" :aria-label="$i18n('pagination', 'label')">
 		<button 
             type="button" 
             class="pagination__btn" 
             :disabled="props.page <= 1" 
             @click="goTo(props.page - 1)">
-			Prev
+			{{ $i18n('pagination', 'prev') }}
 		</button>
 
 		<button 
@@ -40,7 +40,7 @@ function goTo(target: number) {
             class="pagination__btn" 
             :disabled="props.page >= props.totalPages"
 			@click="goTo(props.page + 1)">
-			Next
+			{{ $i18n('pagination', 'next') }}
 		</button>
 	</nav>
 </template>

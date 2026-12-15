@@ -25,7 +25,7 @@ withDefaults(defineProps<Props>(), {
 
 			<div class="accordion-body">
 				<slot :item="item" :index="index">
-					<p>{{ item.content || 'More details coming soon.' }}</p>
+					<p>{{ item.content || $i18n('common', 'noDetails') }}</p>
 				</slot>
 			</div>
 		</details>

@@ -21,15 +21,15 @@ const sections = computed<ProfileSection[]>(
 
 <template>
 	<section class="profile-details">
-		<he-back-link to="/">← BACK TO INDEX</he-back-link>
+		<he-back-link to="/">{{ $i18n('profile', 'back') }}</he-back-link>
 
 		<!-- loading authenticated user -->
-		<he-status-panel v-if="!isAuthInitialized" :loading="true" loading-text="Loading profile..."></he-status-panel>
+		<he-status-panel v-if="!isAuthInitialized" :loading="true" :loading-text="$i18n('profile', 'loading')"></he-status-panel>
 
 		<!-- logged out -->
 		<div v-else-if="!user" class="profile-details__notice">
-			<p class="profile-details__notice-text">Please sign in to see your profile.</p>
-			<router-link to="/sign-in" class="profile-details__cta">SIGN IN</router-link>
+			<p class="profile-details__notice-text">{{ $i18n('profile', 'signInPrompt') }}</p>
+			<router-link to="/sign-in" class="profile-details__cta">{{ $i18n('profile', 'signIn') }}</router-link>
 		</div>
 
 
@@ -45,10 +45,10 @@ const sections = computed<ProfileSection[]>(
 
 			<div class="profile-details__grid">
 				<article v-for="section in sections" :key="section.title" class="profile-details__card">
-					<he-section-label :label="section.title.toUpperCase()"></he-section-label>
+					<he-section-label :label="$i18n('profile', section.title).toUpperCase()"></he-section-label>
 					<dl class="profile-details__list">
 						<div v-for="row in section.rows" :key="row.label" class="profile-details__row">
-							<dt class="profile-details__dt">{{ row.label }}</dt>
+							<dt class="profile-details__dt">{{ $i18n('profile', row.label) }}</dt>
 							<dd class="profile-details__dd">{{ row.value }}</dd>
 						</div>
 					</dl>

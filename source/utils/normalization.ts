@@ -23,11 +23,11 @@ export function buildProductsQuery(newProductsQuery: ProductsQuery): Record<stri
     return query;
 };
 
-export function formatDate(iso: string | undefined): string {
+export function formatDate(iso: string | undefined, lang = "en"): string {
     if (!iso) return "";
     const date = new Date(iso);
     if (Number.isNaN(date.getTime())) return iso;
-    return date.toLocaleDateString("en-GB", {
+    return date.toLocaleDateString(lang === "ko" ? "ko-KR" : "en-GB", {
         day: "numeric",
         month: "short",
         year: "numeric",

@@ -8,7 +8,7 @@ const props = defineProps<{
 
 <template>
 	<section v-if="props.reviews.length" class="review-list">
-		<he-section-label :label="`REVIEWS (${props.reviews.length})`" />
+		<he-section-label :label="$i18n('product', 'reviewsTitle', { count: props.reviews.length })" />
 
 		<ul class="review-list__items">
 			<li v-for="(review, index) in props.reviews" :key="index">

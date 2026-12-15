@@ -89,7 +89,7 @@
     display: none;
     margin: 0 $space-sm;
 
-    @include tablet {
+    @include desktop {
       display: block;
     }
   }

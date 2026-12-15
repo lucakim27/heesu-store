@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useStore } from '@/store';
 import type { User } from '@/types/user';
 import { useRouter } from 'vue-router';
+import i18next from 'i18next';
 
 const router = useRouter();
 
@@ -81,7 +82,7 @@ async function handleSignOut() {
 		await store.dispatch('auth/logout');
 		router.push('/');
 	} catch {
-		window.alert("Couldn't sign you out. Please try again.");
+		window.alert(i18next.t('userMenu.signOutFailed'));
 	}
 }
 </script>
@@ -90,7 +91,7 @@ async function handleSignOut() {
 	<div ref="root" class="user-menu" :class="`user-menu--${props.type}`">
 		<template v-if="props.type === 'desktop'">
 			<template v-if="isAuthInitialized">
-				<he-navigation-link v-if="!isLoggedIn" to="/sign-in" label="Sign in" />
+				<he-navigation-link v-if="!isLoggedIn" to="/sign-in" :label="$i18n('signIn', 'title')" />
 
 				<template v-else>
 					<button
@@ -99,7 +100,7 @@ async function handleSignOut() {
                         class="user-menu__trigger"
                         aria-haspopup="menu"
 						:aria-expanded="isOpen"
-                        :aria-label="fullName ? `Account menu for ${fullName}` : 'Account menu'"
+                        :aria-label="fullName ? $i18n('userMenu', 'accountMenuFor', { name: fullName }) : $i18n('userMenu', 'accountMenu')"
 						@click="toggle">
 						<img v-if="user" class="user-menu__avatar" :src="user.image" alt="" />
 						<span v-else class="user-menu__avatar" aria-hidden="true"></span>
@@ -111,7 +112,7 @@ async function handleSignOut() {
 								<template v-if="user">
 									<span class="user-menu__summary-name">{{ fullName }}</span>
 								</template>
-								<span v-else class="user-menu__summary-email">Loading...</span>
+								<span v-else class="user-menu__summary-email">{{ $i18n('common', 'loading') }}</span>
 							</div>
 
 							<router-link
@@ -119,14 +120,14 @@ async function handleSignOut() {
                                 class="user-menu__item"
                                 role="menuitem"
                                 @click="handleSelect">
-								Profile
+								{{ $i18n('userMenu', 'profile') }}
 							</router-link>
 							<button
                                 type="button"
                                 class="user-menu__item"
                                 role="menuitem"
                                 @click="handleSignOut">
-								Sign out
+								{{ $i18n('userMenu', 'signOut') }}
 							</button>
 						</div>
 					</Transition>
@@ -139,11 +140,11 @@ async function handleSignOut() {
 				<div class="user-menu__summary">
 					<img v-if="user" class="user-menu__avatar" :src="user.image" alt="" />
 					<span v-else class="user-menu__avatar" aria-hidden="true"></span>
-					<span class="user-menu__summary-name">{{ fullName || 'Account' }}</span>
+					<span class="user-menu__summary-name">{{ fullName || $i18n('userMenu', 'account') }}</span>
 				</div>
 
-				<router-link to="/profile" class="user-menu__item" @click="handleSelect">Profile</router-link>
-				<button type="button" class="user-menu__item" @click="handleSignOut">Sign out</button>
+				<router-link to="/profile" class="user-menu__item" @click="handleSelect">{{ $i18n('userMenu', 'profile') }}</router-link>
+				<button type="button" class="user-menu__item" @click="handleSignOut">{{ $i18n('userMenu', 'signOut') }}</button>
 			</template>
 
 			<router-link
@@ -151,7 +152,7 @@ async function handleSignOut() {
                 to="/sign-in"
                 class="user-menu__item"
                 @click="handleSelect">
-                Sign in
+                {{ $i18n('signIn', 'title') }}
             </router-link>
 		</template>
 	</div>

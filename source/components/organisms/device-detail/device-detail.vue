@@ -5,6 +5,7 @@ import { productService } from '@/services/productService';
 import type { Product } from '@/types/product';
 import { getValidProductId } from '@/utils/product';
 import { toProductDetails } from '@/utils/productMapper';
+import { locale } from '@/i18n-init';
 
 const route = useRoute();
 
@@ -13,7 +14,7 @@ const isLoading = ref<boolean>(true);
 const errorMessage = ref<string | null>(null);
 
 const detailGroups = computed(
-    () => (product.value ? toProductDetails(product.value) : [])
+    () => (product.value ? toProductDetails(product.value, locale.value) : [])
 );
 
 async function loadProduct(productId: string | string[] | undefined) {
@@ -23,7 +24,7 @@ async function loadProduct(productId: string | string[] | undefined) {
 	errorMessage.value = null;
 
 	if (!normalizedProductId) {
-		errorMessage.value = 'Product ID is missing.';
+		errorMessage.value = 'missingId';
 		isLoading.value = false;
 		return;
 	};
@@ -31,10 +32,10 @@ async function loadProduct(productId: string | string[] | undefined) {
 	try {
 		product.value = await productService.getProductById(normalizedProductId);
 		if (!product.value) {
-			errorMessage.value = 'Product not found.';
+			errorMessage.value = 'notFound';
 		}
 	} catch {
-		errorMessage.value = 'Failed to load product details.';
+		errorMessage.value = 'loadFailed';
 	} finally {
 		isLoading.value = false;
 	};
@@ -52,7 +53,7 @@ watch(
 
 <template>
 	<section class="device-detail">
-		<he-back-link to="/">← BACK TO INDEX</he-back-link>
+		<he-back-link to="/">{{ $i18n('product', 'back') }}</he-back-link>
 
 		<div v-if="product">
 			<he-product-header :code="product.code" :category="product.category" :name="product.name"
@@ -61,18 +62,18 @@ watch(
 			<div class="device-detail__grid">
 				<div class="device-detail__panel">
 					<he-image-gallery :images="product.images" :alt="product.name" />
-					<he-section-label label="OVERVIEW"></he-section-label>
+					<he-section-label :label="$i18n('product', 'overview')"></he-section-label>
 					<p class="device-detail__description">{{ product.description }}</p>
 
-					<he-section-label label="HIGHLIGHTS"></he-section-label>
-					<he-accordion :items="product.highlights" />
+					<he-section-label :label="$i18n('product', 'highlights')"></he-section-label>
+					<he-accordion :items="product.highlights.map((item) => ({ ...item, title: $i18n('product', item.title) }))" />
 				</div>
 
 				<aside class="device-detail__sidebar">
-					<he-section-label label="PRICING"></he-section-label>
+					<he-section-label :label="$i18n('product', 'groups.pricing')"></he-section-label>
 					<p class="device-detail__spec-badge">{{ product.spec }}</p>
 					<he-price-display :price="product.price" :discount-percentage="product.discountPercentage"/>
-					<button type="button" class="device-detail__cta">ADD TO BAG</button>
+					<button type="button" class="device-detail__cta">{{ $i18n('product', 'addToBag') }}</button>
 				</aside>
 			</div>
 
@@ -80,11 +81,11 @@ watch(
 				<he-info-card 
                     v-for="group in detailGroups" 
                     :key="group.label" 
-                    :label="group.label" 
-                    :rows="group.rows"
+                    :label="$i18n('product', group.label)" 
+                    :rows="group.rows.map((row) => ({ label: $i18n('product', row.label), value: row.value }))"
 					layout="split"
                     >
-					<img v-if="group.image" class="device-detail__qr" :src="group.image" alt="QR code" />
+					<img v-if="group.image" class="device-detail__qr" :src="group.image" :alt="$i18n('product', 'qrCode')" />
 				</he-info-card>
 			</div>
 
@@ -93,8 +94,8 @@ watch(
 		<div v-else class="device-detail device-detail--empty">
 			<he-status-panel 
                 :loading="isLoading" 
-                :error="errorMessage"
-				loading-text="Loading the product..."
+                :error="errorMessage ? $i18n('product', errorMessage) : null"
+				:loading-text="$i18n('product', 'loading')"
                 :isRetryable="true"
                 @retry="loadProduct(route.params.id)"
             ></he-status-panel>
