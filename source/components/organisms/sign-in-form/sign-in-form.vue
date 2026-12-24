@@ -1,5 +1,5 @@
 6<script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useStore } from '@/store';
 import { userService } from '@/services/userService';
@@ -55,7 +55,7 @@ async function handleSubmit() {
 
 <template>
 	<section class="sign-in-form">
-		<he-back-link to="/">{{ $i18n('signIn', 'back') }}</he-back-link>
+		<!-- <he-back-link to="/">{{ $i18n('signIn', 'back') }}</he-back-link> -->
 
 		<div class="sign-in-form__card">
 			<header class="sign-in-form__header">

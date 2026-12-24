@@ -15,7 +15,7 @@ function createInitialState(): AuthState {
 		isAuthInitialized: false,
 		user: null,
 	};
-}
+};
 
 export const authModule: Module<AuthState, RootState> = {
 	namespaced: true, // add prefix to prevent clashing names with other modules such as "SET_USER"
@@ -92,10 +92,10 @@ export const authModule: Module<AuthState, RootState> = {
 				try {
 					commit("SET_USER", await userService.getCurrentUser());
 				} catch (error) {
-					const expired =
-						error instanceof ApiError &&
-						(error.status === 401 || error.status === 403);
-					if (!expired) throw error;
+					const expired = error instanceof ApiError && (error.status === 401 || error.status === 403);
+					if (!expired) {
+						throw error;
+					};
 					await authService.refresh();
 					commit("SET_USER", await userService.getCurrentUser());
 				}

@@ -21,7 +21,7 @@ const sections = computed<ProfileSection[]>(
 
 <template>
 	<section class="profile-details">
-		<he-back-link to="/">{{ $i18n('profile', 'back') }}</he-back-link>
+		<!-- <he-back-link to="/">{{ $i18n('profile', 'back') }}</he-back-link> -->
 
 		<!-- loading authenticated user -->
 		<he-status-panel v-if="!isAuthInitialized" :loading="true" :loading-text="$i18n('profile', 'loading')"></he-status-panel>

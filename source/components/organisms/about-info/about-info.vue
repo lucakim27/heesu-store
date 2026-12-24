@@ -46,7 +46,7 @@ async function handleSubmit() {
 
 <template>
 	<section class="about-info">
-		<he-back-link to="/">{{ $i18n('about', 'back') }}</he-back-link>
+		<!-- <he-back-link to="/">{{ $i18n('about', 'back') }}</he-back-link> -->
 
 		<header class="about-info__header">
 			<p class="about-info__eyebrow">{{ $i18n('about', 'eyebrow') }}</p>

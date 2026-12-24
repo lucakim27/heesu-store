@@ -1,0 +1,58 @@
+@use '@/scss/helpers/mixins' as *;
+
+.path-link {
+	margin-bottom: $space-xl;
+	font-family: $font-sans;
+	font-size: $font-size-md;
+
+	&__list {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		row-gap: $space-xs;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	&__item {
+		display: flex;
+		align-items: center;
+		text-transform: capitalize;
+	}
+
+	// chevron between items, drawn in CSS so screen readers skip it
+	&__item + &__item::before {
+		content: '';
+		width: 0.6rem;
+		height: 0.6rem;
+		margin: 0 $space-md 0 $space-sm;
+		border-top: 1px solid $color-text-placeholder;
+		border-right: 1px solid $color-text-placeholder;
+		transform: rotate(45deg);
+	}
+
+	&__anchor {
+		padding: $space-xs 0;
+		color: $color-text-secondary;
+		text-decoration: underline;
+		text-decoration-color: transparent;
+		text-underline-offset: 0.4rem;
+		transition: color $transition-fast, text-decoration-color $transition-fast;
+
+		&:hover {
+			color: $color-text-primary;
+			text-decoration-color: currentColor;
+		}
+
+		&:focus-visible {
+			outline: 2px solid $color-border-strong;
+			outline-offset: 2px;
+		}
+	}
+
+	&__current {
+		font-weight: 600;
+		color: $color-text-primary;
+	}
+}

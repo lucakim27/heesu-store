@@ -53,7 +53,7 @@ watch(
 
 <template>
 	<section class="device-detail">
-		<he-back-link to="/">{{ $i18n('product', 'back') }}</he-back-link>
+		<he-path-link :paths="['/', 'device/' + route.params.id]" :labels="['home', 'product']"></he-path-link>
 
 		<div v-if="product">
 			<he-product-header :code="product.code" :category="product.category" :name="product.name"
@@ -78,10 +78,10 @@ watch(
 			</div>
 
 			<div class="device-detail__facts">
-				<he-info-card 
-                    v-for="group in detailGroups" 
-                    :key="group.label" 
-                    :label="$i18n('product', group.label)" 
+				<he-info-card
+                    v-for="group in detailGroups"
+                    :key="group.label"
+                    :label="$i18n('product', group.label)"
                     :rows="group.rows.map((row) => ({ label: $i18n('product', row.label), value: row.value }))"
 					layout="split"
                     >
@@ -92,8 +92,8 @@ watch(
 			<he-review-list :reviews="product.reviews" />
 		</div>
 		<div v-else class="device-detail device-detail--empty">
-			<he-status-panel 
-                :loading="isLoading" 
+			<he-status-panel
+                :loading="isLoading"
                 :error="errorMessage ? $i18n('product', errorMessage) : null"
 				:loading-text="$i18n('product', 'loading')"
                 :isRetryable="true"
