@@ -1,0 +1,36 @@
+@use "@/scss/helpers/mixins" as *;
+
+.language-menu {
+	padding-top: $space-xl;
+
+	&__list {
+		display: flex;
+		justify-content: center;
+		gap: $space-md;
+	}
+
+	&__item {
+		@include mono-text($font-size-md, 600);
+		padding: $space-sm $space-md;
+		color: $color-text-inverse;
+		background: none;
+		border: 1px solid transparent;
+		cursor: pointer;
+
+		&.is-active {
+			border-color: $color-border-on-dark-strong;
+		}
+
+		@media (hover: hover) {
+			&:hover {
+				color: $color-text-primary;
+				background-color: $color-bg-tag;
+			}
+		}
+
+		&:focus-visible {
+			outline: 2px solid $color-text-inverse;
+			outline-offset: 2px;
+		}
+	}
+}

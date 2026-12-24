@@ -19,11 +19,11 @@
 @import "@/components/molecules/price-display/price-display.scss";
 @import "@/components/molecules/review-item/review-item.scss";
 @import "@/components/molecules/product-header/product-header.scss";
+@import "@/components/molecules/language-menu/language-menu.scss";
 
 // organisms
 @import "@/components/organisms/fullscreen-menu/fullscreen-menu.scss";
 @import "@/components/organisms/user-menu/user-menu.scss";
-@import "@/components/organisms/language-menu/language-menu.scss";
 @import "@/components/organisms/hamburger-menu/hamburger-menu.scss";
 @import "@/components/organisms/store-header/store-header.scss";
 @import "@/components/organisms/product-index/product-index.scss";
@@ -32,5 +32,6 @@
 @import "@/components/organisms/sign-in-form/sign-in-form.scss";
 @import "@/components/organisms/profile-details/profile-details.scss";
 @import "@/components/organisms/review-list/review-list.scss";
+@import "@/components/organisms/footer/footer.scss";
 
 // templates

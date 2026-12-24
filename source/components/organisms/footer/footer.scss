@@ -1,0 +1,70 @@
+@use "@/scss/helpers/mixins" as *;
+
+// keeps the footer at the bottom of the screen on short pages
+.app-shell {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+
+	> * {
+		width: 100%;
+		box-sizing: border-box;
+	}
+}
+
+.footer {
+	margin-top: auto;
+	// extra bottom space so the chat bubble doesn't cover the links
+	padding: $space-2xl $space-lg $space-4xl;
+	background-color: #000000;
+	color: $color-text-inverse;
+	text-align: center;
+
+	&__heading {
+		@include mono-text($font-size-sm, 400, true);
+		margin: 0 0 $space-md;
+		color: $color-text-placeholder;
+	}
+
+	&__social {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: $space-xl;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	&__social-link {
+		@include mono-text($font-size-md, 600, true);
+		display: inline-flex;
+		align-items: center;
+		gap: $space-sm;
+		color: $color-text-inverse;
+		text-decoration: none;
+
+		&:hover {
+			text-decoration: underline;
+			text-underline-offset: 0.4rem;
+		}
+
+		&:focus-visible {
+			outline: 2px solid $color-text-inverse;
+			outline-offset: 2px;
+		}
+	}
+
+	&__icon {
+		width: 1.8rem;
+		height: 1.8rem;
+	}
+
+	&__copyright {
+		@include mono-text($font-size-sm, 400);
+		max-width: $container-max-width;
+		margin: $space-xl auto 0;
+		padding-top: $space-lg;
+		border-top: 1px solid $color-border-on-dark;
+	}
+}

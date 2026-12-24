@@ -41,6 +41,7 @@
       "failed": "Couldn't send your message. Please try again."
     }
   },
+  "footer": { "findMe": "Find me" },
   "nav": { "home": "Home", "about": "About", "main": "Main Navigation", "closeMenu": "Close Menu", "toggleMenu": "Toggle navigation menu" },
   "signIn": {
     "back": "← BACK TO INDEX",

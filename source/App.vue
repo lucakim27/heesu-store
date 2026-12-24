@@ -29,6 +29,7 @@ onMounted(() => {
 	<div class="app-shell">
 		<he-store-header />
 		<RouterView />
+		<he-footer />
 	</div>
 </template>
 
