@@ -1,69 +1,117 @@
 @use "@/scss/helpers/mixins" as *;
 .product-index {
-  width: 100%;
-  max-width: $container-max-width;
-  margin: 0 auto;
-  padding: $space-2xl $space-lg;
-  box-sizing: border-box;
+	//   width: 100%;
+	max-width: $container-max-width;
+	margin: 0 auto;
+	padding: $space-2xl $space-lg;
+	box-sizing: border-box;
 
-  &__header {
-    // display: flex;
-    flex-direction: column;
-    gap: $space-lg;
-    margin-bottom: $space-xl;
-    padding-bottom: $space-md;
-    border-bottom: $border-active;
+	&__header {
+		// display: flex;
+		flex-direction: column;
+		gap: $space-lg;
+		margin-bottom: $space-xl;
+		padding-bottom: $space-md;
+		border-bottom: $border-active;
 
-    @include tablet {
-      flex-direction: row;
-      justify-content: space-between;
-      align-items: flex-end;
-    }
-  }
+		@include tablet {
+			flex-direction: row;
+			justify-content: space-between;
+			align-items: flex-end;
+		}
+	}
 
-  &__eyebrow {
-    @include mono-text($font-size-sm, 600, true);
-    margin: 0 0 $space-sm;
-    color: $color-text-secondary;
-  }
+	&__eyebrow {
+		@include mono-text($font-size-sm, 600, true);
+		margin: 0 0 $space-sm;
+		color: $color-text-secondary;
+	}
 
-  &__title {
-    margin: 0;
-    font-size: $font-size-xl;
-    font-weight: 700;
-    letter-spacing: $letter-spacing-tight;
-    color: $color-text-primary;
-  }
+	&__title {
+		margin: 0;
+		font-size: $font-size-xl;
+		font-weight: 700;
+		letter-spacing: $letter-spacing-tight;
+		color: $color-text-primary;
+	}
 
-  &__filter-btn {
-    @include mono-text($font-size-xs, 600, true);
-    padding: $space-sm $space-md;
-    margin: $space-xs;
-    color: $color-text-secondary;
-    background-color: $color-bg-primary;
-    border: $border-thin;
-    border-radius: $radius-pill;
-    cursor: pointer;
-    transition: all $transition-fast;
+	&__filter-btn {
+		@include mono-text($font-size-xs, 600, true);
+		padding: $space-sm $space-md;
+		margin: $space-xs;
+		color: $color-text-secondary;
+		background-color: $color-bg-primary;
+		border: $border-thin;
+		border-radius: $radius-pill;
+		cursor: pointer;
+		transition: all $transition-fast;
 
-    &:hover {
-      color: $color-text-primary;
-      border-color: $color-border-strong;
-    }
+		&:hover {
+			color: $color-text-primary;
+			border-color: $color-border-strong;
+		}
 
-    &.is-active {
-      color: $color-text-inverse;
-      background-color: $color-text-primary;
-      border-color: $color-border-strong;
-    }
-  }
+		&.is-active {
+			color: $color-text-inverse;
+			background-color: $color-text-primary;
+			border-color: $color-border-strong;
+		}
+	}
 
-  &__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 28rem), 1fr));
-    gap: $space-md;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
+	&__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 28rem), 1fr));
+		gap: $space-md;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	&__filter-btn-container {
+		overflow-y: auto;
+		overflow-x: auto;
+		white-space: nowrap;
+		anchor-name: --filters;
+		scroll-behavior: smooth;
+		scrollbar-width: none;
+		scroll-padding-inline: 64px;
+	}
+
+	&__filter-btn-container::scroll-button(*) {
+		@include mono-text($font-size-xs, 600, true);
+		position: absolute;
+		position-anchor: --filters;
+		align-self: anchor-center;
+		color: $color-text-secondary;
+		background-color: $color-bg-primary;
+		height: anchor-size(height);
+		margin: 0 -16px;
+		padding: 0.8rem 1.6rem;
+		border: 1px solid #e5e5e5;
+		border-radius: 999px;
+		cursor: pointer;
+		transition: opacity 0.2s ease, visibility 0.2s;
+	}
+
+	&__filter-btn-container::scroll-button(*):hover {
+		color: $color-text-primary;
+		border-color: $color-border-strong;
+	}
+
+	&__filter-btn-container::scroll-button(*):disabled {
+		opacity: 0;
+		visibility: hidden;
+	}
+
+	&__filter-btn-container::scroll-button(left) {
+		content: "←" / "Scroll left";
+		left: anchor(left);
+		background: linear-gradient(to left, $color-bg-primary 70%, white);
+	}
+
+	&__filter-btn-container::scroll-button(right) {
+		content: "→" / "Scroll right";
+		right: anchor(right);
+		background: linear-gradient(to right, $color-bg-primary 70%, white);
+	}
 }
