@@ -57,7 +57,7 @@
     "errors": { "invalidCredentials": "아이디 또는 비밀번호가 올바르지 않습니다.", "failed": "로그인하지 못했습니다. 다시 시도해 주세요." }
   },
   "products": {
-    "title": "상품 라인업",
+    "title": "희수 스토어에 오신 것을 환영합니다",
     "searchPlaceholder": "상품 검색",
     "searchLabel": "검색:",
     "filter": "카테고리별 필터",
