@@ -6,12 +6,10 @@
 	border: 1px solid transparent; // stops it shifting on focus
 	background-color: $color-bg-tag;
 	font-size: $font-size-xs;
-	width: 28rem;
 	max-width: 100%;
 
 	&:focus {
 		outline: none;
-		// border-color: $color-border-medium;
 	}
 }
 

@@ -1,0 +1,33 @@
+@use "@/scss/helpers/mixins" as *;
+
+.sort-select {
+	position: relative;
+
+	&__input {
+		appearance: none;
+		padding: $space-sm $space-2xl $space-sm $space-md;
+		font-family: inherit;
+		font-size: $font-size-xs;
+		color: $color-text-primary;
+		background-color: $color-bg-tag;
+		border: 1px solid transparent;
+		border-radius: $radius-pill;
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 0px solid $color-border-strong;
+			outline-offset: 2px;
+		}
+	}
+
+	&__arrow {
+		position: absolute;
+		top: 50%;
+		right: $space-md;
+		width: 12px;
+		height: 8px;
+		transform: translateY(-50%);
+		color: $color-text-primary;
+		pointer-events: none;
+	}
+}

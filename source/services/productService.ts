@@ -14,22 +14,17 @@ import { buildProductsUrl, buildSearchUrl } from "@/utils/url";
 let categoriesCache: Category[] | null = null;
 
 export const productService = {
-  async getProducts(
-    { category = "", searchText = "", page = 1 }: ProductsQuery = {},
-    signal?: AbortSignal,
-  ): Promise<ProductsPage> {
-    const url = searchText
-      ? buildSearchUrl({ searchText, page })
-      : buildProductsUrl({ category, page });
+  async getProducts({ category = "", searchText = "", page = 1, sort = "" }: ProductsQuery = {}, signal?: AbortSignal): Promise<ProductsPage> {
+    const url = searchText ? buildSearchUrl({ searchText, page, sort }) : buildProductsUrl({ category, page, sort });
 
-    const response = await fetch(url, { signal });
+	const response = await fetch(url, { signal });
 
     if (!response.ok) {
       throw new ApiError(
         `HTTP error! Status: ${response.status}`,
-        response.status,
+        response.status
       );
-    }
+    };
 
     return toProductsPage((await response.json()) as DummyProductsResponse);
   },
@@ -72,5 +67,5 @@ export const productService = {
       console.error("Failed to fetch product:", error);
       throw error;
     }
-  },
+  }
 };

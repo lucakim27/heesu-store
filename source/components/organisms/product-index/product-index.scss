@@ -31,6 +31,14 @@
 		margin-top: $space-md;
 	}
 
+	&__controls {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		align-items: center;
+		gap: $space-xs;
+	}
+
 	&__title {
 		margin: 0;
 		font-size: $font-size-xl;

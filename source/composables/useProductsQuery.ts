@@ -1,11 +1,10 @@
 import { computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { buildProductsQuery, queryParamToString, queryParamToPage } from "@/utils/normalization";
-import type { ProductsQuery } from "@/types/product";
+import { buildProductsQuery, queryParamToString, queryParamToPage, queryParamToSort } from "@/utils/normalization";
+import type { ProductSort, ProductsQuery } from "@/types/product";
 import { useDebouncedInput } from "@/composables/useDebouncedInput";
 
 export function useProductsQuery() {
-    // route.query is reactive so they will be detected change inside computed
     const route = useRoute();
     const router = useRouter();
 
@@ -21,6 +20,10 @@ export function useProductsQuery() {
         () => queryParamToPage(route.query.page)
     );
 
+    const selectedSort = computed(
+        () => queryParamToSort(route.query.sort)
+    );
+
     function updateQuery(searchText: ProductsQuery, replace = false) {
         const query = buildProductsQuery(searchText);
         return replace ? router.replace({ query }) : router.push({ query });
@@ -28,27 +31,33 @@ export function useProductsQuery() {
 
     const { searchInput, resetSearchInput } = useDebouncedInput(
         activeQuery,
-        (searchText) => updateQuery({ searchText }, true)
+        (searchText) => updateQuery({ searchText, sort: selectedSort.value }, true)
     );
 
     function setCategory(slug: string) {
         resetSearchInput();
-        updateQuery({ category: slug });
+        updateQuery({ category: slug, sort: selectedSort.value });
     };
 
     function setPage(page: number, replace = false) {
         updateQuery(
-            { category: selectedCategory.value, searchText: activeQuery.value, page },
+            { category: selectedCategory.value, searchText: activeQuery.value, page, sort: selectedSort.value },
             replace
         );
     };
 
-    return { 
-        searchInput, 
-        selectedCategory, 
-        activeQuery, 
-        currentPage, 
-        setCategory, 
-        setPage 
+    function setSort(sort: ProductSort) {
+        updateQuery({ category: selectedCategory.value, searchText: activeQuery.value, sort });
+    };
+
+    return {
+        searchInput,
+        selectedCategory,
+        activeQuery,
+        currentPage,
+        selectedSort,
+        setCategory,
+        setPage,
+        setSort
     };
 };

@@ -1,20 +1,31 @@
 <script setup lang="ts">
-import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
+import { ref, computed, watch, inject, onMounted, onUnmounted } from 'vue';
 import { useRoute } from 'vue-router';
-import type { Product, Category } from '@/types/product';
+import type { Product, Category, ProductSort } from '@/types/product';
 import { productService } from '@/services/productService';
 import { useProductsQuery } from '@/composables/useProductsQuery';
 import { PAGE_SIZE } from '@/constants/pagination';
 
 const route = useRoute();
+const translate = inject<(context: string, key: string) => string>('i18n')!;
+
+const sortOptions = computed<{ value: ProductSort; label: string }[]>(() => [
+	{ value: '', label: translate('products', 'sortDefault') },
+	{ value: 'price-asc', label: translate('products', 'sortPriceLow') },
+	{ value: 'price-desc', label: translate('products', 'sortPriceHigh') },
+	{ value: 'rating-desc', label: translate('products', 'sortRating') },
+	{ value: 'rating-asc', label: translate('products', 'sortRatingLow') }
+]);
 
 const {
 	searchInput,
 	selectedCategory,
 	activeQuery,
 	currentPage,
+	selectedSort,
 	setCategory,
-	setPage
+	setPage,
+	setSort
 } = useProductsQuery();
 
 const products = ref<Product[]>([]);
@@ -39,7 +50,7 @@ async function loadProducts() {
 
 	try {
 		const result = await productService.getProducts(
-			{ category: selectedCategory.value, searchText: activeQuery.value, page: currentPage.value },
+			{ category: selectedCategory.value, searchText: activeQuery.value, page: currentPage.value, sort: selectedSort.value },
 			current.signal
 		);
 
@@ -64,14 +75,15 @@ function changePage(page: number) {
 	window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
+// if any one of these four reactive variables changes, run loadProducts!
 watch(
-	[selectedCategory, activeQuery, currentPage],
+	[selectedCategory, activeQuery, currentPage, selectedSort],
 	() => {
 		if (route.name === 'home') {
             loadProducts();
         };
 	},
-	{ immediate: true }
+	{ immediate: true } // runs on load
 );
 
 onMounted(async () => {
@@ -94,13 +106,21 @@ onUnmounted(() => {
 			</div>
 
 			<div class="product-index__search-filter">
-				<he-search-field
-					type="search"
-					v-model="searchInput"
-					:placeholder="$i18n('products', 'searchPlaceholder')"
-					:label="$i18n('products', 'searchLabel')"
-					inputId="product-search"
-				/>
+				<div class="product-index__controls">
+					<he-sort-select
+						:model-value="selectedSort"
+						:label="$i18n('products', 'sort')"
+						:options="sortOptions"
+						@update:model-value="setSort"
+					/>
+
+					<he-search-field
+						v-model="searchInput"
+						:placeholder="$i18n('products', 'searchPlaceholder')"
+						:label="$i18n('products', 'searchLabel')"
+						inputId="product-search"
+					/>
+				</div>
 
 				<div class="product-index__filter-btn-container" role="group" :aria-label="$i18n('products', 'filter')">
 					<button

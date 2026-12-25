@@ -1,4 +1,4 @@
-import type { ProductsQuery } from "@/types/product";
+import type { ProductSort, ProductsQuery } from "@/types/product";
 
 export function queryParamToString (value: unknown): string {
     const first = Array.isArray(value) ? value[0] : value;
@@ -18,6 +18,10 @@ export function buildProductsQuery(newProductsQuery: ProductsQuery): Record<stri
 
     if (newProductsQuery.page && newProductsQuery.page > 1) {
         query.page = String(newProductsQuery.page);
+    };
+
+    if (newProductsQuery.sort) {
+        query.sort = newProductsQuery.sort;
     };
     
     return query;
@@ -42,6 +46,12 @@ export function toStars(rating: number): string {
 export function getDiscountedPrice(price: number, discountPercentage?: number,): string | undefined {
     if (!discountPercentage || discountPercentage <= 0) return undefined;
     return (price * (1 - discountPercentage / 100)).toFixed(2);
+};
+
+// ignores anything typed into the URL that isn't a known sort
+export function queryParamToSort(value: unknown): ProductSort {
+    const sort = queryParamToString(value);
+    return sort === "price-asc" || sort === "price-desc" || sort === "rating-desc" || sort === "rating-asc" ? sort : "";
 };
 
 export function queryParamToPage(value: unknown): number {

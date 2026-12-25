@@ -81,10 +81,13 @@ export interface Category {
   url: string;
 };
 
+export type ProductSort = "" | "price-asc" | "price-desc" | "rating-desc" | "rating-asc";
+
 export interface ProductsQuery {
   category?: string;
   searchText?: string;
   page?: number;
+  sort?: ProductSort;
 };
 
 export interface ProductsPage {
