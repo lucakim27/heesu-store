@@ -67,7 +67,6 @@
     "loadFailed": "Failed to load products.",
     "retry": "Retry"
   },
-  "pagination": { "label": "Pagination", "prev": "Prev", "next": "Next" },
   "brand": { "name": "Heesu Store" },
   "common": { "back": "← BACK", "loading": "Loading...", "noItems": "No items found.", "noDetails": "More details coming soon." },
   "userMenu": {
