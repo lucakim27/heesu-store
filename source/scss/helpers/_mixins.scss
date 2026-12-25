@@ -19,7 +19,6 @@
   }
 }
 
-// the one hover style for clickable things on light backgrounds
 @mixin hover-soft {
   @media (hover: hover) {
     &:hover {

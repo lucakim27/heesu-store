@@ -101,6 +101,16 @@
     "warranty": "Warranty", "shipping": "Shipping", "returns": "Returns"
   },
   "cart": {
+    "title": "Cart",
+    "empty": "Your cart is empty.",
+    "total": "Total",
+    "add": "Add to cart",
+    "added": "Added ✓",
+    "outOfStock": "Out of stock",
+    "maxInCart": "Max in cart",
+    "quantity": "Quantity",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
     "items_one": "{{count}} item",
     "items_other": "{{count}} items"
   }

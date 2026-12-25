@@ -1,23 +1,28 @@
 @use '@/scss/helpers/mixins' as *;
 
 .product-card {
+  position: relative;
   display: flex;
+  flex-direction: column;
+  padding: $space-sm;
+  transition: background-color $transition-fast;
+
+  @include hover-soft;
 
   &__link {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    width: 100%;
+    flex: 1;
     min-height: 20rem;
-    padding: $space-sm;
     text-decoration: none;
     color: $color-text-primary;
-    background-color: $color-bg-primary;
-    // border: $border-thin;
-    box-sizing: border-box;
-    transition: border-color $transition-fast, background-color $transition-fast;
+  }
 
-    @include hover-soft;
+  &__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
   }
 
   &__image-wrapper {
@@ -36,10 +41,81 @@
 
   &__footer {
     display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  &__bottom {
+    display: flex;
     flex-wrap: wrap;
-    gap: $space-sm;
     justify-content: space-between;
+    align-items: flex-end;
+    gap: $space-sm;
+    margin-top: $space-sm;
+  }
+
+  &__buy {
+    position: relative;
+    z-index: 1;
+    display: flex;
     align-items: center;
+    gap: $space-sm;
+    margin-left: auto;
+  }
+
+  &__buy .quantity-selector__value {
+    min-width: 2ch;
+    text-align: center;
+  }
+
+  &:hover .quantity-selector {
+    background-color: $color-bg-primary;
+  }
+
+  &__add-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  &__stock {
+    @include mono-text($font-size-xs, 600);
+    color: $color-text-secondary;
+    text-align: right;
+  }
+
+  &__status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  &__add {
+    @include mono-text($font-size-lg, 600);
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    color: $color-text-inverse;
+    background-color: $color-text-primary;
+    border: none;
+    border-radius: $radius-pill;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background-color: $color-text-secondary;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-border-strong;
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
   }
 
   &__code,
@@ -69,8 +145,8 @@
     display: flex;
     align-items: center;
     gap: $space-xs;
-    margin-left: auto; // stays on the right, even if it wraps
     color: $color-text-secondary;
+	margin-bottom: $space-sm;
   }
 
   &__stars {
@@ -97,7 +173,7 @@
   }
 
   &__star {
-    flex-shrink: 0; // so the cut-off stars don't squash
+    flex-shrink: 0;
     width: 16px;
     height: 16px;
   }
@@ -107,7 +183,6 @@
     font-weight: 600;
   }
 
-  // 2 lines max; the full text lives on the detail page
   &__description {
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -119,14 +194,8 @@
     color: $color-text-secondary;
   }
 
-  &__price-old {
-    @include mono-text($font-size-sm, 400);
-    margin-left: $space-sm;
-    color: $color-text-secondary;
-  }
-
   &__price {
-    @include mono-text($font-size-xl, 600);
+    @include mono-text($font-size-lg, 600);
     color: $color-text-primary;
   }
 }

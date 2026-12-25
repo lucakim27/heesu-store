@@ -101,7 +101,17 @@
     "warranty": "품질 보증", "shipping": "배송", "returns": "반품"
   },
   "cart": {
-    "items_one": "{{count}} 물건",
-    "items_other": "{{count}} 물건들"
+    "title": "장바구니",
+    "empty": "장바구니가 비어 있습니다.",
+    "total": "합계",
+    "add": "장바구니에 담기",
+    "added": "담았습니다 ✓",
+    "outOfStock": "품절",
+    "maxInCart": "최대 수량을 담았습니다",
+    "quantity": "수량",
+    "decrease": "수량 줄이기",
+    "increase": "수량 늘리기",
+    "items_one": "상품 {{count}}개",
+    "items_other": "상품 {{count}}개"
   }
 }

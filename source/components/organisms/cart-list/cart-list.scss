@@ -1,0 +1,38 @@
+@use "@/scss/helpers/mixins" as *;
+
+.cart-list {
+  max-width: $container-narrow;
+  margin: 0 auto;
+  padding: $space-2xl $space-lg;
+
+  &__title {
+    font-size: $font-size-xl;
+    letter-spacing: $letter-spacing-tight;
+  }
+
+  &__items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item,
+  &__total {
+    display: flex;
+    justify-content: space-between;
+    gap: $space-md;
+    padding-block: $space-md;
+  }
+
+  &__item {
+    border-bottom: $border-thin;
+  }
+
+  &__name {
+    color: $color-text-primary;
+  }
+
+  &__total {
+    font-weight: 700;
+  }
+}

@@ -8,6 +8,7 @@
 @import "@/components/atoms/index-code/index-code.scss";
 @import "@/components/atoms/section-label/section-label.scss";
 @import "@/components/atoms/sort-select/sort-select.scss";
+@import "@/components/atoms/quantity-selector/quantity-selector.scss";
 
 // molecules
 @import "@/components/molecules/status-panel/status-panel.scss";
@@ -26,13 +27,14 @@
 @import "@/components/organisms/fullscreen-menu/fullscreen-menu.scss";
 @import "@/components/organisms/user-menu/user-menu.scss";
 @import "@/components/organisms/hamburger-menu/hamburger-menu.scss";
-@import "@/components/organisms/store-header/store-header.scss";
+@import "@/components/organisms/header/header.scss";
 @import "@/components/organisms/product-index/product-index.scss";
 @import "@/components/organisms/device-detail/device-detail.scss";
 @import "@/components/organisms/about-info/about-info.scss";
 @import "@/components/organisms/sign-in-form/sign-in-form.scss";
 @import "@/components/organisms/profile-details/profile-details.scss";
 @import "@/components/organisms/review-list/review-list.scss";
+@import "@/components/organisms/cart-list/cart-list.scss";
 @import "@/components/organisms/footer/footer.scss";
 
 // templates
