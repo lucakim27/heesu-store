@@ -95,6 +95,7 @@ onUnmounted(() => {
 
 			<div class="product-index__search-filter">
 				<he-search-field
+					type="search"
 					v-model="searchInput"
 					:placeholder="$i18n('products', 'searchPlaceholder')"
 					:label="$i18n('products', 'searchLabel')"
@@ -133,7 +134,7 @@ onUnmounted(() => {
 		<button
 			v-if="errorMessage && !isLoading"
 			type="button"
-			class="product-index__filter-btn"
+			class="product-index__retry"
 			@click="loadProducts"
 		>
 			{{ $i18n('products', 'retry') }}

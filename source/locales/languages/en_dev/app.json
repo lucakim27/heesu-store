@@ -86,7 +86,7 @@
   "product": {
     "back": "← BACK TO INDEX", "overview": "OVERVIEW", "highlights": "HIGHLIGHTS", "addToBag": "ADD TO BAG",
     "loading": "Loading the product...", "missingId": "Product ID is missing.", "notFound": "Product not found.", "loadFailed": "Failed to load product details.",
-    "qrCode": "QR code", "now": "now ${{price}}", "reviewsTitle": "REVIEWS ({{count}})", "showImage": "Show image {{number}}", "retry": "retry",
+    "qrCode": "QR code", "ratingLabel": "Rated {{rating}} out of 5", "now": "now ${{price}}", "reviewsTitle": "REVIEWS ({{count}})", "showImage": "Show image {{number}}", "retry": "retry",
     "groups": { "pricing": "PRICING", "inventory": "INVENTORY", "physical": "PHYSICAL", "identifiers": "IDENTIFIERS", "rating": "RATING", "listing": "LISTING" },
     "rows": {
       "price": "Price", "discount": "Discount", "afterDiscount": "After discount", "availability": "Availability", "unitsInStock": "Units in stock", "minimumOrder": "Minimum order",

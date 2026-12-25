@@ -21,15 +21,16 @@ function onChildUpdate(value: string) {
 
 <template>
 	<div class="search-field">
-		<he-input-label 
-			:for-id="inputId" 
-			:label="label" 
-		/>
-		<he-search-input 
-			:id="inputId" 
-			:model-value="props.modelValue" 
+		<svg class="search-field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+			<circle cx="11" cy="11" r="7" />
+			<path d="m20 20-4-4" />
+		</svg>
+		<he-search-input
+			:id="inputId"
+			:model-value="props.modelValue"
 			:placeholder="placeholder"
-			@update:model-value="onChildUpdate" 
+			@update:model-value="onChildUpdate"
+			:aria-label="label"
 		/>
 	</div>
 </template>

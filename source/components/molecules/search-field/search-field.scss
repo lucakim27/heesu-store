@@ -4,5 +4,16 @@
 	flex-wrap: nowrap;
 	margin: $space-xs;
 	gap: $space-xs;
+	justify-content: flex-end;
+
+	&__icon {
+		width: $font-size-lg;
+		height: $font-size-md;
+		color: $color-text-secondary;
+		pointer-events: none;
+		margin-top: $space-sm;
+		margin-right: -$space-xl;
+		z-index: 1;
+	}
 }
 

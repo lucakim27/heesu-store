@@ -132,14 +132,6 @@
     padding: $space-lg;
     background-color: $color-bg-primary;
     border: $border-thin;
-    transition:
-      border-color $transition-fast,
-      background-color $transition-fast;
-
-    &:hover {
-      border-color: $color-border-strong;
-      background-color: $color-bg-subtle;
-    }
   }
 
   &__code {
@@ -248,12 +240,16 @@
     color: $color-text-secondary;
     border: $border-thin;
 
+    @include hover-soft;
+
     &:hover,
     &:focus-visible {
-      color: $color-text-inverse;
-      background-color: $color-text-primary;
-      border-color: $color-border-strong;
       opacity: 1;
+    }
+
+    &:focus-visible {
+      color: $color-text-primary;
+      background-color: $color-bg-tag;
     }
   }
 

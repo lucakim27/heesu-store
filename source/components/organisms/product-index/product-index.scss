@@ -10,9 +10,9 @@
 		// display: flex;
 		flex-direction: column;
 		gap: $space-lg;
-		margin-bottom: $space-xl;
+		// margin-bottom: $space-xl;
 		padding-bottom: $space-md;
-		border-bottom: $border-active;
+		// border-bottom: $border-active;
 
 		@include tablet {
 			flex-direction: row;
@@ -27,12 +27,17 @@
 		color: $color-text-secondary;
 	}
 
+	&__search-filter {
+		margin-top: $space-md;
+	}
+
 	&__title {
 		margin: 0;
 		font-size: $font-size-xl;
 		font-weight: 700;
 		letter-spacing: $letter-spacing-tight;
 		color: $color-text-primary;
+		padding: $space-sm;
 	}
 
 	&__filter-btn {
@@ -41,20 +46,37 @@
 		margin: $space-xs;
 		color: $color-text-secondary;
 		background-color: $color-bg-primary;
-		border: $border-thin;
+		border: none;
 		border-radius: $radius-pill;
+		min-height: 4.4rem; // comfortable to tap
 		cursor: pointer;
 		transition: all $transition-fast;
 
-		&:hover {
-			color: $color-text-primary;
-			border-color: $color-border-strong;
+		@include hover-soft;
+
+		// inset, so the scrolling container doesn't clip it
+		&:focus-visible {
+			outline: 2px solid $color-border-strong;
+			outline-offset: -2px;
 		}
 
 		&.is-active {
 			color: $color-text-inverse;
 			background-color: $color-text-primary;
-			border-color: $color-border-strong;
+		}
+	}
+
+	// stands alone, so it stays solid to look clickable
+	&__retry {
+		@include mono-text($font-size-sm, 600, true);
+		padding: $space-md $space-lg;
+		color: $color-text-inverse;
+		background-color: $color-text-primary;
+		border: $border-active;
+		cursor: pointer;
+
+		&:hover {
+			opacity: $opacity-hover;
 		}
 	}
 
@@ -87,15 +109,14 @@
 		height: anchor-size(height);
 		margin: 0 -16px;
 		padding: 0.8rem 1.6rem;
-		border: 1px solid #e5e5e5;
+		border: none;
 		border-radius: 999px;
 		cursor: pointer;
-		transition: opacity 0.2s ease, visibility 0.2s;
+		transition: opacity 0.2s ease, visibility 0.2s, color $transition-fast, background-color $transition-fast;
 	}
 
-	&__filter-btn-container::scroll-button(*):hover {
-		color: $color-text-primary;
-		border-color: $color-border-strong;
+	&__filter-btn-container::scroll-button(*) {
+		@include hover-soft;
 	}
 
 	&__filter-btn-container::scroll-button(*):disabled {
@@ -106,12 +127,10 @@
 	&__filter-btn-container::scroll-button(left) {
 		content: "←" / "Scroll left";
 		left: anchor(left);
-		background: linear-gradient(to left, $color-bg-primary 70%, white);
 	}
 
 	&__filter-btn-container::scroll-button(right) {
 		content: "→" / "Scroll right";
 		right: anchor(right);
-		background: linear-gradient(to right, $color-bg-primary 70%, white);
 	}
 }

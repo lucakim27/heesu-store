@@ -14,10 +14,7 @@
 		color $transition-fast,
 		background-color $transition-fast;
 
-	&:hover {
-		color: $color-text-primary;
-		background-color: $color-bg-tag;
-	}
+	@include hover-soft;
 
 	&.router-link-exact-active {
 		color: $color-text-inverse;

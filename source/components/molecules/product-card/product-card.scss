@@ -9,22 +9,15 @@
     justify-content: space-between;
     width: 100%;
     min-height: 20rem;
-    padding: $space-lg;
+    padding: $space-sm;
     text-decoration: none;
     color: $color-text-primary;
     background-color: $color-bg-primary;
-    border: $border-thin;
+    // border: $border-thin;
     box-sizing: border-box;
     transition: border-color $transition-fast, background-color $transition-fast;
 
-    &:hover {
-      border-color: $color-border-strong;
-      background-color: $color-bg-subtle;
-
-      .product-card__arrow {
-        transform: translate(2px, -2px);
-      }
-    }
+    @include hover-soft;
   }
 
   &__image-wrapper {
@@ -41,9 +34,10 @@
     object-fit: contain;
   }
 
-  &__top,
   &__footer {
     display: flex;
+    flex-wrap: wrap;
+    gap: $space-sm;
     justify-content: space-between;
     align-items: center;
   }
@@ -55,7 +49,7 @@
   }
 
   &__body {
-    margin: $space-xl 0;
+    margin: $space-xs 0;
   }
 
   &__name {
@@ -73,9 +67,39 @@
   &__meta {
     @include mono-text($font-size-sm, 400);
     display: flex;
-    gap: $space-md;
-    margin: $space-sm 0 0;
+    align-items: center;
+    gap: $space-xs;
+    margin-left: auto; // stays on the right, even if it wraps
     color: $color-text-secondary;
+  }
+
+  &__stars {
+    position: relative;
+    display: inline-block;
+    line-height: 0;
+  }
+
+  &__stars-empty,
+  &__stars-filled {
+    display: flex;
+  }
+
+  &__stars-empty {
+    color: $color-border-medium;
+  }
+
+  &__stars-filled {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    color: $color-text-primary;
+  }
+
+  &__star {
+    flex-shrink: 0; // so the cut-off stars don't squash
+    width: 16px;
+    height: 16px;
   }
 
   &__availability.is-low {
@@ -101,13 +125,8 @@
     color: $color-text-secondary;
   }
 
-  &__price,
-  &__arrow {
-    @include mono-text($font-size-md, 600);
+  &__price {
+    @include mono-text($font-size-xl, 600);
     color: $color-text-primary;
-  }
-
-  &__arrow {
-    transition: transform $transition-fast;
   }
 }

@@ -9,26 +9,28 @@
 
   &__btn {
     @include mono-text($font-size-xs, 600, true);
-    min-width: 4rem;
+    min-width: 4.4rem;
+    min-height: 4.4rem;
     padding: $space-sm $space-md;
     color: $color-text-secondary;
     background-color: $color-bg-primary;
-    border: $border-thin;
+    border: none;
     border-radius: $radius-pill;
     cursor: pointer;
     transition: all $transition-fast;
 
-    @media (hover: hover) {
-      &:hover:not(:disabled):not(.is-active) {
-        color: $color-text-primary;
-        border-color: $color-border-strong;
-      }
+    &:focus-visible {
+      outline: 2px solid $color-border-strong;
+      outline-offset: 2px;
+    }
+
+    &:not(:disabled):not(.is-active) {
+      @include hover-soft;
     }
 
     &.is-active {
       color: $color-text-inverse;
       background-color: $color-text-primary;
-      border-color: $color-border-strong;
     }
 
     &:disabled {

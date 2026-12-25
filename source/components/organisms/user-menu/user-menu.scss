@@ -77,10 +77,11 @@
       color $transition-fast,
       background-color $transition-fast;
 
-    &:hover,
+    @include hover-soft;
+
     &:focus-visible {
       color: $color-text-primary;
-      background-color: $color-bg-subtle;
+      background-color: $color-bg-tag;
     }
   }
 

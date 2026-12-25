@@ -1,4 +1,4 @@
-@use '@/scss/helpers/variables' as *;
+@use '@/scss/helpers/mixins' as *;
 
 .accordion-wrapper {
 	display: flex;
@@ -62,9 +62,7 @@
 		display: none;
 	}
 
-	&:hover {
-		background-color: $color-bg-subtle;
-	}
+	@include hover-soft;
 
 	&::after {
 		content: '+';

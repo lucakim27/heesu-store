@@ -108,9 +108,7 @@
 		border-top: $border-thin;
 		transition: background-color $transition-fast;
 
-		&:hover {
-			background-color: $color-bg-subtle;
-		}
+		@include hover-soft;
 	}
 
 	&__demo-item {
@@ -129,7 +127,7 @@
 		cursor: pointer;
 
 		&:focus-visible {
-			background-color: $color-bg-subtle;
+			background-color: $color-bg-tag;
 		}
 	}
 

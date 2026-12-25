@@ -21,11 +21,11 @@ function onInput(event: Event) {
 </script>
 
 <template>
-	<input 
-		:id="props.id" 
-		type="text" 
-		class="search-input" 
-		:value="props.modelValue" 
+	<input
+		:id="props.id"
+		type="search"
+		class="search-input"
+		:value="props.modelValue"
 		:placeholder="props.placeholder"
 		@input="onInput">
 </template>
