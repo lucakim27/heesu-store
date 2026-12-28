@@ -166,6 +166,7 @@ onUnmounted(() => {
 				:key="product.id"
 				:product="product"
 				:show-description="Boolean(activeQuery)"
+				:show-item-cart="true"
 			/>
 		</ul>
 
