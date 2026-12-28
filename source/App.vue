@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted } from 'vue';
+import Toast from 'primevue/toast';
 
 declare global {
 	interface Window {
@@ -30,6 +31,7 @@ onMounted(() => {
 		<he-header />
 		<RouterView />
 		<he-footer />
+		<Toast />
 	</div>
 </template>
 

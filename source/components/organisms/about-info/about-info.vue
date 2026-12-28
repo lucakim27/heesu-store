@@ -1,31 +1,35 @@
 <script setup lang="ts">
 import { PRINCIPLES, SPECS } from '@/data/about';
-import { ref, reactive } from 'vue'
+import { ref, reactive, computed } from 'vue'
 import { contactService } from '@/services/contactService';
 import { MIN_CONTENT_LENGTH } from '@/constants/form';
+import { useToast } from 'primevue/usetoast';
+
+const toast = useToast();
 
 const isOpen = ref<boolean>(false);
 const isSending = ref<boolean>(false);
 const error = ref<string>('');
+const touched = reactive({ title: false, content: false });
 
 const form = reactive({
 	title: '',
 	content: ''
 });
 
+const isTitleValid = computed(
+	() => form.title.trim().length > 0
+);
+
+const isContentValid = computed(
+	() => form.content.trim().length >= MIN_CONTENT_LENGTH
+);
+
 async function handleSubmit() {
 	const title = form.title.trim();
 	const content = form.content.trim();
 
-	if (!title) {
-		error.value = 'form.titleRequired';
-		return;
-	}
-
-	if (content.length < MIN_CONTENT_LENGTH) {
-		error.value = 'minLength';
-		return;
-	}
+	if (!isTitleValid.value || !isContentValid.value) return;
 
 	error.value = '';
 	isSending.value = true;
@@ -34,7 +38,10 @@ async function handleSubmit() {
 		await contactService.send(title, content);
 		form.title = '';
 		form.content = '';
+		touched.title = false;
+		touched.content = false;
 		isOpen.value = false;
+		toast.add({ severity: 'success', summary: 'Form is submitted.', life: 3000 });
 	} catch(err) {
 		console.warn(err);
 		error.value = 'form.failed';
@@ -83,33 +90,37 @@ async function handleSubmit() {
 		</div>
 
 		<Teleport to="body">
-			<div v-if="isOpen" class="modal-backdrop" @click.self="isOpen = false">
-				<div class="modal-content">
-					<button type="button" class="modal-close" :aria-label="$i18n('about', 'form.close')" @click="isOpen = false">
-						<span aria-hidden="true">×</span>
-					</button>
-					<h3>{{ $i18n('about', 'form.heading') }}</h3>
+			<Transition name="modal">
+				<div v-if="isOpen" class="modal-backdrop" @click.self="isOpen = false">
+					<div class="modal-content">
+						<button type="button" class="modal-close" :aria-label="$i18n('about', 'form.close')" @click="isOpen = false">
+							<span aria-hidden="true">×</span>
+						</button>
+						<h3>{{ $i18n('about', 'form.heading') }}</h3>
 
-					<form @submit.prevent="handleSubmit">
-						<div class="form-group">
-							<label for="title">{{ $i18n('about', 'form.title') }}</label>
-							<input id="title" v-model="form.title" type="text" required />
-						</div>
+						<form @submit.prevent="handleSubmit">
+							<div class="form-group">
+								<label for="title">{{ $i18n('about', 'form.title') }}</label>
+								<input id="title" v-model="form.title" type="text" @blur="touched.title = true" />
+								<p v-if="!isTitleValid" class="form-group__alert" :class="{ 'is-error': touched.title }">{{ $i18n('about', 'form.titleRequired') }}</p>
+							</div>
 
-						<div class="form-group">
-							<label for="content">{{ $i18n('about', 'form.content') }}</label>
-							<textarea id="content" v-model="form.content" rows="5" required></textarea>
-						</div>
+							<div class="form-group">
+								<label for="content">{{ $i18n('about', 'form.content') }}</label>
+								<textarea id="content" v-model="form.content" rows="5" @blur="touched.content = true"></textarea>
+								<p v-if="!isContentValid" class="form-group__alert" :class="{ 'is-error': touched.content }">{{ $i18n('about', 'minLength', { min: MIN_CONTENT_LENGTH }) }}</p>
+							</div>
 
-						<div class="actions">
-							<button type="submit" :disabled="isSending">{{ $i18n('about', 'form.submit') }}</button>
-						</div>
+							<p v-if="error" class="form-group__alert is-error" role="alert">{{ $i18n('about', error) }}</p>
+							<p v-if="isSending" class="form-group__sending">{{ $i18n('about', 'form.sending') }}</p>
 
-						<p v-if="error" role="alert">{{ $i18n('about', error, { min: MIN_CONTENT_LENGTH }) }}</p>
-						<p v-if="isSending">{{ $i18n('about', 'form.sending') }}</p>
-					</form>
+							<div class="actions">
+								<button class="actions__button" type="submit" :disabled="isSending || !isTitleValid || !isContentValid">{{ $i18n('about', 'form.submit') }}</button>
+							</div>
+						</form>
+					</div>
 				</div>
-			</div>
+			</Transition>
 		</Teleport>
 	</section>
 </template>
