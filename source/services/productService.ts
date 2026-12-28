@@ -67,5 +67,21 @@ export const productService = {
       console.error("Failed to fetch product:", error);
       throw error;
     }
+  },
+
+  async getProductsByCategory(category: string | undefined): Promise<ProductsPage> {
+	try {
+		const response = await fetch(`${BASE_URL}/products/category/${category}`);
+		if (!response.ok) {
+			throw new ApiError(
+			`HTTP error! Status: ${response.status}`,
+			response.status,
+			);
+		};
+		return toProductsPage((await response.json()) as DummyProductsResponse);
+	} catch (error) {
+		console.error("Failed to fetch product:", error);
+		throw error;
+	};
   }
 };

@@ -98,7 +98,8 @@
       "weight": "Weight", "width": "Width", "height": "Height", "depth": "Depth", "sku": "SKU", "brand": "Brand", "barcode": "Barcode", "tags": "Tags",
       "rating": "Rating", "reviews": "Reviews", "created": "Created", "lastUpdated": "Last updated"
     },
-    "warranty": "Warranty", "shipping": "Shipping", "returns": "Returns"
+    "warranty": "Warranty", "shipping": "Shipping", "returns": "Returns",
+    "similarProducts": "SIMILAR PRODUCTS ({{count}})"
   },
   "cart": {
     "title": "Cart",

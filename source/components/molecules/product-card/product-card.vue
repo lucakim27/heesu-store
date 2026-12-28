@@ -7,6 +7,7 @@ import type { Product } from '@/types/product';
 const props = defineProps<{
     product: Product
     showDescription: boolean
+	showItemCart?: boolean
 }>();
 
 const store = useStore();
@@ -97,7 +98,7 @@ onUnmounted(
         ${{ hasDiscount ? discountedPrice : product.price }}
       </span>
 
-      <div class="product-card__buy">
+      <div class="product-card__buy" v-if="showItemCart">
         <span v-if="remaining === 0" class="product-card__stock">{{ $i18n('cart', buttonLabel) }}</span>
         <he-quantity-selector
           v-if="remaining > 0"

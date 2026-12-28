@@ -86,4 +86,10 @@
     margin: 0 0 $space-lg;
     color: $color-text-secondary;
   }
+
+  &__similar_products {
+	    border: 1px solid #e5e5e5;
+		padding: 2.4rem;
+		margin-top: $space-xl;
+  }
 }

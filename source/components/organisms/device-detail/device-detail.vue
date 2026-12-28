@@ -2,7 +2,7 @@
 import { ref, computed, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { productService } from '@/services/productService';
-import type { Product } from '@/types/product';
+import type { Product, ProductsPage } from '@/types/product';
 import { getValidProductId } from '@/utils/product';
 import { toProductDetails } from '@/utils/productMapper';
 import { locale } from '@/i18n-init';
@@ -12,6 +12,7 @@ const route = useRoute();
 const product = ref<Product | null>(null);
 const isLoading = ref<boolean>(true);
 const errorMessage = ref<string | null>(null);
+const categoryProducts = ref<ProductsPage | null>(null);
 
 const detailGroups = computed(
     () => (product.value ? toProductDetails(product.value, locale.value) : [])
@@ -22,6 +23,7 @@ async function loadProduct(productId: string | string[] | undefined) {
 	product.value = null;
 	isLoading.value = true;
 	errorMessage.value = null;
+	categoryProducts.value = null;
 
 	if (!normalizedProductId) {
 		errorMessage.value = 'missingId';
@@ -31,15 +33,21 @@ async function loadProduct(productId: string | string[] | undefined) {
 
 	try {
 		product.value = await productService.getProductById(normalizedProductId);
+		categoryProducts.value = await productService.getProductsByCategory(product.value?.category);
+		console.log(categoryProducts.value)
 		if (!product.value) {
 			errorMessage.value = 'notFound';
-		}
+		};
 	} catch {
 		errorMessage.value = 'loadFailed';
 	} finally {
 		isLoading.value = false;
 	};
 };
+
+const similarProducts = computed(
+	() => categoryProducts.value?.products?.filter((item) => item.id !== product.value?.id)
+);
 
 // detects route.params.id change and runs the second parameter which is loadProduct with newId
 watch(
@@ -90,6 +98,20 @@ watch(
 			</div>
 
 			<he-review-list :reviews="product.reviews" />
+
+			<div class="device-detail__similar_products">
+				<he-section-label :label="$i18n('product', 'similarProducts', { count: similarProducts?.length ?? 0 })"></he-section-label>
+				<ul v-if="!isLoading && !errorMessage" class="product-index__grid">
+					<he-product-card
+						v-for="item in similarProducts"
+						:key="item.id"
+						:product="item"
+						:show-description="false"
+						:show-item-cart="false"
+					/>
+				</ul>
+			</div>
+
 		</div>
 		<div v-else class="device-detail device-detail--empty">
 			<he-status-panel

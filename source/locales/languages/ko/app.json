@@ -98,7 +98,8 @@
       "weight": "무게", "width": "가로", "height": "높이", "depth": "깊이", "sku": "SKU", "brand": "브랜드", "barcode": "바코드", "tags": "태그",
       "rating": "평점", "reviews": "리뷰 수", "created": "등록일", "lastUpdated": "최종 수정일"
     },
-    "warranty": "품질 보증", "shipping": "배송", "returns": "반품"
+    "warranty": "품질 보증", "shipping": "배송", "returns": "반품",
+    "similarProducts": "비슷한 상품 ({{count}})"
   },
   "cart": {
     "title": "장바구니",
