@@ -11,6 +11,8 @@ const router = useRouter();
 const username = ref('');
 const password = ref('');
 const demoAccounts = ref<DemoAccount[]>([]);
+const isLoadingDemo = ref(true);
+const hasDemoError = ref(false);
 
 const isSigningIn = computed<boolean>(
     () => store.getters['auth/isSigningIn']
@@ -20,13 +22,22 @@ const errorMessage = computed<string | null>(
     () => store.getters['auth/errorMessage']
 );
 
-onMounted(async () => {
-	store.commit('auth/SET_ERROR', null);
+async function loadDemoAccounts() {
+	isLoadingDemo.value = true;
+	hasDemoError.value = false;
 	try {
 		demoAccounts.value = await userService.getDemoAccounts();
 	} catch(error) {
 		console.warn('Failed to load demo accounts:', error);
+		hasDemoError.value = true;
+	} finally {
+		isLoadingDemo.value = false;
 	}
+}
+
+onMounted(() => {
+	store.commit('auth/SET_ERROR', null);
+	loadDemoAccounts();
 });
 
 function fillDemoAccount(acc_username: string, acc_password: string) {
@@ -82,6 +93,12 @@ async function handleSubmit() {
 				</button>
 			</form>
 
+			<he-status-panel
+				:loading="isLoadingDemo"
+				:error="hasDemoError ? $i18n('signIn', 'demoLoadFailed') : null"
+				:is-retryable="true"
+				@retry="loadDemoAccounts"
+			>
 			<div v-if="demoAccounts.length" class="sign-in-form__demo">
 				<he-section-label :label="$i18n('signIn', 'demoTitle')"></he-section-label>
 				<p class="sign-in-form__demo-note">{{ $i18n('signIn', 'demoNote') }}</p>
@@ -100,6 +117,7 @@ async function handleSubmit() {
 					</li>
 				</ul>
 			</div>
+			</he-status-panel>
 		</div>
 	</section>
 </template>
