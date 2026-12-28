@@ -7,6 +7,65 @@
   padding: $space-2xl $space-lg;
   box-sizing: border-box;
 
+  &__contents {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-md;
+    align-items: start;
+
+    @include tablet {
+      grid-template-columns: 22rem 1fr;
+    }
+  }
+
+  &__side_bar {
+    display: flex;
+    gap: $space-xs;
+    padding: $space-sm;
+    background-color: $color-bg-primary;
+    border: $border-thin;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    scroll-padding-inline: 64px;
+    anchor-name: --profile-tabs;
+
+    @include tablet {
+      flex-direction: column;
+    }
+  }
+
+
+  &__tab {
+    @include mono-text($font-size-sm, 600, true);
+    padding: $space-md;
+    text-align: left;
+    white-space: nowrap;
+    color: $color-text-secondary;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+
+    @include mobile {
+      flex: none;
+      width: calc-size(max-content, round(up, size, 1px));
+    }
+
+    &:hover {
+      color: $color-text-primary;
+      background-color: $color-bg-tag;
+    }
+
+    &.active {
+      color: $color-text-inverse;
+      background-color: $color-text-primary;
+    }
+  }
+
+  &__content {
+    min-width: 0;
+  }
+
   &__notice {
     margin-top: $space-xl;
     padding: $space-lg;
@@ -41,8 +100,6 @@
     align-items: center;
     gap: $space-lg;
     padding-bottom: $space-lg;
-    margin-bottom: $space-xl;
-    border-bottom: $border-active;
   }
 
   &__image {

@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useStore } from '@/store';
 import type { User, ProfileSection } from '@/types/user';
 import { buildProfileSections } from '@/utils/profileSections';
 
 const store = useStore();
+const activeIndex = ref(0)
 
 const isAuthInitialized = computed<boolean>(
     () => store.getters['auth/isAuthInitialized']
@@ -17,6 +18,8 @@ const user = computed<User | null>(
 const sections = computed<ProfileSection[]>(
     () => user.value ? buildProfileSections(user.value) : []
 );
+
+const activeSection = computed(() => sections.value[activeIndex.value])
 </script>
 
 <template>
@@ -43,16 +46,31 @@ const sections = computed<ProfileSection[]>(
 				</div>
 			</header>
 
-			<div class="profile-details__grid">
-				<article v-for="section in sections" :key="section.title" class="profile-details__card">
-					<he-section-label :label="$i18n('profile', section.title).toUpperCase()"></he-section-label>
-					<dl class="profile-details__list">
-						<div v-for="row in section.rows" :key="row.label" class="profile-details__row">
-							<dt class="profile-details__dt">{{ $i18n('profile', row.label) }}</dt>
-							<dd class="profile-details__dd">{{ row.value }}</dd>
-						</div>
-					</dl>
-				</article>
+			<div class="profile-details__contents">
+				<nav class="profile-details__side_bar">
+					<button
+						v-for="(section, index) in sections"
+						:key="section.title"
+						type="button"
+						class="profile-details__tab"
+						:class="{ active: activeIndex === index }"
+						:aria-current="activeIndex === index ? 'true' : undefined"
+						@click="activeIndex = index"
+					>
+						{{ $i18n('profile', section.title).toUpperCase() }}
+					</button>
+				</nav>
+				<div class="profile-details__content">
+					<article v-if="activeSection" class="profile-details__card">
+						<he-section-label :label="$i18n('profile', activeSection.title).toUpperCase()"></he-section-label>
+						<dl class="profile-details__list">
+							<div v-for="row in activeSection.rows" :key="row.label" class="profile-details__row">
+								<dt class="profile-details__dt">{{ $i18n('profile', row.label) }}</dt>
+								<dd class="profile-details__dd">{{ row.value }}</dd>
+							</div>
+						</dl>
+					</article>
+				</div>
 			</div>
 		</template>
 	</section>
