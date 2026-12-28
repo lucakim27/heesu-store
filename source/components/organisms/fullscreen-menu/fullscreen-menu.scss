@@ -6,14 +6,96 @@
   left: 0;
   width: 100%;
   height: 100dvh;
-  background-color: $color-bg-inverse;
-  color: $color-text-inverse;
+  box-sizing: border-box;
+  // extra bottom space so the chat bubble doesn't cover the buttons
+  padding: $space-lg $space-lg 10rem;
+  overflow-y: auto;
+  background-color: $color-bg-primary;
+  color: $color-text-primary;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
   z-index: $z-overlay;
-  gap: $space-xl;
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: $space-lg;
+    border-bottom: $border-header;
+  }
+
+  &__brand {
+    font-size: $font-size-price;
+    font-weight: 800;
+  }
+
+  .close-btn {
+    padding: $space-sm;
+    font-size: $font-size-price;
+    background: none;
+    border: none;
+    color: $color-text-primary;
+    cursor: pointer;
+  }
+
+  .menu-links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      border-bottom: $border-thin;
+    }
+
+    .nav-link-item {
+      display: flex;
+      padding: $space-lg 0;
+      font-family: $font-sans;
+      font-size: $font-size-xl;
+      text-transform: none;
+      letter-spacing: $letter-spacing-tight;
+      color: $color-text-primary;
+      background: none;
+      border-radius: $radius-none;
+    }
+
+    // marks the current page
+    .router-link-exact-active::after {
+      content: "●";
+      margin-left: auto;
+      font-size: $font-size-sm;
+      color: $color-accent-red;
+    }
+  }
+
+  // sign in and account actions sit at the bottom
+  .user-menu--mobile {
+    width: 100%;
+    margin-top: auto;
+    align-items: stretch;
+    gap: $space-md;
+    border: none;
+    color: $color-text-primary;
+
+    .user-menu__summary-name {
+      color: $color-text-primary;
+    }
+
+    .user-menu__item {
+      width: 100%;
+      padding: $space-md;
+      font-size: $font-size-md;
+      color: $color-text-primary;
+      border: $border-active;
+
+      &:hover,
+      &:focus-visible {
+        color: $color-text-primary;
+        background-color: $color-bg-tag;
+        opacity: 1;
+      }
+    }
+  }
 }
 
 .menu-fade-enter-active,
@@ -26,22 +108,5 @@
 .menu-fade-enter-from,
 .menu-fade-leave-to {
   opacity: 0;
-  transform: scale(0.95);
-}
-
-.close-btn {
-  position: absolute;
-  top: 1.5rem;
-  right: 1.5rem;
-  font-size: $font-size-menu;
-  background: none;
-  border: none;
-  color: $color-text-inverse;
-  cursor: pointer;
-}
-
-.menu-links a {
-  color: $color-text-inverse;
-  text-decoration: none;
-  font-size: $font-size-menu;
+  transform: translateY(-8px);
 }
