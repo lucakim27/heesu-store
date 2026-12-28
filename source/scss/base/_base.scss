@@ -1,4 +1,5 @@
 @use "@/scss/helpers/variables" as *;
+@use "@/scss/helpers/mixins" as *;
 
 *,
 *::before,
@@ -12,4 +13,10 @@ body {
   font-size: $font-size-base;
   color: $color-text-primary;
   background-color: $color-bg-primary;
+}
+
+@include mobile {
+  html:root {
+    font-size: 56.25%;
+  }
 }
