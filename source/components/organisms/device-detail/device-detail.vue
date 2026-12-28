@@ -18,12 +18,35 @@ const detailGroups = computed(
     () => (product.value ? toProductDetails(product.value, locale.value) : [])
 );
 
+const isSimilarLoading = ref<boolean>(false);
+const similarError = ref<string | null>(null);
+let currentLoadId = 0;
+
+async function loadSimilarProducts(category: string, requestId = currentLoadId) {
+	isSimilarLoading.value = true;
+	similarError.value = null;
+
+	try {
+		const result = await productService.getProductsByCategory(category);
+		if (requestId !== currentLoadId) return;
+		categoryProducts.value = result;
+	} catch {
+		if (requestId === currentLoadId) similarError.value = 'loadFailed';
+	} finally {
+		if (requestId === currentLoadId) isSimilarLoading.value = false;
+	};
+};
+
 async function loadProduct(productId: string | string[] | undefined) {
+	currentLoadId = currentLoadId + 1;
+	const requestId = currentLoadId;
 	const normalizedProductId = getValidProductId(productId);
 	product.value = null;
-	isLoading.value = true;
-	errorMessage.value = null;
 	categoryProducts.value = null;
+	errorMessage.value = null;
+	similarError.value = null;
+	isSimilarLoading.value = false;
+	isLoading.value = true;
 
 	if (!normalizedProductId) {
 		errorMessage.value = 'missingId';
@@ -32,16 +55,18 @@ async function loadProduct(productId: string | string[] | undefined) {
 	};
 
 	try {
-		product.value = await productService.getProductById(normalizedProductId);
-		categoryProducts.value = await productService.getProductsByCategory(product.value?.category);
-		console.log(categoryProducts.value)
-		if (!product.value) {
+		const result = await productService.getProductById(normalizedProductId);
+		if (requestId !== currentLoadId) return;
+		product.value = result;
+		if (result) {
+			loadSimilarProducts(result.category, requestId);
+		} else {
 			errorMessage.value = 'notFound';
 		};
 	} catch {
-		errorMessage.value = 'loadFailed';
+		if (requestId === currentLoadId) errorMessage.value = 'loadFailed';
 	} finally {
-		isLoading.value = false;
+		if (requestId === currentLoadId) isLoading.value = false;
 	};
 };
 
@@ -49,13 +74,10 @@ const similarProducts = computed(
 	() => categoryProducts.value?.products?.filter((item) => item.id !== product.value?.id)
 );
 
-// detects route.params.id change and runs the second parameter which is loadProduct with newId
 watch(
 	() => route.params.id,
-	(newProductId) => {
-		loadProduct(newProductId);
-	},
-	{ immediate: true } // runs when component is created too
+	(newProductId) => loadProduct(newProductId),
+	{ immediate: true }
 );
 </script>
 
@@ -101,15 +123,24 @@ watch(
 
 			<div class="device-detail__similar_products">
 				<he-section-label :label="$i18n('product', 'similarProducts', { count: similarProducts?.length ?? 0 })"></he-section-label>
-				<ul v-if="!isLoading && !errorMessage" class="product-index__grid">
-					<he-product-card
-						v-for="item in similarProducts"
-						:key="item.id"
-						:product="item"
-						:show-description="false"
-						:show-item-cart="false"
-					/>
-				</ul>
+				<he-status-panel
+					:loading="isSimilarLoading"
+					:error="similarError ? $i18n('product', similarError) : null"
+					:loading-text="$i18n('product', 'loading')"
+					:empty="!similarProducts?.length"
+					:is-retryable="true"
+					@retry="loadSimilar(product.category)"
+				>
+					<ul class="product-index__grid">
+						<he-product-card
+							v-for="item in similarProducts"
+							:key="item.id"
+							:product="item"
+							:show-description="false"
+							:show-item-cart="false"
+						/>
+					</ul>
+				</he-status-panel>
 			</div>
 
 		</div>
