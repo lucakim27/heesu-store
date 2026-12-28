@@ -79,7 +79,7 @@ watch(
 
 				<aside class="device-detail__sidebar">
 					<he-section-label :label="$i18n('product', 'groups.pricing')"></he-section-label>
-					<p class="device-detail__spec-badge">{{ product.spec }}</p>
+					<!-- <p class="device-detail__spec-badge">{{ product.spec }}</p> -->
 					<he-price-display :price="product.price" :discount-percentage="product.discountPercentage"/>
 					<button type="button" class="device-detail__cta">{{ $i18n('product', 'addToBag') }}</button>
 				</aside>

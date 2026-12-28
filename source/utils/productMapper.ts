@@ -57,57 +57,57 @@ export function toProductDetails(product: Product, lang = "en"): InfoGroup[] {
   );
 
   const groups: Array<Groups> = [
-    {
-      label: "groups.pricing",
-      rows: [
-        [
-            "rows.price", 
-            `$${product.price}`
-        ],
-        [
-            "rows.discount",
-            product.discountPercentage !== undefined ? `${product.discountPercentage}%` : undefined
-        ],
-        [
-            "rows.afterDiscount", 
-            discountedPrice ? `$${discountedPrice}` : undefined
-        ]
-      ],
-    },
-    {
-      label: "groups.inventory",
-      rows: [
-        [
-            "rows.availability", 
-            product.availabilityStatus
-        ],
-        [
-            "rows.unitsInStock", 
-            product.stock
-        ],
-        [
-            "rows.minimumOrder", 
-            product.minimumOrderQuantity
-        ]
-      ],
-    },
+    // {
+    //   label: "groups.pricing",
+    //   rows: [
+    //     [
+    //         "rows.price",
+    //         `$${product.price}`
+    //     ],
+    //     [
+    //         "rows.discount",
+    //         product.discountPercentage !== undefined ? `${product.discountPercentage}%` : undefined
+    //     ],
+    //     [
+    //         "rows.afterDiscount",
+    //         discountedPrice ? `$${discountedPrice}` : undefined
+    //     ]
+    //   ],
+    // },
+    // {
+    //   label: "groups.inventory",
+    //   rows: [
+    //     [
+    //         "rows.availability",
+    //         product.availabilityStatus
+    //     ],
+    //     [
+    //         "rows.unitsInStock",
+    //         product.stock
+    //     ],
+    //     [
+    //         "rows.minimumOrder",
+    //         product.minimumOrderQuantity
+    //     ]
+    //   ],
+    // },
     {
       label: "groups.physical",
       rows: [
         [
-            "rows.weight", 
+            "rows.weight",
             product.weight
         ],
         [
-            "rows.width", 
+            "rows.width",
             product.dimensions?.width
         ],
         [
-            "rows.height", 
+            "rows.height",
             product.dimensions?.height
         ],
         [
-            "rows.depth", 
+            "rows.depth",
             product.dimensions?.depth
         ]
       ],
@@ -115,20 +115,20 @@ export function toProductDetails(product: Product, lang = "en"): InfoGroup[] {
     {
       label: "groups.identifiers",
       rows: [
+        // [
+        //     "rows.sku",
+        //     product.code
+        // ],
         [
-            "rows.sku", 
-            product.code
-        ],
-        [
-            "rows.brand", 
+            "rows.brand",
             product.brand
         ],
+        // [
+        //     "rows.barcode",
+        //     product.meta?.barcode
+        // ],
         [
-            "rows.barcode", 
-            product.meta?.barcode
-        ],
-        [
-            "rows.tags", 
+            "rows.tags",
             product.tags.join(", ")
         ]
       ],
@@ -141,31 +141,31 @@ export function toProductDetails(product: Product, lang = "en"): InfoGroup[] {
             "rows.rating",
             product.rating !== undefined ? `${product.rating} / 5` : undefined,
         ],
-        [
-            "rows.reviews", 
-            product.reviews.length
-        ]
+        // [
+        //     "rows.reviews",
+        //     product.reviews.length
+        // ]
       ],
     },
-    {
-      label: "groups.listing",
-      rows: [
-        [
-            "rows.created", 
-            formatDate(product.meta?.createdAt, lang)
-        ],
-        [
-            "rows.lastUpdated",
-            formatDate(product.meta?.updatedAt, lang)
-        ],
-      ]
-    }
+    // {
+    //   label: "groups.listing",
+    //   rows: [
+    //     [
+    //         "rows.created",
+    //         formatDate(product.meta?.createdAt, lang)
+    //     ],
+    //     [
+    //         "rows.lastUpdated",
+    //         formatDate(product.meta?.updatedAt, lang)
+    //     ],
+    //   ]
+    // }
   ];
 
     return groups.map((group) => ({
         label: group.label,
         image: group.image,
-        rows: group.rows.filter( 
+        rows: group.rows.filter(
             // filter out undefined or empty string value in rows
             ([label, value]) => value !== undefined && value !== ""
         ).map(
