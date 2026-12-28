@@ -18,29 +18,47 @@
 	padding: $space-2xl $space-lg $space-4xl;
 	background-color: #000000;
 	color: $color-text-inverse;
-	text-align: center;
 
-	&__heading {
-		@include mono-text($font-size-sm, 400, true);
-		margin: 0 0 $space-md;
-		color: $color-text-placeholder;
+	&__inner {
+		max-width: $container-max-width;
+		margin: 0 auto;
 	}
 
-	&__social {
+	&__top {
 		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
+		flex-direction: column;
 		gap: $space-xl;
+
+		@include tablet {
+			flex-direction: row;
+			justify-content: space-between;
+			align-items: flex-start;
+		}
+	}
+
+	&__heading {
+		max-width: 36rem;
+		margin: 0;
+		font-size: $font-size-price;
+		line-height: $line-height-normal;
+	}
+
+	&__columns {
+		display: flex;
+		gap: $space-3xl;
+	}
+
+	&__list {
+		display: flex;
+		flex-direction: column;
+		gap: $space-md;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
-	&__social-link {
-		@include mono-text($font-size-md, 600, true);
-		display: inline-flex;
-		align-items: center;
-		gap: $space-sm;
+	&__link {
+		font-size: $font-size-md;
 		color: $color-text-inverse;
 		text-decoration: none;
 
@@ -55,16 +73,25 @@
 		}
 	}
 
-	&__icon {
-		width: 1.8rem;
-		height: 1.8rem;
+	&__bottom {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: $space-md;
+		margin-top: $space-2xl;
+		padding-top: $space-lg;
+		border-top: 1px solid $color-border-on-dark;
+
+		// the language menu adds its own top padding elsewhere
+		.language-menu {
+			padding-top: 0;
+		}
 	}
 
 	&__copyright {
-		@include mono-text($font-size-sm, 400);
-		max-width: $container-max-width;
-		margin: $space-xl auto 0;
-		padding-top: $space-lg;
-		border-top: 1px solid $color-border-on-dark;
+		margin: 0;
+		font-size: $font-size-sm;
+		color: $color-text-placeholder;
 	}
 }

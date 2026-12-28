@@ -42,7 +42,7 @@
       "notEnoughText": "내용을 30자 이상 입력해 주세요."
     }
   },
-  "footer": { "findMe": "나를 찾아보기" },
+  "footer": { "question": "궁금한 점이 있으신가요? 화면 모서리의 채팅 버튼을 이용해 주세요." },
   "nav": { "home": "홈", "about": "소개", "main": "주 메뉴", "closeMenu": "메뉴 닫기", "toggleMenu": "메뉴 열기/닫기" },
   "signIn": {
     "back": "← 홈으로 돌아가기",
@@ -55,6 +55,7 @@
     "demoTitle": "데모 계정",
     "demoNote": "데모 전용: 공개된 DummyJSON 테스트 계정입니다. 선택하면 비밀번호가 자동으로 입력됩니다.",
     "remove": "목록에서 {{name}} 삭제",
+    "demoLoadFailed": "데모 계정을 불러오지 못했습니다.",
     "errors": { "invalidCredentials": "아이디 또는 비밀번호가 올바르지 않습니다.", "failed": "로그인하지 못했습니다. 다시 시도해 주세요." }
   },
   "products": {

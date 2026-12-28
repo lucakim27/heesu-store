@@ -42,7 +42,7 @@
       "notEnoughText": "There should be at least 30 characters in the content."
     }
   },
-  "footer": { "findMe": "Find me" },
+  "footer": { "question": "Have a question? Use the chat button in the corner." },
   "nav": { "home": "Home", "about": "About", "main": "Main Navigation", "closeMenu": "Close Menu", "toggleMenu": "Toggle navigation menu" },
   "signIn": {
     "back": "← BACK TO INDEX",
@@ -55,6 +55,7 @@
     "demoTitle": "DEMO ACCOUNTS",
     "demoNote": "Demo only: these are public DummyJSON test accounts. Selecting one fills in its password.",
     "remove": "Remove {{name}} from the list",
+    "demoLoadFailed": "Failed to load demo accounts.",
     "errors": { "invalidCredentials": "Invalid username or password.", "failed": "Failed to sign in. Please try again." }
   },
   "products": {

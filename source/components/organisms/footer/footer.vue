@@ -1,36 +1,47 @@
 <script setup lang="ts">
-import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
-
 const currentYear = new Date().getFullYear();
 
+const pageLinks = [
+	{ to: '/', namespace: 'nav', key: 'home' },
+	{ to: '/cart', namespace: 'cart', key: 'title' },
+	{ to: '/about', namespace: 'nav', key: 'about' }
+];
+
 const socialLinks = [
-	{ label: 'GitHub', href: 'https://github.com/lucakim27', icon: faGithub },
-	{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/heesu-kim-6883b11a3/', icon: faLinkedin }
+	{ label: 'GitHub', href: 'https://github.com/lucakim27' },
+	{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/heesu-kim-6883b11a3/' }
 ];
 </script>
 
 <template>
 	<footer class="footer">
-		<h2 class="footer__heading">{{ $i18n('footer', 'findMe') }}</h2>
+		<div class="footer__inner">
+			<div class="footer__top">
+				<h2 class="footer__heading">{{ $i18n('footer', 'question') }}</h2>
 
-		<ul class="footer__social">
-			<li v-for="social in socialLinks" :key="social.label">
-				<a :href="social.href" class="footer__social-link" target="_blank" rel="noopener noreferrer">
-					<svg
-						class="footer__icon"
-						:viewBox="`0 0 ${social.icon.icon[0]} ${social.icon.icon[1]}`"
-						fill="currentColor"
-						aria-hidden="true"
-					>
-						<path :d="String(social.icon.icon[4])" />
-					</svg>
-					{{ social.label }}
-				</a>
-			</li>
-		</ul>
+				<div class="footer__columns">
+					<ul class="footer__list">
+						<li v-for="page in pageLinks" :key="page.to">
+							<router-link :to="page.to" class="footer__link">
+								{{ $i18n(page.namespace, page.key) }}
+							</router-link>
+						</li>
+					</ul>
 
-		<he-language-menu />
+					<ul class="footer__list">
+						<li v-for="social in socialLinks" :key="social.label">
+							<a :href="social.href" class="footer__link" target="_blank" rel="noopener noreferrer">
+								{{ social.label }}
+							</a>
+						</li>
+					</ul>
+				</div>
+			</div>
 
-		<p class="footer__copyright">© {{ currentYear }} {{ $i18n('brand', 'name') }}</p>
+			<div class="footer__bottom">
+				<p class="footer__copyright">© {{ currentYear }} {{ $i18n('brand', 'name') }}</p>
+				<he-language-menu />
+			</div>
+		</div>
 	</footer>
 </template>
