@@ -129,7 +129,7 @@ watch(
 					:loading-text="$i18n('product', 'loading')"
 					:empty="!similarProducts?.length"
 					:is-retryable="true"
-					@retry="loadSimilar(product.category)"
+					@retry="loadSimilarProducts(product.category)"
 				>
 					<ul class="product-index__grid">
 						<he-product-card
