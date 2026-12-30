@@ -1,0 +1,154 @@
+@use "@/scss/helpers/mixins" as *;
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: $z-overlay;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-lg;
+  background-color: rgba($color-bg-inverse, 0.6);
+  box-sizing: border-box;
+}
+
+.modal-enter-active,
+.modal-leave-active {
+  transition: opacity 0.25s ease;
+
+  .modal-content {
+    transition: transform 0.25s ease;
+  }
+}
+
+.modal-enter-from,
+.modal-leave-to {
+  opacity: 0;
+
+  .modal-content {
+    transform: translateY(16px) scale(0.97);
+  }
+}
+
+.modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 40rem;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: $space-lg;
+  background-color: $color-bg-primary;
+  border: $border-active;
+  box-sizing: border-box;
+
+  h3 {
+    margin: 0 0 $space-lg;
+    font-size: $font-size-lg;
+    color: $color-text-primary;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: $space-xs;
+    margin-bottom: $space-md;
+
+	&__alert {
+		color: $color-text-secondary;
+		font-size: $font-size-md;
+
+		&.is-error {
+			color: #c62828;
+		}
+	}
+
+	&__sending {
+		font-size: $font-size-md;
+	}
+  }
+
+  label {
+    @include mono-text($font-size-xs, 600, true);
+    color: $color-text-secondary;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: $space-md;
+    font: inherit;
+    font-size: $font-size-md;
+    border: $border-thin;
+    border-radius: 0;
+    box-sizing: border-box;
+
+    &:focus {
+      outline: none;
+      border-color: $color-border-strong;
+    }
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: $space-sm;
+    margin-top: $space-lg;
+
+	&__button:disabled {
+		background-color: #9ca3af;
+		cursor: not-allowed;
+		opacity: 0.6;
+	}
+  }
+
+  .modal-close {
+    position: absolute;
+    top: $space-md;
+    right: $space-md;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: $avatar-sm;
+    height: $avatar-sm;
+    padding: 0;
+    font-size: $font-size-lg;
+    font-weight: 400;
+    line-height: 1;
+    color: $color-text-secondary;
+    border: $border-thin;
+
+    @include hover-soft;
+
+    &:hover,
+    &:focus-visible {
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      color: $color-text-primary;
+      background-color: $color-bg-tag;
+    }
+  }
+
+  button {
+    @include mono-text($font-size-sm, 600, true);
+    padding: $space-sm $space-lg;
+    color: $color-text-primary;
+    background-color: $color-bg-primary;
+    border: none;
+    cursor: pointer;
+
+    &[type="submit"] {
+      color: $color-text-inverse;
+      background-color: $color-text-primary;
+    }
+
+    &:hover {
+      opacity: $opacity-hover;
+    }
+  }
+}
