@@ -10,7 +10,7 @@ const props = defineProps<{
 
 const toast = useToast();
 const isSending = ref<boolean>(false);
-const error = ref<string>('');
+const errorKey = ref<string>('');
 const touched = reactive({ title: false, content: false });
 
 const isTitleValid = computed(
@@ -40,7 +40,7 @@ async function handleSubmit() {
 
 	if (!isTitleValid.value || !isContentValid.value) return;
 
-	error.value = '';
+	errorKey.value = '';
 	isSending.value = true;
 
 	try {
@@ -53,7 +53,7 @@ async function handleSubmit() {
 		toast.add({ severity: 'success', summary: 'Form is submitted.', life: 3000 });
 	} catch(err) {
 		console.warn(err);
-		error.value = 'form.failed';
+		errorKey.value = 'form.failed';
 	} finally {
 		isSending.value = false;
 	};
@@ -90,7 +90,7 @@ const canSubmit = computed(
 						<textarea id="content" v-model="form.content" rows="5" @blur="touched.content = true"></textarea>
 					</he-form-field>
 
-					<p v-if="error" class="form-group__alert is-error" role="alert">{{ $i18n('about', error) }}</p>
+					<p v-if="errorKey" class="form-group__alert is-error" role="alert">{{ $i18n('about', errorKey) }}</p>
 					<p v-if="isSending" class="form-group__sending">{{ $i18n('about', 'form.sending') }}</p>
 
 					<div class="actions">

@@ -40,14 +40,14 @@ onMounted(() => {
 	loadDemoAccounts();
 });
 
-function fillDemoAccount(acc_username: string, acc_password: string) {
-	username.value = acc_username;
-	password.value = acc_password;
+function fillDemoAccount(demoUsername: string, demoPassword: string) {
+	username.value = demoUsername;
+	password.value = demoPassword;
 };
 
-function removeDemoAccount(account_id: number) {
+function removeDemoAccount(accountId: number) {
 	demoAccounts.value = demoAccounts.value.filter(
-		(account) => account.id !== account_id
+		(account) => account.id !== accountId
 	);
 };
 
