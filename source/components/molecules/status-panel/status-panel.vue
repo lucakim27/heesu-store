@@ -37,10 +37,10 @@ function onClickRetry() {
 
 		<div v-else-if="props.error" class="status-panel status-panel--error" role="alert">
 			<slot name="error">
-                <p>{{ props.error }}</p> 
-                <button 
-                    v-if="props.isRetryable" 
-                    class="status-panel__retry" 
+                <p>{{ props.error }}</p>
+                <button
+                    v-if="props.isRetryable"
+                    class="status-panel__retry"
                     @click="onClickRetry">
                     {{ $i18n('product', 'retry') }}
                 </button>

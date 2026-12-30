@@ -27,7 +27,11 @@ const activeSection = computed(() => sections.value[activeIndex.value])
 		<!-- <he-back-link to="/">{{ $i18n('profile', 'back') }}</he-back-link> -->
 
 		<!-- loading authenticated user -->
-		<he-status-panel v-if="!isAuthInitialized" :loading="true" :loading-text="$i18n('profile', 'loading')"></he-status-panel>
+		<he-status-panel
+			v-if="!isAuthInitialized"
+			:loading="true"
+			:loading-text="$i18n('profile', 'loading')"
+		></he-status-panel>
 
 		<!-- logged out -->
 		<div v-else-if="!user" class="profile-details__notice">

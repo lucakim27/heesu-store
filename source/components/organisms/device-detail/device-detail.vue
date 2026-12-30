@@ -86,24 +86,39 @@ watch(
 		<he-path-link :paths="['/', 'device/' + route.params.id]" :labels="['home', 'product']"></he-path-link>
 
 		<div v-if="product">
-			<he-product-header :code="product.code" :category="product.category" :name="product.name"
-				:tagline="product.tagline" />
+			<he-product-header
+				:code="product.code"
+				:category="product.category"
+				:name="product.name"
+				:tagline="product.tagline"
+			/>
 
 			<div class="device-detail__grid">
 				<div class="device-detail__panel">
-					<he-image-gallery :images="product.images" :alt="product.name" />
-					<he-section-label :label="$i18n('product', 'overview')"></he-section-label>
+					<he-image-gallery
+						:images="product.images"
+						:alt="product.name"
+					/>
+					<he-section-label :label="$i18n('product', 'overview')"/>
 					<p class="device-detail__description">{{ product.description }}</p>
 
-					<he-section-label :label="$i18n('product', 'highlights')"></he-section-label>
-					<he-accordion :items="product.highlights.map((item) => ({ ...item, title: $i18n('product', item.title) }))" />
+					<he-section-label :label="$i18n('product', 'highlights')"/>
+					<he-accordion :items="product.highlights.map((item) => ({ ...item, title: $i18n('product', item.title) }))"/>
 				</div>
 
 				<aside class="device-detail__sidebar">
-					<he-section-label :label="$i18n('product', 'groups.pricing')"></he-section-label>
+					<he-section-label :label="$i18n('product', 'groups.pricing')"/>
 					<!-- <p class="device-detail__spec-badge">{{ product.spec }}</p> -->
-					<he-price-display :price="product.price" :discount-percentage="product.discountPercentage"/>
-					<button type="button" class="device-detail__cta">{{ $i18n('product', 'addToBag') }}</button>
+					<he-price-display
+						:price="product.price"
+						:discount-percentage="product.discountPercentage"
+					/>
+					<button
+						type="button"
+						class="device-detail__cta"
+					>
+						{{ $i18n('product', 'addToBag') }}
+					</button>
 				</aside>
 			</div>
 
@@ -114,15 +129,24 @@ watch(
                     :label="$i18n('product', group.label)"
                     :rows="group.rows.map((row) => ({ label: $i18n('product', row.label), value: row.value }))"
 					layout="split"
-                    >
-					<img v-if="group.image" class="device-detail__qr" :src="group.image" :alt="$i18n('product', 'qrCode')" />
+				>
+					<img
+						v-if="group.image"
+						class="device-detail__qr"
+						:src="group.image"
+						:alt="$i18n('product', 'qrCode')"
+					/>
 				</he-info-card>
 			</div>
 
-			<he-review-list :reviews="product.reviews" />
+			<he-review-list
+				:reviews="product.reviews"
+			/>
 
 			<div class="device-detail__similar_products">
-				<he-section-label :label="$i18n('product', 'similarProducts', { count: similarProducts?.length ?? 0 })"></he-section-label>
+				<he-section-label
+					:label="$i18n('product', 'similarProducts', { count: similarProducts?.length ?? 0 })"
+				/>
 				<he-status-panel
 					:loading="isSimilarLoading"
 					:error="similarError ? $i18n('product', similarError) : null"
@@ -130,17 +154,10 @@ watch(
 					:empty="!similarProducts?.length"
 					:is-retryable="true"
 					@retry="loadSimilarProducts(product.category)"
-				>
-					<ul class="product-index__grid">
-						<he-product-card
-							v-for="item in similarProducts"
-							:key="item.id"
-							:product="item"
-							:show-description="false"
-							:show-item-cart="false"
-						/>
-					</ul>
-				</he-status-panel>
+				/>
+				<he-product-grid
+					:products="similarProducts ?? []"
+				/>
 			</div>
 
 		</div>

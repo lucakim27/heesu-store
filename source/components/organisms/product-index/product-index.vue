@@ -75,7 +75,6 @@ function changePage(page: number) {
 	window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
-// if any one of these four reactive variables changes, run loadProducts!
 watch(
 	[selectedCategory, activeQuery, currentPage, selectedSort],
 	() => {
@@ -83,7 +82,7 @@ watch(
             loadProducts();
         };
 	},
-	{ immediate: true } // runs on load
+	{ immediate: true }
 );
 
 onMounted(async () => {
@@ -111,35 +110,21 @@ onUnmounted(() => {
 						:model-value="selectedSort"
 						:label="$i18n('products', 'sort')"
 						:options="sortOptions"
-						@update:model-value="setSort"
-					/>
+						@update:model-value="setSort"/>
 
 					<he-search-field
 						v-model="searchInput"
 						:placeholder="$i18n('products', 'searchPlaceholder')"
 						:label="$i18n('products', 'searchLabel')"
-						inputId="product-search"
-					/>
+						inputId="product-search"/>
 				</div>
 
-				<div class="product-index__filter-btn-container" role="group" :aria-label="$i18n('products', 'filter')">
-					<button
-						type="button"
-						class="product-index__filter-btn"
-						:class="{ 'is-active': !selectedCategory && !activeQuery }"
-						@click="setCategory('')">
-						{{ $i18n('products', 'all') }}
-					</button>
-                    <button
-						v-for="category in categories"
-						:key="category.slug"
-						type="button"
-						class="product-index__filter-btn"
-						:class="{ 'is-active': selectedCategory === category.slug && !activeQuery }"
-						@click="setCategory(category.slug)">
-                        {{ category.name }}
-                   </button>
-				</div>
+				<he-category-filter
+					:categories="categories"
+					:activeQuery="activeQuery"
+					:selectedCategory="selectedCategory"
+					@set-category=setCategory>
+				</he-category-filter>
 			</div>
 		</header>
 
@@ -149,32 +134,20 @@ onUnmounted(() => {
 			:loading-text="$i18n('products', 'loading')"
 			:empty="!products.length"
 			:empty-text="$i18n('products', 'empty')"
-		></he-status-panel>
+			:isRetryable="true"
+			@retry="loadProducts"/>
 
-		<button
-			v-if="errorMessage && !isLoading"
-			type="button"
-			class="product-index__retry"
-			@click="loadProducts"
-		>
-			{{ $i18n('products', 'retry') }}
-		</button>
-
-		<ul v-if="!isLoading && !errorMessage" class="product-index__grid">
-			<he-product-card
-				v-for="product in products"
-				:key="product.id"
-				:product="product"
-				:show-description="Boolean(activeQuery)"
-				:show-item-cart="true"
-			/>
-		</ul>
+		<he-product-grid
+			:products="products"
+			:isLoading="isLoading"
+			:errorMessage="errorMessage"
+			:activeQuery="activeQuery"
+			:showItemCart="true"/>
 
 		<he-pagination
 			v-if="totalPages > 1 && !errorMessage"
 			:page="currentPage"
 			:total-pages="totalPages"
-			@change="changePage"
-		/>
+			@change="changePage"/>
 	</section>
 </template>

@@ -22,4 +22,17 @@
 		background-color: $color-error-bg;
 		border-color: $color-error-border;
 	}
+
+	&__retry {
+		@include mono-text($font-size-sm, 600, true);
+		padding: $space-md $space-lg;
+		color: $color-text-inverse;
+		background-color: $color-text-primary;
+		border: $border-active;
+		cursor: pointer;
+
+		&:hover {
+			opacity: $opacity-hover;
+		}
+	}
 }

@@ -1,0 +1,71 @@
+@use '@/scss/helpers/mixins' as *;
+
+.category-filter {
+	overflow-y: auto;
+	overflow-x: auto;
+	white-space: nowrap;
+	anchor-name: --filters;
+	scroll-behavior: smooth;
+	scrollbar-width: none;
+	scroll-padding-inline: 64px;
+
+	&__btn {
+		@include mono-text($font-size-xs, 600, true);
+		padding: $space-sm $space-md;
+		margin: $space-xs;
+		color: $color-text-secondary;
+		background-color: $color-bg-primary;
+		border: none;
+		border-radius: $radius-pill;
+		min-height: 4.4rem;
+		cursor: pointer;
+		transition: all $transition-fast;
+
+		@include hover-soft;
+
+		&:focus-visible {
+			outline: 2px solid $color-border-strong;
+			outline-offset: -2px;
+		}
+
+		&.is-active {
+			color: $color-text-inverse;
+			background-color: $color-text-primary;
+		}
+	}
+}
+
+.category-filter::scroll-button(*) {
+		@include mono-text($font-size-xs, 600, true);
+		position: absolute;
+		position-anchor: --filters;
+		align-self: anchor-center;
+		color: $color-text-secondary;
+		background-color: $color-bg-primary;
+		height: anchor-size(height);
+		margin: 0 -16px;
+		padding: 0.8rem 1.6rem;
+		border: none;
+		border-radius: 999px;
+		cursor: pointer;
+		transition: opacity 0.2s ease, visibility 0.2s, color $transition-fast, background-color $transition-fast;
+	}
+
+	.category-filter::scroll-button(*) {
+		@include hover-soft;
+	}
+
+	.category-filter::scroll-button(*):disabled {
+		opacity: 0;
+		visibility: hidden;
+	}
+
+	.category-filter::scroll-button(left) {
+		content: "←" / "Scroll left";
+		left: anchor(left);
+	}
+
+	.category-filter::scroll-button(right) {
+		content: "→" / "Scroll right";
+		right: anchor(right);
+	}
