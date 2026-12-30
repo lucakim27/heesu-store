@@ -1,0 +1,7 @@
+@use "@/scss/helpers/mixins" as *;
+
+.similar-products {
+	margin-top: $space-xl;
+	padding: $space-lg;
+	border: $border-thin;
+}
