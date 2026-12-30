@@ -1,7 +1,7 @@
 import { type App } from 'vue';
 import { locale } from '@/i18n-init';
 
-type Translate = (context: string, key: string, variables?: Record<string, unknown>) => string;
+export type Translate = (context: string, key: string, variables?: Record<string, unknown>) => string;
 
 declare module 'vue' {
 	interface ComponentCustomProperties {
@@ -9,7 +9,7 @@ declare module 'vue' {
 	}
 };
 
-const translate: Translate = (context, key, variables) => {
+export const translate: Translate = (context, key, variables) => {
 
 	void locale.value;
 

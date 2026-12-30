@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, inject } from 'vue';
 import { useStore } from '@/store';
 import type { User, ProfileSection } from '@/types/user';
 import { buildProfileSections } from '@/utils/profileSections';
+import type { Translate } from '@/plugin/i18n';
 
+const i18n = inject<Translate>('i18n')!;
 const store = useStore();
 const activeIndex = ref(0)
 
@@ -19,7 +21,18 @@ const sections = computed<ProfileSection[]>(
     () => user.value ? buildProfileSections(user.value) : []
 );
 
-const activeSection = computed(() => sections.value[activeIndex.value])
+const activeSection = computed(() => {
+	const section = sections.value[activeIndex.value];
+	if (!section) return null;
+
+	return {
+		title: i18n('profile', section.title).toUpperCase(),
+		rows: section.rows.map((row) => ({
+			label: i18n('profile', row.label),
+			value: row.value
+		}))
+	};
+});
 </script>
 
 <template>
@@ -47,7 +60,7 @@ const activeSection = computed(() => sections.value[activeIndex.value])
 			</header>
 
 			<div class="profile-details__contents">
-				<nav class="profile-details__side_bar">
+				<nav class="profile-details__side-bar">
 					<button
 						v-for="(section, index) in sections"
 						:key="section.title"
@@ -55,8 +68,7 @@ const activeSection = computed(() => sections.value[activeIndex.value])
 						class="profile-details__tab"
 						:class="{ active: activeIndex === index }"
 						:aria-current="activeIndex === index ? 'true' : undefined"
-						@click="activeIndex = index"
-					>
+						@click="activeIndex = index">
 						{{ $i18n('profile', section.title).toUpperCase() }}
 					</button>
 				</nav>
@@ -64,7 +76,7 @@ const activeSection = computed(() => sections.value[activeIndex.value])
 				<div class="profile-details__content">
 					<he-info-card
 						v-if="activeSection"
-						:rows="activeSection.rows.map((row) => ({ label: $i18n('profile', row.label), value: row.value }))"
+						:rows="activeSection.rows"
 						:label="$i18n('profile', activeSection.title).toUpperCase()"/>
 				</div>
 			</div>
