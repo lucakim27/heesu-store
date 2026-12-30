@@ -9,12 +9,12 @@ interface Props {
 };
 
 const props = withDefaults(defineProps<Props>(), {
-    loading: false,
-    error: null,
-    loadingText: undefined,
-    empty: false,
-    emptyText: undefined,
-    isRetryable: false
+	loading : false,
+	error : null,
+	loadingText : undefined,
+	empty : false,
+	emptyText : undefined,
+	isRetryable : false
 });
 
 const emit = defineEmits<{
@@ -22,7 +22,7 @@ const emit = defineEmits<{
 }>();
 
 function onClickRetry() {
-    emit('retry');
+	emit('retry');
 };
 </script>
 

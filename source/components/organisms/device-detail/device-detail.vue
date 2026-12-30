@@ -17,7 +17,7 @@ const errorMessage = ref<string | null>(null);
 const startRequest = createLatestRequestGuard();
 
 const detailGroups = computed(
-    () => (product.value ? toProductDetails(product.value) : [])
+	() => (product.value ? toProductDetails(product.value) : [])
 );
 
 async function loadProduct(productId: string | string[] | undefined) {
@@ -48,12 +48,12 @@ async function loadProduct(productId: string | string[] | undefined) {
 watch(
 	() => route.params.id,
 	(newProductId) => loadProduct(newProductId),
-	{ immediate: true }
+	{ immediate : true }
 );
 
 const translatedProductHighlights = computed(() => {
 	return product.value?.highlights.map((item) => (
-		{ ...item, title: i18n('product', item.title) }
+		{ ...item, title : i18n('product', item.title) }
 	));
 });
 </script>

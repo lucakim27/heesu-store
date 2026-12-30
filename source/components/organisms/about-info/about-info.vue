@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { PRINCIPLES, SPECS } from '@/data/about';
-import { ref, reactive, computed } from 'vue'
+import { ref } from 'vue';
 // import { contactService } from '@/services/contactService';
 // import { MIN_CONTENT_LENGTH } from '@/constants/form';
 // import { useToast } from 'primevue/usetoast';

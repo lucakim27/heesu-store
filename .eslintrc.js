@@ -48,7 +48,6 @@ module.exports = {
 		'vue/v-slot-style' : ['warn', { atComponent : 'v-slot', default : 'shorthand', named : 'shorthand' }],
 		// TypeScript rules
 		'@typescript-eslint/no-explicit-any' : 'warn',
-		'@typescript-eslint/ban-types' : 'warn',
 		'@typescript-eslint/no-empty-function' : 'warn',
 		// General rules
 		'no-empty' : 'warn',

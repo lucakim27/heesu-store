@@ -7,7 +7,7 @@ interface Props {
 };
 
 withDefaults(defineProps<Props>(), {
-	groupName: ""
+	groupName : ''
 });
 </script>
 

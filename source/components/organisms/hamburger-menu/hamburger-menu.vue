@@ -4,11 +4,11 @@ import { ref } from 'vue';
 const isMenuOpen = ref<boolean>(false);
 
 function toggleMenu() { 
-    isMenuOpen.value = !isMenuOpen.value; 
+	isMenuOpen.value = !isMenuOpen.value; 
 };
 
-function closeMenu () { 
-    isMenuOpen.value = false; 
+function closeMenu() { 
+	isMenuOpen.value = false; 
 };
 </script>
 

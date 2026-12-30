@@ -1,16 +1,16 @@
-import { API_BASE_URL, ACCESS_TOKEN_MINUTES } from "@/constants/api";
-import { ApiError } from "@/utils/apiError";
+import { API_BASE_URL, ACCESS_TOKEN_MINUTES } from '@/constants/api';
+import { ApiError } from '@/utils/apiError';
 
 export const authService = {
 	async login(username: string, password: string): Promise<void> {
 		const response = await fetch(`${API_BASE_URL}/auth/login`, {
-			method: "POST",
-			headers: { "Content-Type": "application/json" },
-			credentials: "include",
-			body: JSON.stringify({
+			method : 'POST',
+			headers : { 'Content-Type' : 'application/json' },
+			credentials : 'include',
+			body : JSON.stringify({
 				username,
 				password,
-				expiresInMins: ACCESS_TOKEN_MINUTES,
+				expiresInMins : ACCESS_TOKEN_MINUTES,
 			}),
 		});
 
@@ -24,11 +24,11 @@ export const authService = {
 
 	async refresh(): Promise<void> {
 		const response = await fetch(`${API_BASE_URL}/auth/refresh`, {
-			method: "POST",
-			headers: { "Content-Type": "application/json" },
-			credentials: "include",
-			body: JSON.stringify({
-				expiresInMins: ACCESS_TOKEN_MINUTES, // refreshed access token expires minutes
+			method : 'POST',
+			headers : { 'Content-Type' : 'application/json' },
+			credentials : 'include',
+			body : JSON.stringify({
+				expiresInMins : ACCESS_TOKEN_MINUTES, // refreshed access token expires minutes
 			}),
 		});
 
@@ -42,8 +42,8 @@ export const authService = {
 
 	async logout(): Promise<void> {
 		const response = await fetch(`${API_BASE_URL}/auth/logout`, {
-			method: "POST",
-			credentials: "include"
+			method : 'POST',
+			credentials : 'include'
 		});
 
 		if (!response.ok) {

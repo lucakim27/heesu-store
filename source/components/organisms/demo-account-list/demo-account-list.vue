@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { DemoAccount } from '@/types/user';
 
-const props = defineProps<{
+defineProps<{
 	demoAccounts: DemoAccount[];
 }>();
 
@@ -11,11 +11,11 @@ const emit = defineEmits<{
 }>();
 
 function onClickFillAccount(username: string, password: string) {
-    emit('fillAccount', username, password);
+	emit('fillAccount', username, password);
 };
 
 function onClickRemoveAccount(id: number) {
-    emit('removeAccount', id);
+	emit('removeAccount', id);
 };
 </script>
 <template>

@@ -13,20 +13,20 @@ const props = defineProps<{
 const store = useStore();
 
 const thumbnail = computed(
-    () => props.product.images[0] ?? ''
+	() => props.product.images[0] ?? ''
 );
 
 const hasDiscount = computed(
-    () => (props.product.discountPercentage ?? 0) > 0
+	() => (props.product.discountPercentage ?? 0) > 0
 );
 
 const discountedPrice = computed(() => {
-  const discount = props.product.discountPercentage ?? 0;
-  return (props.product.price * (1 - discount / 100)).toFixed(2);
+	const discount = props.product.discountPercentage ?? 0;
+	return (props.product.price * (1 - discount / 100)).toFixed(2);
 });
 
 const remaining = computed<number>(
-    () => Math.max(0, props.product.stock - store.getters['cart/quantityOf'](props.product.id))
+	() => Math.max(0, props.product.stock - store.getters['cart/quantityOf'](props.product.id))
 );
 
 const quantity = ref(1);
@@ -34,24 +34,24 @@ const justAdded = ref(false);
 let timer: ReturnType<typeof setTimeout>;
 
 const buttonLabel = computed(() => {
-    if (justAdded.value) return 'added';
-    if (props.product.stock <= 0) return 'outOfStock';
-    if (remaining.value === 0) return 'maxInCart';
-    return 'add';
+	if (justAdded.value) return 'added';
+	if (props.product.stock <= 0) return 'outOfStock';
+	if (remaining.value === 0) return 'maxInCart';
+	return 'add';
 });
 
 function addToCart() {
-    store.commit('cart/ADD_ITEM', {
-        id: props.product.id,
-        name: props.product.name,
-        price: Number(discountedPrice.value),
-        quantity: Math.min(quantity.value, remaining.value)
-    });
+	store.commit('cart/ADD_ITEM', {
+		id : props.product.id,
+		name : props.product.name,
+		price : Number(discountedPrice.value),
+		quantity : Math.min(quantity.value, remaining.value)
+	});
 
-    quantity.value = 1;
-    justAdded.value = true;
-    clearTimeout(timer);
-    timer = setTimeout(() => { justAdded.value = false; }, 2000);
+	quantity.value = 1;
+	justAdded.value = true;
+	clearTimeout(timer);
+	timer = setTimeout(() => { justAdded.value = false; }, 2000);
 };
 
 onUnmounted(

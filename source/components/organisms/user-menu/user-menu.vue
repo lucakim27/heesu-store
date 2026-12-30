@@ -12,7 +12,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-	type: 'desktop'
+	type : 'desktop'
 });
 
 const emit = defineEmits<{
@@ -22,15 +22,15 @@ const emit = defineEmits<{
 const store = useStore();
 
 const isLoggedIn = computed<boolean>(
-    () => store.getters['auth/isLoggedIn']
+	() => store.getters['auth/isLoggedIn']
 );
 
 const isAuthInitialized = computed<boolean>(
-    () => store.getters['auth/isAuthInitialized']
+	() => store.getters['auth/isAuthInitialized']
 );
 
 const user = computed<User | null>(
-    () => store.getters['auth/currentUser']
+	() => store.getters['auth/currentUser']
 );
 
 const root = ref<HTMLElement | null>(null);
@@ -38,15 +38,15 @@ const trigger = ref<HTMLButtonElement | null>(null);
 const isOpen = ref(false);
 
 const fullName = computed(
-    () => user.value ? `${user.value.firstName} ${user.value.lastName}` : ''
+	() => user.value ? `${user.value.firstName} ${user.value.lastName}` : ''
 );
 
 function toggle() {
-    isOpen.value = !isOpen.value;
+	isOpen.value = !isOpen.value;
 };
 
 function close() {
-    isOpen.value = false;
+	isOpen.value = false;
 };
 
 // close on outside click

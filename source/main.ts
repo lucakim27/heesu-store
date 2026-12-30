@@ -15,7 +15,7 @@ app.use(store, storeKey);
 app.use(router);
 app.use(GlobalComponents);
 app.use(i18n);
-app.use(PrimeVue, { theme: { preset: Aura } });
+app.use(PrimeVue, { theme : { preset : Aura } });
 app.use(ToastService);
 
 store.dispatch('auth/fetchUser');

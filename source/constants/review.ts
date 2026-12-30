@@ -1,1 +1,1 @@
-export const ASTERISK_START = 3
+export const ASTERISK_START = 3;

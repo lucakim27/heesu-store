@@ -4,7 +4,7 @@ import type { ProductReview } from '@/types/product';
 import { locale } from '@/i18n-init';
 import { hideReviewerName } from '@/utils/formatters';
 
-const props = defineProps<{
+defineProps<{
 	review: ProductReview;
 }>();
 </script>

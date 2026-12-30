@@ -31,7 +31,7 @@ onMounted(() => {
 		<he-header />
 		<RouterView />
 		<he-footer />
-		<Toast />
+		<toast />
 	</div>
 </template>
 

@@ -10,11 +10,11 @@ const route = useRoute();
 const translate = inject<(context: string, key: string) => string>('i18n')!;
 
 const sortOptions = computed<{ value: ProductSort; label: string }[]>(() => [
-	{ value: '', label: translate('products', 'sortDefault') },
-	{ value: 'price-asc', label: translate('products', 'sortPriceLow') },
-	{ value: 'price-desc', label: translate('products', 'sortPriceHigh') },
-	{ value: 'rating-desc', label: translate('products', 'sortRating') },
-	{ value: 'rating-asc', label: translate('products', 'sortRatingLow') }
+	{ value : '', label : translate('products', 'sortDefault') },
+	{ value : 'price-asc', label : translate('products', 'sortPriceLow') },
+	{ value : 'price-desc', label : translate('products', 'sortPriceHigh') },
+	{ value : 'rating-desc', label : translate('products', 'sortRating') },
+	{ value : 'rating-asc', label : translate('products', 'sortRatingLow') }
 ]);
 
 const {
@@ -35,7 +35,7 @@ const isLoading = ref(true);
 const errorMessage = ref<string | null>(null);
 
 const totalPages = computed(
-    () => Math.ceil(total.value / PAGE_SIZE)
+	() => Math.ceil(total.value / PAGE_SIZE)
 );
 
 let controller: AbortController | null = null;
@@ -50,7 +50,7 @@ async function loadProducts() {
 
 	try {
 		const result = await productService.getProducts(
-			{ category: selectedCategory.value, searchText: activeQuery.value, page: currentPage.value, sort: selectedSort.value },
+			{ category : selectedCategory.value, searchText : activeQuery.value, page : currentPage.value, sort : selectedSort.value },
 			current.signal
 		);
 
@@ -72,23 +72,24 @@ async function loadProducts() {
 
 function changePage(page: number) {
 	setPage(page);
-	window.scrollTo({ top: 0, behavior: 'smooth' });
+	window.scrollTo({ top : 0, behavior : 'smooth' });
 };
 
 watch(
 	[selectedCategory, activeQuery, currentPage, selectedSort],
 	() => {
 		if (route.name === 'home') {
-            loadProducts();
-        };
+			loadProducts();
+		};
 	},
-	{ immediate: true }
+	{ immediate : true }
 );
 
 onMounted(async () => {
 	try {
 		categories.value = await productService.getCategories();
 	} catch {
+		// Categories are optional: the product list still works without them.
 	}
 });
 

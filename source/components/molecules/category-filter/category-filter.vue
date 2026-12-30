@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Category } from '@/types/product';
 
-const props = defineProps<{
+defineProps<{
 	categories: Category[];
 	activeQuery: string;
 	selectedCategory: string;

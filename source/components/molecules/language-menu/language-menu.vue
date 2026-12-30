@@ -3,8 +3,8 @@ import i18next from 'i18next';
 import { locale } from '@/i18n-init';
 
 const languages = [
-	{ code: 'en', label: 'English' },
-	{ code: 'ko', label: '한국어' },
+	{ code : 'en', label : 'English' },
+	{ code : 'ko', label : '한국어' },
 ];
 
 function setLocale(code: string) {

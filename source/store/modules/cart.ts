@@ -1,15 +1,15 @@
-import type { Module } from "vuex";
-import type { RootState } from "@/types/store";
-import type { CartItem, CartState } from "@/types/cart";
+import type { Module } from 'vuex';
+import type { RootState } from '@/types/store';
+import type { CartItem, CartState } from '@/types/cart';
 
 export const cartModule: Module<CartState, RootState> = {
-	namespaced: true,
+	namespaced : true,
 
-	state: (): CartState => (
-		{ items: [] }
+	state : (): CartState => (
+		{ items : [] }
 	),
 
-	getters: {
+	getters : {
 		quantityOf(state: CartState) {
 			function findQuantity(id: string): number {
 				const item = state.items.find((item) => item.id === id);
@@ -24,11 +24,11 @@ export const cartModule: Module<CartState, RootState> = {
 			return findQuantity;
 		},
 		totalQuantity(state: CartState): number {
-			return state.items.reduce((total, item) => total + item.quantity, 0)
+			return state.items.reduce((total, item) => total + item.quantity, 0);
 		}
 	},
 
-	mutations: {
+	mutations : {
 		ADD_ITEM(state: CartState, newItem: CartItem) {
 			const existing = state.items.find((item) => item.id === newItem.id);
 			if (existing) {
@@ -39,7 +39,7 @@ export const cartModule: Module<CartState, RootState> = {
 		}
 	},
 
-	actions: {
+	actions : {
 
 	}
 };

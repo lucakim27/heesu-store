@@ -7,7 +7,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-    isOpen: false
+	isOpen : false
 });
 
 const emit = defineEmits<{
@@ -60,7 +60,7 @@ watch(
 			opener?.focus();
 		}
 	},
-	{ flush: 'post' }
+	{ flush : 'post' }
 );
 
 onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));

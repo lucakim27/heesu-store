@@ -31,10 +31,10 @@ function initializeI18next() {
 			interpolation : {
 				escapeValue : false
 			},
-			resources: {
-				en: { translation: en },
-				en_dev: { translation: enDev },
-				ko: { translation: ko },
+			resources : {
+				en : { translation : en },
+				en_dev : { translation : enDev },
+				ko : { translation : ko },
 			}
 		}, (err) => {
 			if (err) {

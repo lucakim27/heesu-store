@@ -1,28 +1,28 @@
-import type { ActionContext, Module } from "vuex";
-import type { RootState } from "@/types/store";
-import type { User } from "@/types/user";
-import type { AuthState, LoginPayload } from "@/types/auth";
-import { authService } from "@/services/authService";
-import { userService } from "@/services/userService";
-import { ApiError } from "@/utils/apiError";
+import type { ActionContext, Module } from 'vuex';
+import type { RootState } from '@/types/store';
+import type { User } from '@/types/user';
+import type { AuthState, LoginPayload } from '@/types/auth';
+import { authService } from '@/services/authService';
+import { userService } from '@/services/userService';
+import { ApiError } from '@/utils/apiError';
 
 type AuthContext = ActionContext<AuthState, RootState>;
 
 function createInitialState(): AuthState {
 	return {
-		isSigningIn: false,
-		errorMessage: null,
-		isAuthInitialized: false,
-		user: null,
+		isSigningIn : false,
+		errorMessage : null,
+		isAuthInitialized : false,
+		user : null,
 	};
 };
 
 export const authModule: Module<AuthState, RootState> = {
-	namespaced: true, // add prefix to prevent clashing names with other modules such as "SET_USER"
+	namespaced : true, // add prefix to prevent clashing names with other modules such as "SET_USER"
 
-	state: createInitialState,
+	state : createInitialState,
 
-	getters: {
+	getters : {
 		isLoggedIn(state: AuthState): boolean {
 			return Boolean(state.user);
 		},
@@ -41,7 +41,7 @@ export const authModule: Module<AuthState, RootState> = {
 		},
 	},
 
-	mutations: {
+	mutations : {
 		SET_USER(state: AuthState, user: User | null) {
 			state.user = user;
 		},
@@ -59,61 +59,61 @@ export const authModule: Module<AuthState, RootState> = {
 		}
 	},
 
-	actions: {
+	actions : {
 		async login(
 			{ commit, dispatch, getters }: AuthContext,
 			{ username, password }: LoginPayload,
 		) {
-			commit("SET_SIGNING_IN", true);
-			commit("SET_ERROR", null);
+			commit('SET_SIGNING_IN', true);
+			commit('SET_ERROR', null);
 			try {
 				await authService.login(username, password);
-				await dispatch("fetchUser");
+				await dispatch('fetchUser');
 				if (!getters.isLoggedIn) {
 					// edge case where login is successful but fetchUser fails
-					throw new Error("No user after sign in");
+					throw new Error('No user after sign in');
 				}
 			} catch (error) {
-				commit("CLEAR_AUTH");
+				commit('CLEAR_AUTH');
 				commit(
-					"SET_ERROR",
-					error instanceof ApiError && error.status === 400
-						? "errors.invalidCredentials"
-						: "errors.failed",
+					'SET_ERROR',
+					error instanceof ApiError && error.status === 400 ?
+						'errors.invalidCredentials' :
+						'errors.failed',
 				);
 				throw error;
 			} finally {
-				commit("SET_SIGNING_IN", false);
+				commit('SET_SIGNING_IN', false);
 			}
 		},
 
 		async fetchUser({ commit }: AuthContext) {
 			try {
 				try {
-					commit("SET_USER", await userService.getCurrentUser());
+					commit('SET_USER', await userService.getCurrentUser());
 				} catch (error) {
 					const expired = error instanceof ApiError && (error.status === 401 || error.status === 403);
 					if (!expired) {
 						throw error;
 					};
 					await authService.refresh();
-					commit("SET_USER", await userService.getCurrentUser());
+					commit('SET_USER', await userService.getCurrentUser());
 				}
 			} catch (error) {
 				if (
 					error instanceof ApiError &&
 					(error.status === 401 || error.status === 403)
 				) {
-					commit("CLEAR_AUTH");
+					commit('CLEAR_AUTH');
 				}
 			} finally {
-				commit("SET_AUTH_INITIALIZED", true);
+				commit('SET_AUTH_INITIALIZED', true);
 			}
 		},
 
 		async logout({ commit }: AuthContext) {
 			await authService.logout();
-			commit("CLEAR_AUTH");
+			commit('CLEAR_AUTH');
 		}
 	},
 };

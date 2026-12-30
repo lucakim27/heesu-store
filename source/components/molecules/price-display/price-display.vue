@@ -8,7 +8,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-	discountPercentage: 0
+	discountPercentage : 0
 });
 
 const discountedPrice = computed(() =>

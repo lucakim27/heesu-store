@@ -7,18 +7,18 @@ import type { Translate } from '@/plugin/i18n';
 
 const i18n = inject<Translate>('i18n')!;
 const store = useStore();
-const activeIndex = ref(0)
+const activeIndex = ref(0);
 
 const isAuthInitialized = computed<boolean>(
-    () => store.getters['auth/isAuthInitialized']
+	() => store.getters['auth/isAuthInitialized']
 );
 
 const user = computed<User | null>(
-    () => store.getters['auth/currentUser']
+	() => store.getters['auth/currentUser']
 );
 
 const sections = computed<ProfileSection[]>(
-    () => user.value ? buildProfileSections(user.value) : []
+	() => user.value ? buildProfileSections(user.value) : []
 );
 
 const activeSection = computed(() => {
@@ -26,10 +26,10 @@ const activeSection = computed(() => {
 	if (!section) return null;
 
 	return {
-		title: i18n('profile', section.title).toUpperCase(),
-		rows: section.rows.map((row) => ({
-			label: i18n('profile', row.label),
-			value: row.value
+		title : i18n('profile', section.title).toUpperCase(),
+		rows : section.rows.map((row) => ({
+			label : i18n('profile', row.label),
+			value : row.value
 		}))
 	};
 });

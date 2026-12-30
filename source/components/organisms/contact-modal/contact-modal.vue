@@ -1,17 +1,17 @@
 <script setup lang="ts">
 import { contactService } from '@/services/contactService';
-import { ref, reactive, computed } from 'vue'
+import { ref, reactive, computed } from 'vue';
 import { MIN_CONTENT_LENGTH } from '@/constants/form';
 import { useToast } from 'primevue/usetoast';
 
-const props = defineProps<{
+defineProps<{
 	isOpen: boolean;
 }>();
 
 const toast = useToast();
 const isSending = ref<boolean>(false);
 const errorKey = ref<string>('');
-const touched = reactive({ title: false, content: false });
+const touched = reactive({ title : false, content : false });
 
 const isTitleValid = computed(
 	() => form.title.trim().length > 0
@@ -22,8 +22,8 @@ const isContentValid = computed(
 );
 
 const form = reactive({
-	title: '',
-	content: ''
+	title : '',
+	content : ''
 });
 
 const emit = defineEmits<{
@@ -50,7 +50,7 @@ async function handleSubmit() {
 		touched.title = false;
 		touched.content = false;
 		close();
-		toast.add({ severity: 'success', summary: 'Form is submitted.', life: 3000 });
+		toast.add({ severity : 'success', summary : 'Form is submitted.', life : 3000 });
 	} catch(err) {
 		console.warn(err);
 		errorKey.value = 'form.failed';

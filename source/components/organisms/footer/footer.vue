@@ -2,14 +2,14 @@
 const currentYear = new Date().getFullYear();
 
 const pageLinks = [
-	{ to: '/', namespace: 'nav', key: 'home' },
-	{ to: '/cart', namespace: 'cart', key: 'title' },
-	{ to: '/about', namespace: 'nav', key: 'about' }
+	{ to : '/', namespace : 'nav', key : 'home' },
+	{ to : '/cart', namespace : 'cart', key : 'title' },
+	{ to : '/about', namespace : 'nav', key : 'about' }
 ];
 
 const socialLinks = [
-	{ label: 'GitHub', href: 'https://github.com/lucakim27' },
-	{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/heesu-kim-6883b11a3/' }
+	{ label : 'GitHub', href : 'https://github.com/lucakim27' },
+	{ label : 'LinkedIn', href : 'https://www.linkedin.com/in/heesu-kim-6883b11a3/' }
 ];
 </script>
 

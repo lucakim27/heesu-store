@@ -15,11 +15,11 @@ const isLoadingDemo = ref(true);
 const hasDemoError = ref(false);
 
 const isSigningIn = computed<boolean>(
-    () => store.getters['auth/isSigningIn']
+	() => store.getters['auth/isSigningIn']
 );
 
 const errorMessage = computed<string | null>(
-    () => store.getters['auth/errorMessage']
+	() => store.getters['auth/errorMessage']
 );
 
 async function loadDemoAccounts() {
@@ -54,8 +54,8 @@ function removeDemoAccount(accountId: number) {
 async function handleSubmit() {
 	try {
 		await store.dispatch('auth/login', {
-			username: username.value.trim(),
-			password: password.value,
+			username : username.value.trim(),
+			password : password.value,
 		});
 		router.replace('/'); // prevent going back after login
 	} catch {

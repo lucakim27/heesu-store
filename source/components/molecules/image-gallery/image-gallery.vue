@@ -9,12 +9,12 @@ const props = defineProps<{
 const currentIndex = ref(0);
 
 const currentImage = computed(
-    () => props.images[currentIndex.value]
+	() => props.images[currentIndex.value]
 );
 
 watch(
-    () => props.images, 
-    () => { currentIndex.value = 0; }
+	() => props.images, 
+	() => { currentIndex.value = 0; }
 );
 </script>
 

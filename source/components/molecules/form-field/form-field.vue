@@ -7,8 +7,8 @@ interface Props {
 };
 
 const props = withDefaults(defineProps<Props>(), {
-	message: undefined,
-	isError: false
+	message : undefined,
+	isError : false
 });
 </script>
 
