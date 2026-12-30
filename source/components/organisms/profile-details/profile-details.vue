@@ -30,8 +30,7 @@ const activeSection = computed(() => sections.value[activeIndex.value])
 		<he-status-panel
 			v-if="!isAuthInitialized"
 			:loading="true"
-			:loading-text="$i18n('profile', 'loading')"
-		></he-status-panel>
+			:loading-text="$i18n('profile', 'loading')"/>
 
 		<!-- logged out -->
 		<div v-else-if="!user" class="profile-details__notice">

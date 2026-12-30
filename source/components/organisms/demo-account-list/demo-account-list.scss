@@ -1,0 +1,97 @@
+@use "@/scss/helpers/mixins" as *;
+
+.demo-account-list {
+	margin-top: $space-xl;
+
+	&__note {
+		@include mono-text(1rem, 400);
+		margin: -$space-sm 0 0;
+		line-height: $line-height-normal;
+		color: $color-text-secondary;
+	}
+
+	&__list {
+		margin: $space-md 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	&__row {
+		display: flex;
+		align-items: center;
+		gap: $space-md;
+		padding-right: $space-sm;
+		border-top: $border-thin;
+		transition: background-color $transition-fast;
+
+		@include hover-soft;
+	}
+
+	&__item {
+		display: grid;
+		grid-template-columns: $avatar-sm 1fr;
+		column-gap: $space-md;
+		align-items: center;
+		flex: 1;
+		min-width: 0;
+		padding: $space-sm 0;
+		font: inherit;
+		text-align: left;
+		color: inherit;
+		background: none;
+		border: none;
+		cursor: pointer;
+
+		&:focus-visible {
+			background-color: $color-bg-tag;
+		}
+	}
+
+	&__remove {
+		@include mono-text($font-size-lg, 400);
+		display: flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		width: $avatar-sm;
+		height: $avatar-sm;
+		padding: 0;
+		line-height: 1;
+		color: $color-text-secondary;
+		background-color: $color-bg-primary;
+		border: $border-thin;
+		cursor: pointer;
+		transition:
+			color $transition-fast,
+			background-color $transition-fast,
+			border-color $transition-fast;
+
+		&:hover,
+		&:focus-visible {
+			color: $color-text-inverse;
+			background-color: $color-text-primary;
+			border-color: $color-border-strong;
+		}
+	}
+
+	&__image {
+		grid-row: span 2;
+		width: $avatar-sm;
+		height: $avatar-sm;
+		object-fit: cover;
+		background-color: $color-bg-tag;
+		border: $border-thin;
+		border-radius: $radius-circle;
+	}
+
+	&__name {
+		font-size: $font-size-md;
+		font-weight: 700;
+		color: $color-text-primary;
+	}
+
+	&__meta {
+		@include mono-text($font-size-sm, 400);
+		color: $color-text-secondary;
+	}
+}

@@ -1,4 +1,4 @@
-6<script setup lang="ts">
+<script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useStore } from '@/store';
@@ -97,27 +97,12 @@ async function handleSubmit() {
 				:loading="isLoadingDemo"
 				:error="hasDemoError ? $i18n('signIn', 'demoLoadFailed') : null"
 				:is-retryable="true"
-				@retry="loadDemoAccounts"
-			>
-			<div v-if="demoAccounts.length" class="sign-in-form__demo">
-				<he-section-label :label="$i18n('signIn', 'demoTitle')"></he-section-label>
-				<p class="sign-in-form__demo-note">{{ $i18n('signIn', 'demoNote') }}</p>
-				<ul class="sign-in-form__demo-list">
-					<li v-for="account in demoAccounts" :key="account.id" class="sign-in-form__demo-row">
-						<button type="button" class="sign-in-form__demo-item" @click="fillDemoAccount(account.username, account.password)">
-							<img class="sign-in-form__demo-image" :src="account.image" alt="" />
-							<span class="sign-in-form__demo-name">{{ account.firstName }} {{ account.lastName }}</span>
-							<span class="sign-in-form__demo-meta">{{ account.username }} · {{ account.role }}</span>
-						</button>
-						<button type="button" class="sign-in-form__demo-remove"
-							:aria-label="$i18n('signIn', 'remove', { name: `${account.firstName} ${account.lastName}` })"
-							@click="removeDemoAccount(account.id)">
-							<span aria-hidden="true">×</span>
-						</button>
-					</li>
-				</ul>
-			</div>
-			</he-status-panel>
+				@retry="loadDemoAccounts"/>
+
+			<he-demo-account-list
+				:demoAccounts="demoAccounts"
+				@fillAccount="fillDemoAccount"
+				@removeAccount="removeDemoAccount"/>
 		</div>
 	</section>
 </template>
