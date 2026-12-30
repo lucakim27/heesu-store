@@ -24,8 +24,6 @@ const activeSection = computed(() => sections.value[activeIndex.value])
 
 <template>
 	<section class="profile-details">
-		<!-- <he-back-link to="/">{{ $i18n('profile', 'back') }}</he-back-link> -->
-
 		<!-- loading authenticated user -->
 		<he-status-panel
 			v-if="!isAuthInitialized"
@@ -37,7 +35,6 @@ const activeSection = computed(() => sections.value[activeIndex.value])
 			<p class="profile-details__notice-text">{{ $i18n('profile', 'signInPrompt') }}</p>
 			<router-link to="/sign-in" class="profile-details__cta">{{ $i18n('profile', 'signIn') }}</router-link>
 		</div>
-
 
 		<!-- logged in -->
 		<template v-else>
@@ -63,16 +60,12 @@ const activeSection = computed(() => sections.value[activeIndex.value])
 						{{ $i18n('profile', section.title).toUpperCase() }}
 					</button>
 				</nav>
+
 				<div class="profile-details__content">
-					<article v-if="activeSection" class="profile-details__card">
-						<he-section-label :label="$i18n('profile', activeSection.title).toUpperCase()"></he-section-label>
-						<dl class="profile-details__list">
-							<div v-for="row in activeSection.rows" :key="row.label" class="profile-details__row">
-								<dt class="profile-details__dt">{{ $i18n('profile', row.label) }}</dt>
-								<dd class="profile-details__dd">{{ row.value }}</dd>
-							</div>
-						</dl>
-					</article>
+					<he-info-card
+						v-if="activeSection"
+						:rows="activeSection.rows.map((row) => ({ label: $i18n('profile', row.label), value: row.value }))"
+						:label="$i18n('profile', activeSection.title).toUpperCase()"/>
 				</div>
 			</div>
 		</template>
