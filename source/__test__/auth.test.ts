@@ -40,11 +40,11 @@ describe("auth store", () => {
 		});
 	});
 
-	describe("auth/isLoggedIn"), () => {
+	describe("auth/isLoggedIn", () => {
 		it("checks if user is signed in at first", () => {
 			expect(store.getters["auth/isLoggedIn"]).toBe(false);
 		});
-	};
+	});
 
 	describe("auth/login", () => {
 		it("succeeds sign in", async () => {
