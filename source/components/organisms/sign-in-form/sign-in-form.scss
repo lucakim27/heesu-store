@@ -29,36 +29,6 @@
     color: $color-text-primary;
   }
 
-  &__field {
-    display: flex;
-    flex-direction: column;
-    gap: $space-xs;
-    margin-bottom: $space-md;
-  }
-
-  &__label {
-    @include mono-text($font-size-xs, 600, true);
-    color: $color-text-secondary;
-  }
-
-  &__input {
-    width: 100%;
-    padding: $space-md;
-    font: inherit;
-    font-size: $font-size-md;
-    color: $color-text-primary;
-    background-color: $color-bg-primary;
-    border: $border-thin;
-    border-radius: 0;
-    box-sizing: border-box;
-    transition: border-color $transition-fast;
-
-    &:focus {
-      outline: none;
-      border-color: $color-border-strong;
-    }
-  }
-
   &__error {
     margin: 0 0 $space-md;
     font-size: $font-size-md;

@@ -74,17 +74,15 @@ async function handleSubmit() {
 			</header>
 
 			<form class="sign-in-form__form" @submit.prevent="handleSubmit">
-				<div class="sign-in-form__field">
-					<label class="sign-in-form__label" for="sign-in-username">{{ $i18n('signIn', 'id') }}</label>
-					<input id="sign-in-username" v-model="username" class="sign-in-form__input" type="text"
+				<he-form-field for-id="sign-in-username" :label="$i18n('signIn', 'id')">
+					<input id="sign-in-username" v-model="username" type="text"
 						autocomplete="username" :placeholder="$i18n('signIn', 'usernamePlaceholder')" required />
-				</div>
+				</he-form-field>
 
-				<div class="sign-in-form__field">
-					<label class="sign-in-form__label" for="sign-in-password">{{ $i18n('signIn', 'password') }}</label>
-					<input id="sign-in-password" v-model="password" class="sign-in-form__input" type="password"
+				<he-form-field for-id="sign-in-password" :label="$i18n('signIn', 'password')">
+					<input id="sign-in-password" v-model="password" type="password"
 						autocomplete="current-password" :placeholder="$i18n('signIn', 'passwordPlaceholder')" required />
-				</div>
+				</he-form-field>
 
 				<p v-if="errorMessage" class="sign-in-form__error" role="alert">{{ $i18n('signIn', errorMessage) }}</p>
 

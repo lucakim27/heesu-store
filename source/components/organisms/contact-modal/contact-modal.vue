@@ -58,6 +58,10 @@ async function handleSubmit() {
 		isSending.value = false;
 	};
 };
+
+const canSubmit = computed(
+	() => !isSending.value && isTitleValid.value && isContentValid.value
+);
 </script>
 <template>
 <Teleport to="body">
@@ -70,23 +74,27 @@ async function handleSubmit() {
 				<h3>{{ $i18n('about', 'form.heading') }}</h3>
 
 				<form @submit.prevent="handleSubmit">
-					<div class="form-group">
-						<label for="title">{{ $i18n('about', 'form.title') }}</label>
+					<he-form-field
+						for-id="title"
+						:label="$i18n('about', 'form.title')"
+						:message="isTitleValid ? undefined : $i18n('about', 'form.titleRequired')"
+						:is-error="touched.title">
 						<input id="title" v-model="form.title" type="text" @blur="touched.title = true" />
-						<p v-if="!isTitleValid" class="form-group__alert" :class="{ 'is-error': touched.title }">{{ $i18n('about', 'form.titleRequired') }}</p>
-					</div>
+					</he-form-field>
 
-					<div class="form-group">
-						<label for="content">{{ $i18n('about', 'form.content') }}</label>
+					<he-form-field
+						for-id="content"
+						:label="$i18n('about', 'form.content')"
+						:message="isContentValid ? undefined : $i18n('about', 'minLength', { min: MIN_CONTENT_LENGTH })"
+						:is-error="touched.content">
 						<textarea id="content" v-model="form.content" rows="5" @blur="touched.content = true"></textarea>
-						<p v-if="!isContentValid" class="form-group__alert" :class="{ 'is-error': touched.content }">{{ $i18n('about', 'minLength', { min: MIN_CONTENT_LENGTH }) }}</p>
-					</div>
+					</he-form-field>
 
 					<p v-if="error" class="form-group__alert is-error" role="alert">{{ $i18n('about', error) }}</p>
 					<p v-if="isSending" class="form-group__sending">{{ $i18n('about', 'form.sending') }}</p>
 
 					<div class="actions">
-						<button class="actions__button" type="submit" :disabled="isSending || !isTitleValid || !isContentValid">{{ $i18n('about', 'form.submit') }}</button>
+						<button class="actions__button" type="submit" :disabled="!canSubmit">{{ $i18n('about', 'form.submit') }}</button>
 					</div>
 				</form>
 			</div>

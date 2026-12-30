@@ -1,0 +1,45 @@
+@use "@/scss/helpers/mixins" as *;
+
+.form-field {
+	display: flex;
+	flex-direction: column;
+	gap: $space-xs;
+	margin-bottom: $space-md;
+
+	.form-field__label {
+		@include mono-text($font-size-xs, 600, true);
+		margin-left: 0;
+	}
+
+	input,
+	textarea {
+		width: 100%;
+		padding: $space-md;
+		font: inherit;
+		font-size: $font-size-md;
+		color: $color-text-primary;
+		background-color: $color-bg-primary;
+		border: $border-thin;
+		border-radius: 0;
+		box-sizing: border-box;
+		transition: border-color $transition-fast;
+
+		&:focus {
+			outline: none;
+			border-color: $color-border-strong;
+		}
+	}
+
+	textarea {
+		resize: vertical;
+	}
+
+	&__message {
+		color: $color-text-secondary;
+		font-size: $font-size-md;
+
+		&.is-error {
+			color: #c62828;
+		}
+	}
+}

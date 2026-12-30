@@ -48,13 +48,7 @@
   }
 
   .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: $space-xs;
-    margin-bottom: $space-md;
-
 	&__alert {
-		color: $color-text-secondary;
 		font-size: $font-size-md;
 
 		&.is-error {
@@ -65,31 +59,6 @@
 	&__sending {
 		font-size: $font-size-md;
 	}
-  }
-
-  label {
-    @include mono-text($font-size-xs, 600, true);
-    color: $color-text-secondary;
-  }
-
-  textarea {
-    resize: vertical;
-  }
-
-  input,
-  textarea {
-    width: 100%;
-    padding: $space-md;
-    font: inherit;
-    font-size: $font-size-md;
-    border: $border-thin;
-    border-radius: 0;
-    box-sizing: border-box;
-
-    &:focus {
-      outline: none;
-      border-color: $color-border-strong;
-    }
   }
 
   .actions {
