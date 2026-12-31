@@ -4,7 +4,7 @@ import { useRoute } from 'vue-router';
 import type { Product, Category, ProductSort } from '@/types/product';
 import { productService } from '@/services/productService';
 import { useProductsQuery } from '@/composables/useProductsQuery';
-import { PAGE_SIZE } from '@/constants/pagination';
+import { PAGE_SIZE, EAGER_IMAGE_COUNT } from '@/constants/pagination';
 import ProductGrid from '@/components/organisms/product-grid/product-grid.vue';
 
 const route = useRoute();
@@ -139,12 +139,13 @@ onUnmounted(() => {
 			:isRetryable="true"
 			@retry="loadProducts"/>
 
-		<ProductGrid
+		<product-grid
 			:products="products"
 			:isLoading="isLoading"
 			:errorMessage="errorMessage"
 			:activeQuery="activeQuery"
-			:showItemCart="true"/>
+			:showItemCart="true"
+			:eager-count="EAGER_IMAGE_COUNT"/>
 
 		<he-pagination
 			v-if="totalPages > 1 && !errorMessage"

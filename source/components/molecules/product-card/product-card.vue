@@ -8,6 +8,7 @@ const props = defineProps<{
     product: Product
     showDescription: boolean
 	showItemCart?: boolean
+	eager?: boolean
 }>();
 
 const store = useStore();
@@ -69,7 +70,7 @@ onUnmounted(
 			class="product-card__image"
 			width="300"
 			height="300"
-			loading="lazy" />
+			:loading="eager ? 'eager' : 'lazy'" />
       </div>
 
       <div class="product-card__body">
