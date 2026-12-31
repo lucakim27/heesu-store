@@ -99,7 +99,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
 				</li>
 			</ul>
 
-			<UserMenu type="mobile" @select="onClick" />
+			<user-menu type="mobile" @select="onClick" />
 		</div>
 	</Transition>
 </template>

@@ -4,6 +4,6 @@ import AboutInfo from '@/components/organisms/about-info/about-info.vue';
 
 <template>
     <main class="about-view">
-        <AboutInfo />
+        <about-info />
     </main>
 </template>

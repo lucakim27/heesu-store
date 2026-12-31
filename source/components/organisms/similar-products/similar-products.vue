@@ -43,7 +43,7 @@ onMounted(loadSimilarProducts);
 			:is-retryable="true"
 			@retry="loadSimilarProducts"/>
 
-		<ProductGrid
+		<product-grid
 			:products="products"/>
 	</div>
 </template>

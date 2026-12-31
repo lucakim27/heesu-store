@@ -4,6 +4,6 @@ import DeviceDetail from '@/components/organisms/device-detail/device-detail.vue
 
 <template>
     <main class="device-detail-view">
-        <DeviceDetail />
+        <device-detail />
     </main>
 </template>

@@ -35,8 +35,8 @@ const cartCount = computed<number>(
 				<span v-if="cartCount > 0" class="store-header__cart-badge">{{ cartCount > 99 ? '99+' : cartCount }}</span>
 				</span>
 			</router-link>
-			<HamburgerMenu />
-			<UserMenu type="desktop" />
+			<hamburger-menu />
+			<user-menu type="desktop" />
 		</div>
 	</header>
 </template>

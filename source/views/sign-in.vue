@@ -4,6 +4,6 @@ import SignInForm from '@/components/organisms/sign-in-form/sign-in-form.vue';
 
 <template>
     <main class="sign-in-view">
-        <SignInForm />
+        <sign-in-form />
     </main>
 </template>

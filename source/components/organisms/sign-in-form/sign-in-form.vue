@@ -98,7 +98,7 @@ async function handleSubmit() {
 				:is-retryable="true"
 				@retry="loadDemoAccounts"/>
 
-			<DemoAccountList
+			<demo-account-list
 				:demoAccounts="demoAccounts"
 				@fillAccount="fillDemoAccount"
 				@removeAccount="removeDemoAccount"/>

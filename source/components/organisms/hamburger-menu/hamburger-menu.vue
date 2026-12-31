@@ -26,6 +26,6 @@ function closeMenu() {
 			<span></span>
 		</button>
 
-		<FullscreenMenu :is-open="isMenuOpen" @close="closeMenu" />
+		<fullscreen-menu :is-open="isMenuOpen" @close="closeMenu" />
 	</div>
 </template>

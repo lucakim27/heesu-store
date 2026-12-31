@@ -4,6 +4,6 @@ import CartList from '@/components/organisms/cart-list/cart-list.vue';
 
 <template>
     <main class="cart-view">
-        <CartList />
+        <cart-list />
     </main>
 </template>

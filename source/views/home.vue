@@ -4,6 +4,6 @@ import ProductIndex from '@/components/organisms/product-index/product-index.vue
 
 <template>
     <main class="home-view">
-        <ProductIndex />
+        <product-index />
     </main>
 </template>

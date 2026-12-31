@@ -4,6 +4,6 @@ import ProfileDetails from '@/components/organisms/profile-details/profile-detai
 
 <template>
     <main class="profile-view">
-        <ProfileDetails />
+        <profile-details />
     </main>
 </template>

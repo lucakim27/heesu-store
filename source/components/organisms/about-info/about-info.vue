@@ -91,7 +91,7 @@ const isOpen = ref<boolean>(false);
 			</article>
 		</div>
 
-		<ContactModal
+		<contact-modal
 			:isOpen="isOpen"
 			@close="isOpen = false"
 		/>
