@@ -48,7 +48,7 @@
 		border: none;
 		border-radius: 999px;
 		cursor: pointer;
-		transition: opacity 0.2s ease, visibility 0.2s, color $transition-fast, background-color $transition-fast;
+		transition: opacity 0.2s ease, color $transition-fast, background-color $transition-fast;
 	}
 
 	.category-filter::scroll-button(*) {
