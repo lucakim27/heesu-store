@@ -46,7 +46,9 @@ onMounted(() => {
 <template>
 	<div class="app-shell">
 		<site-header />
-		<RouterView />
+		<div class="app-shell__content">
+			<RouterView />
+		</div>
 		<site-footer />
 		<he-toast />
 	</div>

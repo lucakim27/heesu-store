@@ -15,6 +15,10 @@ body {
   background-color: $color-bg-primary;
 }
 
+.app-shell__content {
+  min-height: 100vh;
+}
+
 @include mobile {
   html:root {
     font-size: 56.25%;
