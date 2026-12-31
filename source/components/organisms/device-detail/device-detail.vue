@@ -110,18 +110,20 @@ const translatedProductHighlights = computed(() => {
 						class="device-detail__qr"
 						:src="group.image"
 						:alt="$i18n('product', 'qrCode')"
-						loading="lazy"/>
+						width="160"
+						height="160"
+						loading="lazy" />
 				</he-info-card>
 			</div>
 
-			<ReviewList
+			<review-list
 				:reviews="product.reviews"/>
 
-			<SimilarProducts
+			<similar-products
 				:key="product.id"
 				:category="product.category"
 				:product-id="product.id">
-			</SimilarProducts>
+			</similar-products>
 		</div>
 
 		<div v-else class="device-detail device-detail--empty">

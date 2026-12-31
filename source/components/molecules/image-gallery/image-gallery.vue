@@ -21,11 +21,12 @@ watch(
 <template>
 	<div v-if="props.images.length" class="image-gallery">
 		<img
-			loading="lazy"
-            class="image-gallery__image"
-            :src="currentImage"
-            :alt="props.alt"
-        />
+			class="image-gallery__image"
+			:src="currentImage"
+			:alt="props.alt"
+			width="1000"
+			height="1000"
+			fetchpriority="high"/>
 
 		<ul v-if="props.images.length > 1" class="image-gallery__thumbs">
 			<li v-for="(image, index) in props.images" :key="image">
@@ -39,7 +40,9 @@ watch(
 					<img
 						loading="lazy"
 						:src="image"
-						:alt="`${props.alt} ${index + 1}`"/>
+						:alt="`${props.alt} ${index + 1}`"
+						width="80"
+						height="80"/>
 				</button>
 			</li>
 		</ul>

@@ -56,7 +56,9 @@ const activeSection = computed(() => {
 					class="profile-details__image"
 					:src="user.image"
 					alt=""
-					loading="lazy"/>
+					width="72"
+					height="72"
+					loading="lazy" />
 				<div>
 					<h1 class="profile-details__name">{{ user.firstName }} {{ user.lastName }}</h1>
 					<p class="profile-details__role">{{ user.role }}</p>

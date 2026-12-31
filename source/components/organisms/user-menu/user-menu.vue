@@ -107,7 +107,9 @@ async function handleSignOut() {
 							class="user-menu__avatar"
 							:src="user.image"
 							alt=""
-							loading="lazy"/>
+							width="36"
+							height="36"
+							loading="lazy" />
 						<span v-else class="user-menu__avatar" aria-hidden="true"></span>
 					</button>
 
@@ -148,7 +150,9 @@ async function handleSignOut() {
 						class="user-menu__avatar"
 						:src="user.image"
 						alt=""
-						loading="lazy"/>
+						width="56"
+						height="56"
+						loading="lazy" />
 					<span v-else class="user-menu__avatar" aria-hidden="true"></span>
 					<span class="user-menu__summary-name">{{ fullName || $i18n('userMenu', 'account') }}</span>
 				</div>

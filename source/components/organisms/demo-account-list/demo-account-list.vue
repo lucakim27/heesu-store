@@ -29,7 +29,9 @@ function onClickRemoveAccount(id: number) {
 						class="demo-account-list__image"
 						:src="account.image"
 						alt=""
-						loading="lazy"/>
+						width="36"
+						height="36"
+						loading="lazy" />
 					<span class="demo-account-list__name">{{ account.firstName }} {{ account.lastName }}</span>
 					<span class="demo-account-list__meta">{{ account.username }} · {{ account.role }}</span>
 				</button>
