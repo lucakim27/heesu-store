@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref, watch } from 'vue';
+import { ref } from 'vue';
 import { headerLinks } from '@/data/header';
 import UserMenu from '@/components/organisms/user-menu/user-menu.vue';
+import { useFocusTrap } from '@/composables/useFocusTrap';
 
 interface Props {
     isOpen?: boolean;
@@ -21,50 +22,8 @@ function onClick() {
 
 const menu = ref<HTMLElement | null>(null);
 const closeButton = ref<HTMLButtonElement | null>(null);
-let opener: HTMLElement | null = null;
 
-function onKeydown(event: KeyboardEvent) {
-	if (event.key === 'Escape') {
-		emit('close');
-		return;
-	}
-	if (event.key !== 'Tab' || !menu.value) return;
-
-	// keep Tab inside the menu, skipping anything hidden
-	const items = Array.from(
-		menu.value.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), summary, input, select')
-	).filter((item) => item.getClientRects().length > 0);
-	const first = items[0];
-	const last = items[items.length - 1];
-	if (!first || !last) return;
-
-	const outside = !menu.value.contains(document.activeElement);
-	if (event.shiftKey && (outside || document.activeElement === first)) {
-		event.preventDefault();
-		last.focus();
-	} else if (!event.shiftKey && (outside || document.activeElement === last)) {
-		event.preventDefault();
-		first.focus();
-	}
-}
-
-// 'post' waits until the menu is on the page
-watch(
-	() => props.isOpen,
-	(isOpen) => {
-		if (isOpen) {
-			opener = document.activeElement as HTMLElement | null;
-			document.addEventListener('keydown', onKeydown);
-			closeButton.value?.focus();
-		} else {
-			document.removeEventListener('keydown', onKeydown);
-			opener?.focus();
-		}
-	},
-	{ flush : 'post' }
-);
-
-onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
+useFocusTrap(menu, () => props.isOpen, onClick, () => closeButton.value);
 </script>
 
 <template>

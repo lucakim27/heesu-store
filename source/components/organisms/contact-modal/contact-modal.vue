@@ -3,8 +3,9 @@ import { contactService } from '@/services/contactService';
 import { ref, reactive, computed } from 'vue';
 import { MIN_CONTENT_LENGTH } from '@/constants/form';
 import { showToast } from '@/composables/useToast';
+import { useFocusTrap } from '@/composables/useFocusTrap';
 
-defineProps<{
+const props = defineProps<{
 	isOpen: boolean;
 }>();
 
@@ -32,6 +33,11 @@ const emit = defineEmits<{
 function close() {
 	emit('close');
 };
+
+const modal = ref<HTMLElement | null>(null);
+
+useFocusTrap(modal, () => props.isOpen, close,
+	() => modal.value?.querySelector<HTMLElement>('input'));
 
 async function handleSubmit() {
 	const title = form.title.trim();
@@ -66,7 +72,7 @@ const canSubmit = computed(
 <Teleport to="body">
 	<Transition name="modal">
 		<div v-if="isOpen" class="modal-backdrop" @click.self="close">
-			<div class="modal-content">
+			<div ref="modal" class="modal-content" role="dialog" aria-modal="true" :aria-label="$i18n('about', 'form.heading')">
 				<button type="button" class="modal-close" :aria-label="$i18n('about', 'form.close')" @click="close">
 					<span aria-hidden="true">×</span>
 				</button>
