@@ -17,6 +17,7 @@ const props = defineProps<{
 			:key="product.id"
 			:product="product"
 			:eager="index < (props.eagerCount ?? 0)"
+			:priority="index === 0 && (props.eagerCount ?? 0) > 0"
 			:show-description="Boolean(activeQuery)"
 			:show-item-cart="props.showItemCart"/>
 	</ul>

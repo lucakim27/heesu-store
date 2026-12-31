@@ -9,6 +9,7 @@ const props = defineProps<{
     showDescription: boolean
 	showItemCart?: boolean
 	eager?: boolean
+	priority?: boolean
 }>();
 
 const store = useStore();
@@ -70,7 +71,8 @@ onUnmounted(
 			class="product-card__image"
 			width="300"
 			height="300"
-			:loading="eager ? 'eager' : 'lazy'" />
+			:loading="eager ? 'eager' : 'lazy'"
+			:fetchpriority="priority ? 'high' : 'auto'" />
       </div>
 
       <div class="product-card__body">
