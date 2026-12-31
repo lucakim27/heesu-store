@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { onMounted } from 'vue';
-import Toast from 'primevue/toast';
-import Header from '@/components/organisms/header/header.vue';
-import Footer from '@/components/organisms/footer/footer.vue';
+import SiteHeader from '@/components/organisms/header/header.vue';
+import SiteFooter from '@/components/organisms/footer/footer.vue';
 
 declare global {
 	interface Window {
@@ -11,7 +10,7 @@ declare global {
 	}
 }
 
-onMounted(() => {
+function loadTawk() {
 	if (document.getElementById('tawk-script')) return;
 
 	window.Tawk_API = window.Tawk_API || {};
@@ -25,15 +24,31 @@ onMounted(() => {
 	script.setAttribute('crossorigin', '*');
 
 	document.head.appendChild(script);
+}
+
+function loadWhenIdle() {
+	if ('requestIdleCallback' in window) {
+		window.requestIdleCallback(loadTawk, { timeout : 5000 });
+	} else {
+		setTimeout(loadTawk, 2000);
+	}
+}
+
+onMounted(() => {
+	if (document.readyState === 'complete') {
+		loadWhenIdle();
+	} else {
+		window.addEventListener('load', loadWhenIdle, { once : true });
+	}
 });
 </script>
 
 <template>
 	<div class="app-shell">
-		<Header />
+		<site-header />
 		<RouterView />
-		<Footer />
-		<toast />
+		<site-footer />
+		<he-toast />
 	</div>
 </template>
 
