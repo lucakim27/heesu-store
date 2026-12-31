@@ -76,6 +76,7 @@
     "retry": "Retry"
   },
   "brand": { "name": "Heesu Store" },
+  "pagination": { "label": "Pagination", "previous": "Previous page", "next": "Next page" },
   "common": { "back": "← BACK", "loading": "Loading...", "noItems": "No items found.", "noDetails": "More details coming soon." },
   "userMenu": {
     "profile": "Profile", "signOut": "Sign out", "account": "Account", "accountMenu": "Account menu", "accountMenuFor": "Account menu for {{name}}",

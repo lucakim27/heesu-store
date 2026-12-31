@@ -76,6 +76,7 @@
     "retry": "다시 시도"
   },
   "brand": { "name": "희수 스토어" },
+  "pagination": { "label": "페이지 이동", "previous": "이전 페이지", "next": "다음 페이지" },
   "common": { "back": "← 뒤로", "loading": "불러오는 중...", "noItems": "항목이 없습니다.", "noDetails": "자세한 내용은 곧 제공됩니다." },
   "userMenu": {
     "profile": "프로필", "signOut": "로그아웃", "account": "계정", "accountMenu": "계정 메뉴", "accountMenuFor": "{{name}} 계정 메뉴",

@@ -22,6 +22,7 @@ function goTo(target: number) {
             type="button"
             class="pagination__btn"
             :disabled="props.page <= 1"
+            :aria-label="$i18n('pagination', 'previous')"
             @click="goTo(props.page - 1)">
 			←
 		</button>
@@ -42,6 +43,7 @@ function goTo(target: number) {
             type="button"
             class="pagination__btn"
             :disabled="props.page >= props.totalPages"
+			:aria-label="$i18n('pagination', 'next')"
 			@click="goTo(props.page + 1)">
 			→
 		</button>
