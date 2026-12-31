@@ -52,7 +52,11 @@ const activeSection = computed(() => {
 		<!-- logged in -->
 		<template v-else>
 			<header class="profile-details__header">
-				<img class="profile-details__image" :src="user.image" alt="" />
+				<img
+					class="profile-details__image"
+					:src="user.image"
+					alt=""
+					loading="lazy"/>
 				<div>
 					<h1 class="profile-details__name">{{ user.firstName }} {{ user.lastName }}</h1>
 					<p class="profile-details__role">{{ user.role }}</p>

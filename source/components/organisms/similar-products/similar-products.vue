@@ -2,6 +2,7 @@
 import { productService } from '@/services/productService';
 import type { Product } from '@/types/product';
 import { ref, onMounted } from 'vue';
+import ProductGrid from '@/components/organisms/product-grid/product-grid.vue';
 
 const props = defineProps<{
 	category: string;
@@ -42,7 +43,7 @@ onMounted(loadSimilarProducts);
 			:is-retryable="true"
 			@retry="loadSimilarProducts"/>
 
-		<he-product-grid
+		<ProductGrid
 			:products="products"/>
 	</div>
 </template>

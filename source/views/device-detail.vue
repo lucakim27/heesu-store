@@ -1,7 +1,9 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import DeviceDetail from '@/components/organisms/device-detail/device-detail.vue';
+</script>
 
 <template>
     <main class="device-detail-view">
-        <he-device-detail />
+        <DeviceDetail />
     </main>
 </template>

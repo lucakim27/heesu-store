@@ -63,7 +63,11 @@ onUnmounted(
   <li class="product-card">
     <router-link :to="`/device/${product.id}`" class="product-card__link">
       <div v-if="thumbnail" class="product-card__image-wrapper">
-        <img :src="thumbnail" :alt="product.name" class="product-card__image" loading="lazy" />
+        <img
+			:src="thumbnail"
+			:alt="product.name"
+			class="product-card__image"
+			loading="lazy"/>
       </div>
 
       <div class="product-card__body">

@@ -7,6 +7,8 @@ import { getValidProductId } from '@/utils/product';
 import { createLatestRequestGuard } from '@/utils/latestRequest';
 import { toProductDetails } from '@/utils/productMapper';
 import type { Translate } from '@/plugin/i18n';
+import ReviewList from '@/components/organisms/review-list/review-list.vue';
+import SimilarProducts from '@/components/organisms/similar-products/similar-products.vue';
 
 const i18n = inject<Translate>('i18n')!;
 const route = useRoute();
@@ -107,18 +109,19 @@ const translatedProductHighlights = computed(() => {
 						v-if="group.image"
 						class="device-detail__qr"
 						:src="group.image"
-						:alt="$i18n('product', 'qrCode')"/>
+						:alt="$i18n('product', 'qrCode')"
+						loading="lazy"/>
 				</he-info-card>
 			</div>
 
-			<he-review-list
+			<ReviewList
 				:reviews="product.reviews"/>
 
-			<he-similar-products
+			<SimilarProducts
 				:key="product.id"
 				:category="product.category"
 				:product-id="product.id">
-			</he-similar-products>
+			</SimilarProducts>
 		</div>
 
 		<div v-else class="device-detail device-detail--empty">

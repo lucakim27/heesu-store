@@ -13,29 +13,33 @@ const currentImage = computed(
 );
 
 watch(
-	() => props.images, 
+	() => props.images,
 	() => { currentIndex.value = 0; }
 );
 </script>
 
 <template>
 	<div v-if="props.images.length" class="image-gallery">
-		<img 
-            class="image-gallery__image" 
-            :src="currentImage" 
-            :alt="props.alt" 
+		<img
+			loading="lazy"
+            class="image-gallery__image"
+            :src="currentImage"
+            :alt="props.alt"
         />
 
 		<ul v-if="props.images.length > 1" class="image-gallery__thumbs">
 			<li v-for="(image, index) in props.images" :key="image">
-				<button 
-                    type="button" 
-                    class="image-gallery__thumb" 
+				<button
+                    type="button"
+                    class="image-gallery__thumb"
                     :class="{ 'is-current': index === currentIndex }"
-					:aria-label="$i18n('product', 'showImage', { number: index + 1 })" 
+					:aria-label="$i18n('product', 'showImage', { number: index + 1 })"
                     @click="currentIndex = index">
 
-					<img :src="image" :alt="`${props.alt} ${index + 1}`" />
+					<img
+						loading="lazy"
+						:src="image"
+						:alt="`${props.alt} ${index + 1}`"/>
 				</button>
 			</li>
 		</ul>

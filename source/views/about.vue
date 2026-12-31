@@ -1,7 +1,9 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import AboutInfo from '@/components/organisms/about-info/about-info.vue';
+</script>
 
 <template>
     <main class="about-view">
-        <he-about-info />
+        <AboutInfo />
     </main>
 </template>

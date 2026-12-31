@@ -4,13 +4,14 @@ type ComponentModule = { default: Component };
 
 const atomModules = import.meta.glob<ComponentModule>('./atoms/**/*.vue', { eager : true });
 const moleculesModules = import.meta.glob<ComponentModule>('./molecules/**/*.vue', { eager : true });
-const organismModules = import.meta.glob<ComponentModule>('./organisms/**/*.vue', { eager : true });
+
+// const organismModules = import.meta.glob<ComponentModule>('./organisms/**/*.vue', { eager : true });
 // const templatesModules = import.meta.glob('./templates/**/*.vue', { eager: true });
 
 const modules = {
 	...atomModules,
-	...moleculesModules,
-	...organismModules
+	...moleculesModules
+	// ...organismModules
 };
 
 function install(app: App) {

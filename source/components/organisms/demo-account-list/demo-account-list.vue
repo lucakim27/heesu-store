@@ -25,7 +25,11 @@ function onClickRemoveAccount(id: number) {
 		<ul class="demo-account-list__list">
 			<li v-for="account in demoAccounts" :key="account.id" class="demo-account-list__row">
 				<button type="button" class="demo-account-list__item" @click="onClickFillAccount(account.username, account.password)">
-					<img class="demo-account-list__image" :src="account.image" alt="" />
+					<img
+						class="demo-account-list__image"
+						:src="account.image"
+						alt=""
+						loading="lazy"/>
 					<span class="demo-account-list__name">{{ account.firstName }} {{ account.lastName }}</span>
 					<span class="demo-account-list__meta">{{ account.username }} · {{ account.role }}</span>
 				</button>

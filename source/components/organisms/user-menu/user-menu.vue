@@ -102,7 +102,12 @@ async function handleSignOut() {
 						:aria-expanded="isOpen"
                         :aria-label="fullName ? $i18n('userMenu', 'accountMenuFor', { name: fullName }) : $i18n('userMenu', 'accountMenu')"
 						@click="toggle">
-						<img v-if="user" class="user-menu__avatar" :src="user.image" alt="" />
+						<img
+							v-if="user"
+							class="user-menu__avatar"
+							:src="user.image"
+							alt=""
+							loading="lazy"/>
 						<span v-else class="user-menu__avatar" aria-hidden="true"></span>
 					</button>
 
@@ -138,7 +143,12 @@ async function handleSignOut() {
 		<template v-else>
 			<template v-if="isAuthInitialized && isLoggedIn">
 				<div class="user-menu__summary">
-					<img v-if="user" class="user-menu__avatar" :src="user.image" alt="" />
+					<img
+						v-if="user"
+						class="user-menu__avatar"
+						:src="user.image"
+						alt=""
+						loading="lazy"/>
 					<span v-else class="user-menu__avatar" aria-hidden="true"></span>
 					<span class="user-menu__summary-name">{{ fullName || $i18n('userMenu', 'account') }}</span>
 				</div>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
+import FullscreenMenu from '@/components/organisms/fullscreen-menu/fullscreen-menu.vue';
 
 const isMenuOpen = ref<boolean>(false);
 
@@ -25,6 +26,6 @@ function closeMenu() {
 			<span></span>
 		</button>
 
-		<he-fullscreen-menu :is-open="isMenuOpen" @close="closeMenu" />
+		<FullscreenMenu :is-open="isMenuOpen" @close="closeMenu" />
 	</div>
 </template>

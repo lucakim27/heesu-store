@@ -2,6 +2,8 @@
 import { computed } from 'vue';
 import { headerLinks } from '@/data/header';
 import { useStore } from '@/store';
+import HamburgerMenu from '@/components/organisms/hamburger-menu/hamburger-menu.vue';
+import UserMenu from '@/components/organisms/user-menu/user-menu.vue';
 
 const store = useStore();
 
@@ -33,8 +35,8 @@ const cartCount = computed<number>(
 				<span v-if="cartCount > 0" class="store-header__cart-badge">{{ cartCount > 99 ? '99+' : cartCount }}</span>
 				</span>
 			</router-link>
-			<he-hamburger-menu></he-hamburger-menu>
-			<he-user-menu type="desktop" />
+			<HamburgerMenu />
+			<UserMenu type="desktop" />
 		</div>
 	</header>
 </template>

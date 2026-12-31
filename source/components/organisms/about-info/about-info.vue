@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { PRINCIPLES, SPECS } from '@/data/about';
 import { ref } from 'vue';
+import ContactModal from '@/components/organisms/contact-modal/contact-modal.vue';
 // import { contactService } from '@/services/contactService';
 // import { MIN_CONTENT_LENGTH } from '@/constants/form';
 // import { useToast } from 'primevue/usetoast';
@@ -90,7 +91,7 @@ const isOpen = ref<boolean>(false);
 			</article>
 		</div>
 
-		<he-contact-modal
+		<ContactModal
 			:isOpen="isOpen"
 			@close="isOpen = false"
 		/>

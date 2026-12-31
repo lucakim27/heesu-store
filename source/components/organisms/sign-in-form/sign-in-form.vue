@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router';
 import { useStore } from '@/store';
 import { userService } from '@/services/userService';
 import type { DemoAccount } from '@/types/user';
+import DemoAccountList from '@/components/organisms/demo-account-list/demo-account-list.vue';
 
 const store = useStore();
 const router = useRouter();
@@ -97,7 +98,7 @@ async function handleSubmit() {
 				:is-retryable="true"
 				@retry="loadDemoAccounts"/>
 
-			<he-demo-account-list
+			<DemoAccountList
 				:demoAccounts="demoAccounts"
 				@fillAccount="fillDemoAccount"
 				@removeAccount="removeDemoAccount"/>

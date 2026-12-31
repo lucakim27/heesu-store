@@ -1,7 +1,9 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import SignInForm from '@/components/organisms/sign-in-form/sign-in-form.vue';
+</script>
 
 <template>
     <main class="sign-in-view">
-        <he-sign-in-form />
+        <SignInForm />
     </main>
 </template>

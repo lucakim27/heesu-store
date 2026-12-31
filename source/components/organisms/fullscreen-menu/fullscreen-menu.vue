@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref, watch } from 'vue';
 import { headerLinks } from '@/data/header';
+import UserMenu from '@/components/organisms/user-menu/user-menu.vue';
 
 interface Props {
     isOpen?: boolean;
@@ -98,7 +99,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
 				</li>
 			</ul>
 
-			<he-user-menu type="mobile" @select="onClick" />
+			<UserMenu type="mobile" @select="onClick" />
 		</div>
 	</Transition>
 </template>

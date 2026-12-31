@@ -5,6 +5,7 @@ import type { Product, Category, ProductSort } from '@/types/product';
 import { productService } from '@/services/productService';
 import { useProductsQuery } from '@/composables/useProductsQuery';
 import { PAGE_SIZE } from '@/constants/pagination';
+import ProductGrid from '@/components/organisms/product-grid/product-grid.vue';
 
 const route = useRoute();
 const translate = inject<(context: string, key: string) => string>('i18n')!;
@@ -138,7 +139,7 @@ onUnmounted(() => {
 			:isRetryable="true"
 			@retry="loadProducts"/>
 
-		<he-product-grid
+		<ProductGrid
 			:products="products"
 			:isLoading="isLoading"
 			:errorMessage="errorMessage"
