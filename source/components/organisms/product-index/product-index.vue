@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, watch, inject, onMounted, onUnmounted } from 'vue';
 import { useRoute } from 'vue-router';
+import * as Sentry from '@sentry/vue';
 import type { Product, Category, ProductSort } from '@/types/product';
 import { productService } from '@/services/productService';
 import { useProductsQuery } from '@/composables/useProductsQuery';
@@ -15,7 +16,7 @@ const sortOptions = computed<{ value: ProductSort; label: string }[]>(() => [
 	{ value : 'price-asc', label : translate('products', 'sortPriceLow') },
 	{ value : 'price-desc', label : translate('products', 'sortPriceHigh') },
 	{ value : 'rating-desc', label : translate('products', 'sortRating') },
-	{ value : 'rating-asc', label : translate('products', 'sortRatingLow') }
+	{ value : 'rating-asc', label : translate('products', 'sortRatingLow') },
 ]);
 
 const {
@@ -26,7 +27,7 @@ const {
 	selectedSort,
 	setCategory,
 	setPage,
-	setSort
+	setSort,
 } = useProductsQuery();
 
 const products = ref<Product[]>([]);
@@ -35,9 +36,7 @@ const total = ref(0);
 const isLoading = ref(true);
 const errorMessage = ref<string | null>(null);
 
-const totalPages = computed(
-	() => Math.ceil(total.value / PAGE_SIZE)
-);
+const totalPages = computed(() => Math.ceil(total.value / PAGE_SIZE));
 
 let controller: AbortController | null = null;
 
@@ -51,46 +50,57 @@ async function loadProducts() {
 
 	try {
 		const result = await productService.getProducts(
-			{ category : selectedCategory.value, searchText : activeQuery.value, page : currentPage.value, sort : selectedSort.value },
-			current.signal
+			{
+				category : selectedCategory.value,
+				searchText : activeQuery.value,
+				page : currentPage.value,
+				sort : selectedSort.value,
+			},
+			current.signal,
 		);
 
 		products.value = result.products;
 		total.value = result.total;
 
-		if (!result.products.length && result.total > 0 && currentPage.value > totalPages.value) {
+		if (
+			!result.products.length &&
+			result.total > 0 &&
+			currentPage.value > totalPages.value
+		) {
 			setPage(totalPages.value, true);
-		};
-	} catch {
+		}
+	} catch (error) {
 		if (current.signal.aborted) return;
+		Sentry.captureException(error);
 		products.value = [];
 		total.value = 0;
 		errorMessage.value = 'loadFailed';
 	} finally {
 		if (controller === current) isLoading.value = false;
-	};
-};
+	}
+}
 
 function changePage(page: number) {
 	setPage(page);
 	window.scrollTo({ top : 0, behavior : 'smooth' });
-};
+}
 
 watch(
 	[selectedCategory, activeQuery, currentPage, selectedSort],
 	() => {
 		if (route.name === 'home') {
 			loadProducts();
-		};
+		}
 	},
-	{ immediate : true }
+	{ immediate : true },
 );
 
 onMounted(async () => {
 	try {
 		categories.value = await productService.getCategories();
-	} catch {
+	} catch (error) {
 		// Categories are optional: the product list still works without them.
+		Sentry.captureException(error);
 	}
 });
 
@@ -103,7 +113,9 @@ onUnmounted(() => {
 	<section class="product-index">
 		<header class="product-index__header">
 			<div>
-				<h1 class="product-index__title">{{ $i18n('products', 'title') }}</h1>
+				<h1 class="product-index__title">
+					{{ $i18n("products", "title") }}
+				</h1>
 			</div>
 
 			<div class="product-index__search-filter">
@@ -112,20 +124,23 @@ onUnmounted(() => {
 						:model-value="selectedSort"
 						:label="$i18n('products', 'sort')"
 						:options="sortOptions"
-						@update:model-value="setSort"/>
+						@update:model-value="setSort"
+					/>
 
 					<he-search-field
 						v-model="searchInput"
 						:placeholder="$i18n('products', 'searchPlaceholder')"
 						:label="$i18n('products', 'searchLabel')"
-						inputId="product-search"/>
+						inputId="product-search"
+					/>
 				</div>
 
 				<he-category-filter
 					:categories="categories"
 					:activeQuery="activeQuery"
 					:selectedCategory="selectedCategory"
-					@set-category=setCategory>
+					@set-category="setCategory"
+				>
 				</he-category-filter>
 			</div>
 		</header>
@@ -137,7 +152,8 @@ onUnmounted(() => {
 			:empty="!products.length"
 			:empty-text="$i18n('products', 'empty')"
 			:isRetryable="true"
-			@retry="loadProducts"/>
+			@retry="loadProducts"
+		/>
 
 		<product-grid
 			:products="products"
@@ -145,12 +161,14 @@ onUnmounted(() => {
 			:errorMessage="errorMessage"
 			:activeQuery="activeQuery"
 			:showItemCart="true"
-			:eager-count="EAGER_IMAGE_COUNT"/>
+			:eager-count="EAGER_IMAGE_COUNT"
+		/>
 
 		<he-pagination
 			v-if="totalPages > 1 && !errorMessage"
 			:page="currentPage"
 			:total-pages="totalPages"
-			@change="changePage"/>
+			@change="changePage"
+		/>
 	</section>
 </template>

@@ -2,6 +2,7 @@
 import { productService } from '@/services/productService';
 import type { Product } from '@/types/product';
 import { ref, onMounted } from 'vue';
+import * as Sentry from '@sentry/vue';
 import ProductGrid from '@/components/organisms/product-grid/product-grid.vue';
 
 const props = defineProps<{
@@ -18,14 +19,19 @@ async function loadSimilarProducts() {
 	similarError.value = null;
 
 	try {
-		const result = await productService.getProductsByCategory(props.category);
-		products.value = result.products.filter((product) => product.id !== props.productId);
-	} catch {
+		const result = await productService.getProductsByCategory(
+			props.category,
+		);
+		products.value = result.products.filter(
+			(product) => product.id !== props.productId,
+		);
+	} catch (error) {
+		Sentry.captureException(error);
 		similarError.value = 'loadFailed';
 	} finally {
 		isLoading.value = false;
-	};
-};
+	}
+}
 
 onMounted(loadSimilarProducts);
 </script>
@@ -33,7 +39,10 @@ onMounted(loadSimilarProducts);
 <template>
 	<div class="similar-products">
 		<he-section-label
-			:label="$i18n('product', 'similarProducts', { count: products.length })"/>
+			:label="
+				$i18n('product', 'similarProducts', { count: products.length })
+			"
+		/>
 
 		<he-status-panel
 			:loading="isLoading"
@@ -41,9 +50,9 @@ onMounted(loadSimilarProducts);
 			:loading-text="$i18n('product', 'loading')"
 			:empty="!products.length"
 			:is-retryable="true"
-			@retry="loadSimilarProducts"/>
+			@retry="loadSimilarProducts"
+		/>
 
-		<product-grid
-			:products="products"/>
+		<product-grid :products="products" />
 	</div>
 </template>

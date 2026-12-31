@@ -1,12 +1,18 @@
+import { sentryVitePlugin } from "@sentry/bundler-plugins/vite";
 import { fileURLToPath, URL } from "node:url";
-import { defineConfig, type Plugin, type PreviewServer, type ViteDevServer } from "vite";
+import {
+	defineConfig,
+	type Plugin,
+	type PreviewServer,
+	type ViteDevServer,
+} from "vite";
 import vue from "@vitejs/plugin-vue";
 import vueDevTools from "vite-plugin-vue-devtools";
 import {
 	expiredCookies,
 	rewriteBody,
 	rewriteSetCookie,
-	shouldRewriteBody
+	shouldRewriteBody,
 } from "./server/apiRules";
 
 function addLogout(server: ViteDevServer | PreviewServer) {
@@ -26,15 +32,30 @@ function addLogout(server: ViteDevServer | PreviewServer) {
 const localLogout = (): Plugin => ({
 	name: "local-logout",
 	configureServer: addLogout,
-	configurePreviewServer: addLogout
+	configurePreviewServer: addLogout,
 });
 
 export default defineConfig({
-	plugins: [vue(), vueDevTools(), localLogout()],
+	plugins: [
+		vue(),
+		vueDevTools(),
+		localLogout(),
+		sentryVitePlugin({
+			org: "heesus-organization",
+			project: "heesu-store",
+			sourcemaps: {
+				// don't leave the maps publicly downloadable
+				filesToDeleteAfterUpload: ["./dist/**/*.map"],
+			},
+		}),
+	],
+	build: {
+		sourcemap: "hidden",
+	},
 	resolve: {
 		alias: {
-			"@": fileURLToPath(new URL("./source", import.meta.url))
-		}
+			"@": fileURLToPath(new URL("./source", import.meta.url)),
+		},
 	},
 	server: {
 		proxy: {
@@ -53,7 +74,9 @@ export default defineConfig({
 						const status = proxyRes.statusCode ?? 500;
 
 						const cookies = headers["set-cookie"];
-						if (cookies) headers["set-cookie"] = cookies.map(rewriteSetCookie);
+						if (cookies)
+							headers["set-cookie"] =
+								cookies.map(rewriteSetCookie);
 
 						const url = req.url ?? "";
 						if (!shouldRewriteBody(url)) {
@@ -66,7 +89,9 @@ export default defineConfig({
 						proxyRes.on("data", (chunk) => chunks.push(chunk));
 						proxyRes.on("end", () => {
 							const text = Buffer.concat(chunks).toString("utf8");
-							const body = Buffer.from(rewriteBody(url, status, text));
+							const body = Buffer.from(
+								rewriteBody(url, status, text),
+							);
 
 							delete headers["transfer-encoding"];
 							headers["content-length"] = String(body.length);
@@ -74,8 +99,8 @@ export default defineConfig({
 							res.end(body);
 						});
 					});
-				}
-			}
-		}
-	}
+				},
+			},
+		},
+	},
 });

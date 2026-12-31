@@ -1,4 +1,5 @@
 import type { ActionContext, Module } from 'vuex';
+import * as Sentry from '@sentry/vue';
 import type { RootState } from '@/types/store';
 import type { User } from '@/types/user';
 import type { AuthState, LoginPayload } from '@/types/auth';
@@ -15,7 +16,7 @@ function createInitialState(): AuthState {
 		isAuthInitialized : false,
 		user : null,
 	};
-};
+}
 
 export const authModule: Module<AuthState, RootState> = {
 	namespaced : true, // add prefix to prevent clashing names with other modules such as "SET_USER"
@@ -56,7 +57,7 @@ export const authModule: Module<AuthState, RootState> = {
 		},
 		SET_AUTH_INITIALIZED(state: AuthState, isAuthInitialized: boolean) {
 			state.isAuthInitialized = isAuthInitialized;
-		}
+		},
 	},
 
 	actions : {
@@ -74,6 +75,9 @@ export const authModule: Module<AuthState, RootState> = {
 					throw new Error('No user after sign in');
 				}
 			} catch (error) {
+				if (!(error instanceof ApiError && error.status === 400)) {
+					Sentry.captureException(error);
+				}
 				commit('CLEAR_AUTH');
 				commit(
 					'SET_ERROR',
@@ -92,10 +96,12 @@ export const authModule: Module<AuthState, RootState> = {
 				try {
 					commit('SET_USER', await userService.getCurrentUser());
 				} catch (error) {
-					const expired = error instanceof ApiError && (error.status === 401 || error.status === 403);
+					const expired =
+						error instanceof ApiError &&
+						(error.status === 401 || error.status === 403);
 					if (!expired) {
 						throw error;
-					};
+					}
 					await authService.refresh();
 					commit('SET_USER', await userService.getCurrentUser());
 				}
@@ -105,6 +111,8 @@ export const authModule: Module<AuthState, RootState> = {
 					(error.status === 401 || error.status === 403)
 				) {
 					commit('CLEAR_AUTH');
+				} else {
+					Sentry.captureException(error);
 				}
 			} finally {
 				commit('SET_AUTH_INITIALIZED', true);
@@ -114,6 +122,6 @@ export const authModule: Module<AuthState, RootState> = {
 		async logout({ commit }: AuthContext) {
 			await authService.logout();
 			commit('CLEAR_AUTH');
-		}
+		},
 	},
 };

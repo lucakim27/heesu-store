@@ -10,15 +10,13 @@ const store = useStore();
 const activeIndex = ref(0);
 
 const isAuthInitialized = computed<boolean>(
-	() => store.getters['auth/isAuthInitialized']
+	() => store.getters['auth/isAuthInitialized'],
 );
 
-const user = computed<User | null>(
-	() => store.getters['auth/currentUser']
-);
+const user = computed<User | null>(() => store.getters['auth/currentUser']);
 
-const sections = computed<ProfileSection[]>(
-	() => user.value ? buildProfileSections(user.value) : []
+const sections = computed<ProfileSection[]>(() =>
+	user.value ? buildProfileSections(user.value) : [],
 );
 
 const activeSection = computed(() => {
@@ -29,8 +27,8 @@ const activeSection = computed(() => {
 		title : i18n('profile', section.title).toUpperCase(),
 		rows : section.rows.map((row) => ({
 			label : i18n('profile', row.label),
-			value : row.value
-		}))
+			value : row.value,
+		})),
 	};
 });
 </script>
@@ -41,12 +39,17 @@ const activeSection = computed(() => {
 		<he-status-panel
 			v-if="!isAuthInitialized"
 			:loading="true"
-			:loading-text="$i18n('profile', 'loading')"/>
+			:loading-text="$i18n('profile', 'loading')"
+		/>
 
 		<!-- logged out -->
 		<div v-else-if="!user" class="profile-details__notice">
-			<p class="profile-details__notice-text">{{ $i18n('profile', 'signInPrompt') }}</p>
-			<router-link to="/sign-in" class="profile-details__cta">{{ $i18n('profile', 'signIn') }}</router-link>
+			<p class="profile-details__notice-text">
+				{{ $i18n("profile", "signInPrompt") }}
+			</p>
+			<router-link to="/sign-in" class="profile-details__cta">{{
+				$i18n("profile", "signIn")
+			}}</router-link>
 		</div>
 
 		<!-- logged in -->
@@ -58,9 +61,12 @@ const activeSection = computed(() => {
 					alt=""
 					width="72"
 					height="72"
-					loading="lazy" />
+					loading="lazy"
+				/>
 				<div>
-					<h1 class="profile-details__name">{{ user.firstName }} {{ user.lastName }}</h1>
+					<h1 class="profile-details__name">
+						{{ user.firstName }} {{ user.lastName }}
+					</h1>
 					<p class="profile-details__role">{{ user.role }}</p>
 				</div>
 			</header>
@@ -73,9 +79,12 @@ const activeSection = computed(() => {
 						type="button"
 						class="profile-details__tab"
 						:class="{ active: activeIndex === index }"
-						:aria-current="activeIndex === index ? 'true' : undefined"
-						@click="activeIndex = index">
-						{{ $i18n('profile', section.title).toUpperCase() }}
+						:aria-current="
+							activeIndex === index ? 'true' : undefined
+						"
+						@click="activeIndex = index"
+					>
+						{{ $i18n("profile", section.title).toUpperCase() }}
 					</button>
 				</nav>
 
@@ -83,7 +92,8 @@ const activeSection = computed(() => {
 					<he-info-card
 						v-if="activeSection"
 						:rows="activeSection.rows"
-						:label="$i18n('profile', activeSection.title).toUpperCase()"/>
+						:label="activeSection.title"
+					/>
 				</div>
 			</div>
 		</template>

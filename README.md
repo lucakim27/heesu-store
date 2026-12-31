@@ -2,22 +2,22 @@
 
 A store website with DummyJSON API(authentications, products) to practice frontend best practice
 
-
 ## to-do list
+
 1. rename component names
 2. apply atomic design across components
 3. implement unittest
 4. store cookie for theme preference
 5. implement nested routes(maybe for shopping cart, user favorite items page?)
 
-
 ## frontend fundamentals
+
 - html
     - semantic tags
     - aria attributes
     - keyboard navigation
     - search engine optimization
-	- forms
+    - forms
 
 - style
     - css
@@ -36,6 +36,7 @@ A store website with DummyJSON API(authentications, products) to practice fronte
         - emit
         - props
         - slots
+        - mitt(library)
     - directives
         - template directives
         - custom directives
@@ -59,7 +60,7 @@ A store website with DummyJSON API(authentications, products) to practice fronte
     - plugins
 
 - javascript
-	- DOM events
+    - DOM events
     - event loop
     - type safety with typescript
     - functional/immutable programming
@@ -100,4 +101,10 @@ A store website with DummyJSON API(authentications, products) to practice fronte
     - debugging
         - browser devtools
         - browser debugger
-	- i18n
+    - i18next + i18next-http-backend
+	- error monitoring
+		- sentry
+
+- performance optimization
+    - critical rendering path
+    - lazy loading
