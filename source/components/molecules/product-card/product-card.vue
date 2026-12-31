@@ -13,7 +13,7 @@ const props = defineProps<{
 const store = useStore();
 
 const thumbnail = computed(
-	() => props.product.images[0] ?? ''
+	() => props.product.thumbnail ?? ''
 );
 
 const hasDiscount = computed(
@@ -67,7 +67,9 @@ onUnmounted(
 			:src="thumbnail"
 			:alt="product.name"
 			class="product-card__image"
-			loading="lazy"/>
+			width="300"
+			height="300"
+			loading="lazy" />
       </div>
 
       <div class="product-card__body">

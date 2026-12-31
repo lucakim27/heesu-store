@@ -41,6 +41,7 @@ export function toProduct(item: DummyJsonProduct): Product {
 		reviews : item.reviews ?? [],
 		meta : item.meta,
 		images : toImages(item),
+		thumbnail : item.thumbnail ?? ''
 	};
 }
 

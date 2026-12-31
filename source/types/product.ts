@@ -20,6 +20,7 @@ export interface Product {
   reviews: ProductReview[];
   meta?: ProductMeta;
   images: string[];
+  thumbnail: string;
 };
 
 export interface ProductDimensions {
