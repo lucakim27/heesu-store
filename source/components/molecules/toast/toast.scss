@@ -1,0 +1,48 @@
+@use "@/scss/helpers/mixins" as *;
+
+.toast {
+	position: fixed;
+	top: $space-4xl;
+	right: $space-lg;
+	z-index: $z-overlay;
+	max-width: calc(100vw - #{$space-lg * 2});
+
+	&__message {
+		display: flex;
+		align-items: center;
+		gap: $space-md;
+		margin: 0;
+		padding: $space-md $space-lg $space-md $space-md;
+		font-size: $font-size-md;
+		font-weight: 600;
+		color: $color-text-primary;
+		background-color: $color-bg-primary;
+		border: $border-thin;
+		box-shadow: $shadow-dropdown;
+	}
+
+	&__icon {
+		display: flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		width: 24px;
+		height: 24px;
+		color: $color-text-inverse;
+		background-color: $color-bg-inverse;
+		border-radius: $radius-circle;
+	}
+}
+
+.toast-slide-enter-active,
+.toast-slide-leave-active {
+	transition:
+		opacity $transition-medium,
+		transform $transition-medium;
+}
+
+.toast-slide-enter-from,
+.toast-slide-leave-to {
+	opacity: 0;
+	transform: translateY(-8px);
+}

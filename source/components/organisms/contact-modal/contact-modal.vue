@@ -2,13 +2,12 @@
 import { contactService } from '@/services/contactService';
 import { ref, reactive, computed } from 'vue';
 import { MIN_CONTENT_LENGTH } from '@/constants/form';
-import { useToast } from 'primevue/usetoast';
+import { showToast } from '@/composables/useToast';
 
 defineProps<{
 	isOpen: boolean;
 }>();
 
-const toast = useToast();
 const isSending = ref<boolean>(false);
 const errorKey = ref<string>('');
 const touched = reactive({ title : false, content : false });
@@ -50,7 +49,7 @@ async function handleSubmit() {
 		touched.title = false;
 		touched.content = false;
 		close();
-		toast.add({ severity : 'success', summary : 'Form is submitted.', life : 3000 });
+		showToast('Form is submitted.');
 	} catch(err) {
 		console.warn(err);
 		errorKey.value = 'form.failed';

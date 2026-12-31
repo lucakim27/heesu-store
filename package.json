@@ -14,10 +14,8 @@
   },
   "dependencies": {
     "@fortawesome/free-brands-svg-icons": "^7.3.1",
-    "@primeuix/themes": "^2.0.3",
     "i18next": "^26.7.2",
     "i18next-vue": "^5.4.0",
-    "primevue": "^4.5.5",
     "vue": "^3.5.42",
     "vue-router": "^5.5.1",
     "vuex": "^4.0.2"
