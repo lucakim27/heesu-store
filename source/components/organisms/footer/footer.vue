@@ -8,8 +8,8 @@ const pageLinks = [
 ];
 
 const socialLinks = [
-	{ label : 'GitHub', href : 'https://github.com/lucakim27' },
-	{ label : 'LinkedIn', href : 'https://www.linkedin.com/in/heesu-kim-6883b11a3/' }
+	{ key : 'github', href : 'https://github.com/lucakim27' },
+	{ key : 'linkedin', href : 'https://www.linkedin.com/in/heesu-kim-6883b11a3/' }
 ];
 </script>
 
@@ -29,9 +29,9 @@ const socialLinks = [
 					</ul>
 
 					<ul class="footer__list">
-						<li v-for="social in socialLinks" :key="social.label">
+						<li v-for="social in socialLinks" :key="social.key">
 							<a :href="social.href" class="footer__link" target="_blank" rel="noopener noreferrer">
-								{{ social.label }}
+								{{ $i18n('footer', social.key) }}
 							</a>
 						</li>
 					</ul>

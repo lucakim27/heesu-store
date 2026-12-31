@@ -42,7 +42,7 @@
       "notEnoughText": "내용을 30자 이상 입력해 주세요."
     }
   },
-  "footer": { "question": "궁금한 점이 있으신가요? 화면 모서리의 채팅 버튼을 이용해 주세요." },
+  "footer": { "question": "궁금한 점이 있으신가요? 화면 모서리의 채팅 버튼을 이용해 주세요.", "github": "깃허브", "linkedin": "링크드인" },
   "nav": { "home": "홈", "about": "소개", "main": "주 메뉴", "closeMenu": "메뉴 닫기", "toggleMenu": "메뉴 열기/닫기" },
   "signIn": {
     "back": "← 홈으로 돌아가기",

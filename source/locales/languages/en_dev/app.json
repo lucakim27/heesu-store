@@ -42,7 +42,7 @@
       "notEnoughText": "There should be at least 30 characters in the content."
     }
   },
-  "footer": { "question": "Have a question? Use the chat button in the corner." },
+  "footer": { "question": "Have a question? Use the chat button in the corner.", "github": "GitHub", "linkedin": "LinkedIn" },
   "nav": { "home": "Home", "about": "About", "main": "Main Navigation", "closeMenu": "Close Menu", "toggleMenu": "Toggle navigation menu" },
   "signIn": {
     "back": "← BACK TO INDEX",
