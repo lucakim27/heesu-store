@@ -3,7 +3,7 @@ import App from './App.vue';
 import GlobalComponents from '@/components';
 import router from './router/index.ts';
 import { store, storeKey } from '@/store';
-import './i18n-init';
+import { i18nReady } from './i18n-init';
 import i18n from './plugin/i18n';
 
 const app = createApp(App);
@@ -21,4 +21,4 @@ document.addEventListener('visibilitychange', () => {
 	}
 });
 
-app.mount('#app');
+i18nReady.finally(() => app.mount('#app'));
