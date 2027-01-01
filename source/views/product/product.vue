@@ -64,7 +64,8 @@ const translatedProductHighlights = computed(() => {
 </script>
 
 <template>
-	<section class="device-detail">
+	<main class="product-view">
+	<section class="product">
 		<he-path-link
 			:paths="['/', 'device/' + route.params.id]"
 			:labels="['home', 'product']"
@@ -78,14 +79,14 @@ const translatedProductHighlights = computed(() => {
 				:tagline="product.tagline"
 			/>
 
-			<div class="device-detail__grid">
-				<div class="device-detail__panel">
+			<div class="product__grid">
+				<div class="product__panel">
 					<he-image-gallery
 						:images="product.images"
 						:alt="product.name"
 					/>
 					<he-section-label :label="$i18n('product', 'overview')" />
-					<p class="device-detail__description">
+					<p class="product__description">
 						{{ product.description }}
 					</p>
 
@@ -93,7 +94,7 @@ const translatedProductHighlights = computed(() => {
 					<he-accordion :items="translatedProductHighlights ?? []" />
 				</div>
 
-				<aside class="device-detail__sidebar">
+				<aside class="product__sidebar">
 					<he-section-label
 						:label="$i18n('product', 'groups.pricing')"
 					/>
@@ -101,13 +102,13 @@ const translatedProductHighlights = computed(() => {
 						:price="product.price"
 						:discount-percentage="product.discountPercentage"
 					/>
-					<button type="button" class="device-detail__cta">
+					<button type="button" class="product__cta">
 						{{ $i18n("product", "addToBag") }}
 					</button>
 				</aside>
 			</div>
 
-			<div class="device-detail__facts">
+			<div class="product__facts">
 				<he-info-card
 					v-for="group in detailGroups"
 					:key="group.label"
@@ -117,7 +118,7 @@ const translatedProductHighlights = computed(() => {
 				>
 					<img
 						v-if="group.image"
-						class="device-detail__qr"
+						class="product__qr"
 						:src="group.image"
 						:alt="$i18n('product', 'qrCode')"
 						width="160"
@@ -137,7 +138,7 @@ const translatedProductHighlights = computed(() => {
 			</similar-products>
 		</div>
 
-		<div v-else class="device-detail device-detail--empty">
+		<div v-else class="product product--empty">
 			<he-status-panel
 				:loading="isLoading"
 				:error="errorMessage ? $i18n('product', errorMessage) : null"
@@ -148,4 +149,5 @@ const translatedProductHighlights = computed(() => {
 			</he-status-panel>
 		</div>
 	</section>
+	</main>
 </template>

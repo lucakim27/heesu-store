@@ -16,8 +16,8 @@ const routes: RouteRecordRaw[] = [
 	},
 	{
 		path : '/device/:id',
-		name : 'device-detail',
-		component : () => import('@/views/device-detail.vue'),
+		name : 'product',
+		component : () => import('@/views/product/product.vue'),
 	},
 	{
 		path : '/cart',
