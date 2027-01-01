@@ -22,7 +22,7 @@ const routes: RouteRecordRaw[] = [
 	{
 		path : '/cart',
 		name : 'cart',
-		component : () => import('@/views/cart.vue'),
+		component : () => import('@/views/cart/cart.vue'),
 	},
 	{
 		path : '/profile',

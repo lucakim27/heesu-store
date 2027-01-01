@@ -15,6 +15,7 @@ const total = computed(
 </script>
 
 <template>
+	<main class="cart-view">
 	<section class="cart-list">
 		<h1 class="cart-list__title">{{ $i18n('cart', 'title') }}</h1>
 
@@ -38,4 +39,5 @@ const total = computed(
 			</p>
 		</template>
 	</section>
+	</main>
 </template>
