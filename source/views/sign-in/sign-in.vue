@@ -66,6 +66,7 @@ async function handleSubmit() {
 </script>
 
 <template>
+	<main class="sign-in-view">
 	<section class="sign-in-form">
 		<!-- <he-back-link to="/">{{ $i18n('signIn', 'back') }}</he-back-link> -->
 
@@ -132,4 +133,5 @@ async function handleSubmit() {
 			/>
 		</div>
 	</section>
+	</main>
 </template>

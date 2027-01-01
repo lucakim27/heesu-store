@@ -33,7 +33,7 @@ const routes: RouteRecordRaw[] = [
 	{
 		path : '/sign-in',
 		name : 'sign-in',
-		component : () => import('@/views/sign-in.vue'),
+		component : () => import('@/views/sign-in/sign-in.vue'),
 		meta : { guestOnly : true },
 	},
 ];
