@@ -1,6 +1,6 @@
 import { createRouter, createWebHashHistory } from 'vue-router';
 import type { RouteRecordRaw } from 'vue-router';
-import HomeView from '@/views/home.vue';
+import HomeView from '@/views/home/home.vue';
 import { store } from '@/store';
 
 const routes: RouteRecordRaw[] = [

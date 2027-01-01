@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onUnmounted, ref } from 'vue';
 import { RouterLink } from 'vue-router';
-import { useStore } from '@/store';
+import type { CartItem } from '@/types/cart';
 import type { Product } from '@/types/product';
 
 const props = defineProps<{
@@ -10,9 +10,12 @@ const props = defineProps<{
 	showItemCart?: boolean
 	eager?: boolean
 	priority?: boolean
+	quantityInCart?: number
 }>();
 
-const store = useStore();
+const emit = defineEmits<{
+	'add-to-cart': [item: CartItem]
+}>();
 
 const thumbnail = computed(
 	() => props.product.thumbnail ?? ''
@@ -28,7 +31,7 @@ const discountedPrice = computed(() => {
 });
 
 const remaining = computed<number>(
-	() => Math.max(0, props.product.stock - store.getters['cart/quantityOf'](props.product.id))
+	() => Math.max(0, props.product.stock - (props.quantityInCart ?? 0))
 );
 
 const quantity = ref(1);
@@ -43,7 +46,7 @@ const buttonLabel = computed(() => {
 });
 
 function addToCart() {
-	store.commit('cart/ADD_ITEM', {
+	emit('add-to-cart', {
 		id : props.product.id,
 		name : props.product.name,
 		price : Number(discountedPrice.value),

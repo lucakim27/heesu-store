@@ -63,6 +63,8 @@
     "searchPlaceholder": "상품 검색",
     "searchLabel": "검색:",
     "filter": "카테고리별 필터",
+    "scrollLeft": "카테고리 왼쪽으로 스크롤",
+    "scrollRight": "카테고리 오른쪽으로 스크롤",
     "sort": "상품 정렬",
     "sortDefault": "정렬: 추천순",
     "sortPriceLow": "낮은 가격순",

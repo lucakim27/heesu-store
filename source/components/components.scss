@@ -31,7 +31,6 @@
 @import "@/components/organisms/user-menu/user-menu.scss";
 @import "@/components/organisms/hamburger-menu/hamburger-menu.scss";
 @import "@/components/organisms/header/header.scss";
-@import "@/components/organisms/product-index/product-index.scss";
 @import "@/components/organisms/device-detail/device-detail.scss";
 @import "@/components/organisms/about-info/about-info.scss";
 @import "@/components/organisms/sign-in-form/sign-in-form.scss";
@@ -44,4 +43,5 @@
 @import "@/components/organisms/demo-account-list/demo-account-list.scss";
 @import "@/components/organisms/similar-products/similar-products.scss";
 
-// templates
+// views
+@import "@/views/home/home.scss";
