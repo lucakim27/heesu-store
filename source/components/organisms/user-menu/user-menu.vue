@@ -30,7 +30,6 @@ const isAuthInitialized = computed<boolean>(
 
 const user = computed<User | null>(() => store.getters['auth/currentUser']);
 
-const root = ref<HTMLElement | null>(null);
 const trigger = ref<HTMLButtonElement | null>(null);
 const isOpen = ref(false);
 
@@ -46,11 +45,6 @@ function close() {
 	isOpen.value = false;
 }
 
-// close on outside click
-function onDocumentClick(event: MouseEvent) {
-	if (isOpen.value && !root.value?.contains(event.target as Node)) close();
-}
-
 function onKeydown(event: KeyboardEvent) {
 	if (event.key === 'Escape' && isOpen.value) {
 		close();
@@ -59,12 +53,10 @@ function onKeydown(event: KeyboardEvent) {
 }
 
 onMounted(() => {
-	document.addEventListener('click', onDocumentClick);
 	document.addEventListener('keydown', onKeydown);
 });
 
 onBeforeUnmount(() => {
-	document.removeEventListener('click', onDocumentClick);
 	document.removeEventListener('keydown', onKeydown);
 });
 
@@ -86,7 +78,7 @@ async function handleSignOut() {
 </script>
 
 <template>
-	<div ref="root" class="user-menu" :class="`user-menu--${props.type}`">
+	<div v-click-outside="close" class="user-menu" :class="`user-menu--${props.type}`">
 		<template v-if="props.type === 'desktop'">
 			<template v-if="isAuthInitialized">
 				<he-navigation-link

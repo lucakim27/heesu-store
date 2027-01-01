@@ -6,6 +6,7 @@ import { store, storeKey } from '@/store';
 import { i18nReady } from './i18n-init';
 import i18n from './plugin/i18n';
 import * as Sentry from '@sentry/vue';
+import directives from '@/directives';
 
 const app = createApp(App);
 
@@ -19,6 +20,7 @@ app.use(store, storeKey);
 app.use(router);
 app.use(GlobalComponents);
 app.use(i18n);
+app.use(directives);
 
 store.dispatch('auth/fetchUser');
 
