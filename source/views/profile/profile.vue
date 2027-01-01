@@ -34,6 +34,7 @@ const activeSection = computed(() => {
 </script>
 
 <template>
+	<main class="profile-view">
 	<section class="profile-details">
 		<!-- loading authenticated user -->
 		<he-status-panel
@@ -98,4 +99,5 @@ const activeSection = computed(() => {
 			</div>
 		</template>
 	</section>
+	</main>
 </template>
