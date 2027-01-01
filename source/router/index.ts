@@ -12,7 +12,7 @@ const routes: RouteRecordRaw[] = [
 	{
 		path : '/about',
 		name : 'about',
-		component : () => import('@/views/about.vue'),
+		component : () => import('@/views/about/about.vue'),
 	},
 	{
 		path : '/device/:id',
